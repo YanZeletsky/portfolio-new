@@ -541,6 +541,7 @@ body[data-view="mobile"]:not(.is-real-mobile) .section { padding-top: var(--spac
 /* Case UI: keep the existing home screen; give categories and cases a clear hierarchy. */
 body[data-screen="section"][data-view="desktop"] .section { grid-template-columns: minmax(260px, 30%) minmax(0, 1fr); gap: clamp(18px, 2.5vw, 36px); }
 body[data-screen="section"] .section__panel { padding: clamp(20px, 2.4vw, 36px); border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); background: linear-gradient(160deg, rgba(28,32,49,.82), rgba(10,11,19,.78)); backdrop-filter: blur(18px); }
+body[data-screen="section"] .section__name { font-size: clamp(38px, 3.5vw, 52px); letter-spacing: -.055em; }
 body[data-screen="section"] .section__bar { border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 18px; }
 body[data-screen="section"] .section__body { padding-top: clamp(20px, 4vh, 48px); }
 body[data-screen="section"] .section__lead { font-size: clamp(14px, 1.15vw, 17px); line-height: 1.65; color: rgba(255,255,255,.78); }
@@ -548,7 +549,9 @@ body[data-screen="section"] .section__actions { margin-top: auto; }
 body[data-screen="section"] .section__gallery { gap: 12px; }
 body[data-screen="section"] .section__grid { gap: var(--gap); }
 .project-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 0; padding: 0; overflow: hidden; text-align: left; color: #fff; cursor: pointer; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: #14151f; isolation: isolate; transition: transform .35s var(--ease), border-color .3s, box-shadow .3s; }
-.project-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.38); box-shadow: 0 18px 42px rgba(0,0,0,.22); }
+.project-card { animation: project-enter .35s var(--ease) both; }
+@keyframes project-enter { from { opacity:0; } to { opacity:1; } }
+.project-card:hover { transform: none; border-color: rgba(255,255,255,.4); box-shadow: 0 0 0 1px rgba(255,255,255,.08),0 10px 26px rgba(0,0,0,.18); }
 .project-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .65s var(--ease); }
 .project-card:hover .project-card__image { transform: scale(1.035); }
 .project-card__wash { position:absolute; inset:0; z-index:-1; background: linear-gradient(180deg,rgba(7,8,14,.02) 16%,rgba(7,8,14,.18) 42%,rgba(7,8,14,.92) 100%); }
@@ -556,6 +559,13 @@ body[data-screen="section"] .section__grid { gap: var(--gap); }
 .project-card__open { position:absolute; top:12px; right:12px; width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:rgba(5,6,12,.38); border:1px solid rgba(255,255,255,.25); transition:transform .3s,background .3s; }
 .project-card:hover .project-card__open { transform:rotate(45deg); background:rgba(255,255,255,.18); }
 .project-card__copy { padding:clamp(14px,1.8vw,24px); }
+.project-card__orb { position:absolute; inset:0; z-index:-2; overflow:hidden; background:radial-gradient(ellipse at 68% 24%,rgba(76,133,177,.42),transparent 38%),radial-gradient(ellipse at 26% 87%,rgba(68,94,171,.3),transparent 42%),linear-gradient(145deg,#171d35,#0b0d17 72%); }
+.project-card__orb:before,.project-card__orb:after { content:""; position:absolute; width:44%; aspect-ratio:1; border:1px solid rgba(255,255,255,.13); border-radius:50%; right:13%; top:12%; transform:scaleX(1.5) rotate(-22deg); }
+.project-card__orb:after { width:30%; right:20%; top:20%; border-color:rgba(255,255,255,.08); transform:scaleX(1.5) rotate(35deg); }
+.project-card--violet .project-card__orb { background:radial-gradient(ellipse at 68% 24%,rgba(155,116,222,.55),transparent 38%),radial-gradient(ellipse at 26% 87%,rgba(66,106,191,.34),transparent 42%),linear-gradient(145deg,#24203a,#0b0d17 72%); }
+.project-card--amber .project-card__orb { background:radial-gradient(ellipse at 68% 24%,rgba(214,166,97,.5),transparent 38%),radial-gradient(ellipse at 26% 87%,rgba(170,88,98,.27),transparent 42%),linear-gradient(145deg,#33283a,#0b0d17 72%); }
+.project-card--green .project-card__orb { background:radial-gradient(ellipse at 68% 24%,rgba(89,187,145,.5),transparent 38%),radial-gradient(ellipse at 26% 87%,rgba(39,104,118,.34),transparent 42%),linear-gradient(145deg,#192f2c,#0b0d17 72%); }
+.project-card--blue .project-card__orb { background:radial-gradient(ellipse at 68% 24%,rgba(85,161,211,.5),transparent 38%),radial-gradient(ellipse at 26% 87%,rgba(77,91,176,.3),transparent 42%),linear-gradient(145deg,#1c2d3b,#0b0d17 72%); }
 .project-card__title { display:block; font-size:clamp(17px,2vw,26px); font-weight:600; line-height:1.08; letter-spacing:-.04em; }
 .project-card__subtitle { display:block; margin-top:6px; color:rgba(255,255,255,.72); font-size:clamp(10px,.9vw,12px); }
 .case-detail { display:none; position:absolute; inset:0; z-index:8; overflow:auto; padding:clamp(16px,2.5vw,36px); scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.3) transparent; background:linear-gradient(145deg,rgba(7,8,15,.98),rgba(10,12,20,.98)); }
@@ -597,6 +607,13 @@ body[data-screen="project"] #stage { touch-action:auto; }
 .section__focus,.section__total { display:inline-flex; align-items:center; min-height:34px; padding:0 12px; border:1px solid rgba(255,255,255,.18); border-radius:99px; color:rgba(255,255,255,.72); font-size:10px; }
 .section__focus { background:rgba(255,255,255,.06); }
 .section__total { color:#d6c2ff; border-color:rgba(197,169,255,.28); }
+.section__contact { min-height:40px; display:inline-flex; align-items:center; justify-content:center; padding:0 14px; color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.24); border-radius:99px; background:rgba(255,255,255,.11); font-size:11px; transition:background .2s,border-color .2s; }
+.section__contact:hover { background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.4); }
+.section__contact--quiet { background:transparent; }
+.case-detail__visual-index { position:absolute; right:5%; bottom:-.23em; color:rgba(255,255,255,.08); font-size:clamp(150px,28vw,340px); font-weight:700; letter-spacing:-.12em; line-height:1; }
+.case-detail__visual--violet { background:radial-gradient(ellipse at 55% 42%,rgba(170,119,230,.55),transparent 34%),radial-gradient(ellipse at 72% 78%,rgba(49,127,186,.42),transparent 44%),linear-gradient(145deg,#28213e,#10121f 75%); }
+.case-detail__visual--blue { background:radial-gradient(ellipse at 55% 42%,rgba(91,173,222,.52),transparent 34%),radial-gradient(ellipse at 72% 78%,rgba(73,93,177,.42),transparent 44%),linear-gradient(145deg,#1a2c3b,#10121f 75%); }
+.case-detail__visual--amber { background:radial-gradient(ellipse at 55% 42%,rgba(228,178,99,.48),transparent 34%),radial-gradient(ellipse at 72% 78%,rgba(179,94,114,.35),transparent 44%),linear-gradient(145deg,#34283c,#10121f 75%); }
 @media (max-width: 760px) {
   body[data-screen="section"] .section { gap:var(--space-3); }
   body[data-screen="section"] .section__panel { padding:var(--space-2) var(--space-3); border-radius:18px; }
@@ -611,6 +628,15 @@ body[data-screen="project"] #stage { touch-action:auto; }
   .project-card__title { font-size:15px; }
   .project-card__subtitle { font-size:9px; }
   .case-detail { padding:12px; }
+  .case-detail { overflow:hidden; }
+  body[data-screen="project"] #stage { touch-action:auto; }
+  .case-detail__inner { height:100%; display:flex; flex-direction:column; padding-bottom:45px; }
+  .case-detail__top { flex:none; margin-bottom:10px; }
+  .case-detail__hero { min-height:0; flex:1; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+  .case-detail__hero > div:first-child { flex:none; }
+  .case-detail__visual { flex:1; min-height:110px; }
+  .case-detail[data-step="1"] .case-detail__facts,.case-detail[data-step="1"] .case-detail__story-title,.case-detail[data-step="1"] .case-detail__story { display:none; }
+  .case-detail[data-step="2"] .case-detail__hero,.case-detail[data-step="2"] .case-detail__facts { display:none; }
   .case-detail__crumb { display:none; }
   .case-detail__hero { grid-template-columns:1fr; gap:16px; }
   .case-detail__visual { min-height:230px; }
@@ -622,7 +648,15 @@ body[data-screen="project"] #stage { touch-action:auto; }
   .case-detail__fact:last-child { grid-column:1/-1; }
   .case-detail__story-title { display:block; }
   .case-detail__story-title p { margin-top:7px; }
-  .case-detail__story { grid-template-columns:1fr; }
+  .case-detail__story-title { flex:none; margin:5px 0 10px; }
+  .case-detail__story { flex:1; min-height:0; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:8px; }
+  .case-detail__block { min-height:0; padding:11px; overflow:hidden; }
+  .case-detail__block:last-child { grid-column:1/-1; }
+  .case-detail__block h4 { margin:6px 0 4px; }
+  .case-detail__block p { font-size:9px; line-height:1.4; }
+  .case-detail__mobile-pager { position:absolute; left:12px; right:12px; bottom:7px; display:flex; align-items:center; justify-content:space-between; padding-top:7px; border-top:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.6); font-size:10px; }
+  .case-detail__mobile-pager button { width:32px; height:32px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.2); border-radius:50%; color:#fff; background:rgba(255,255,255,.06); }
+  .case-detail__mobile-pager button:disabled { opacity:.3; }
 }
 
 </style>
@@ -1026,25 +1060,23 @@ const viewButtons = document.querySelectorAll('.switch button');
 const cards = document.querySelectorAll('.card');
 const narrowMQ = matchMedia('(max-width: 760px)');
 
-const ASSET = 'https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/';
 const PROJECTS = {
-  flowpay: { title:'FlowPay', subtitle:'Цифровой банк с ИИ-арбитром', type:'UX/UI · продуктовый дизайн', image:'flowpay.png', summary:'Концепт цифрового банка, где главная ценность — безопасные сделки между людьми, которые раньше не могли доверять друг другу.', brief:'Онлайн-сделки между незнакомыми людьми срываются из-за недоверия: исполнитель боится, что ему не заплатят, заказчик — что не получит результат, а рассудить спор некому.', solution:'В центре продукта — «Скрепа», ИИ-арбитр: он сопровождает сделку в чате, фиксирует условия, удерживает деньги на эскроу и помогает решить спор по заранее согласованным критериям.', result:'Интерактивный концепт цифрового банка: исследование, user flow, дизайн-система и прототип со сделками, переводами и live-demo арбитража.', tools:'UX/UI · продуктовый дизайн · HTML/CSS/JS · прототип', link:'https://yanzeletsky.github.io/FlowPay/', video:'https://vkvideo.ru/video-239041389_456239024', accent:'violet' },
-  microplant: { title:'MicroPlant', subtitle:'ERP-система для фермы микрозелени', type:'UX/UI · продукт', image:'preview-microplant.png', summary:'Рабочая панель, которая собирает производство и заказы фермы в одном понятном интерфейсе.', brief:'Команде важно быстро видеть, что посеяно, что готово к сбору и какие заказы требуют внимания.', solution:'Основные статусы и действия собраны в общей панели: меньше поиска по таблицам, быстрее переход от проблемы к следующему шагу.', result:'Концепция ERP-интерфейса и ключевые сценарии для ежедневной работы фермы.', tools:'UX/UI · структура экранов · прототипирование', accent:'green' },
-  dreamer: { title:'Сновидец', subtitle:'Приложение для осознанных сновидений', type:'UX/UI · мобильное приложение', image:'preview-snovidets.png', summary:'Концепт приложения для тех, кто хочет замечать повторяющиеся детали снов и вести личный дневник.', brief:'Запись сна нужно сделать сразу после пробуждения, пока детали не забылись. Длинные формы мешают этому моменту.', solution:'Короткий сценарий записи, бережная подача и простая навигация помогают возвращаться к заметкам и находить повторяющиеся мотивы.', result:'Концепт мобильного продукта с быстрым дневником и способом замечать свои паттерны.', tools:'UX/UI · мобильный интерфейс · Figma', accent:'dream' },
-  mortgage: { title:'Ипотечный калькулятор', subtitle:'Интерактивный финансовый инструмент', type:'UX/UI · frontend', image:'ipoteka.png', summary:'Калькулятор показывает не только платёж, но и то, как условия кредита меняют структуру долга.', brief:'Банковские калькуляторы часто перегружены или скрывают график платежей за таблицами. Изменения параметров сложно оценить наглядно.', solution:'Параметры расположены рядом с результатом; интерактивный график перестраивается сразу и позволяет разбирать платежи по годам.', result:'HTML-прототип с четырьмя цветовыми темами, аннуитетным расчётом и демо-режимом.', tools:'HTML/CSS/JS · Chart.js · адаптивный интерфейс', link:'https://yanzeletsky.github.io/Ipoteka/', accent:'blue' },
-  incube: { title:'InCube', subtitle:'Сайт инди-студии разработки', type:'Веб-дизайн · прототипирование', image:'preview-incube.png', summary:'Сайт-витрина, который сам становится доказательством уровня студии.', brief:'InCube нужна была ясная презентация услуг без лишних страниц и маркетинговых клише.', solution:'Все направления собраны в одной структуре. Прямой тон и аккуратная подача помогают быстро оценить возможности команды.', result:'Прототип и дизайн лендинга, работающего как самодостаточный аргумент в пользу студии.', tools:'Веб-дизайн · Figma · прототипирование', accent:'blue' },
-  epishik: { title:'Эпишик', subtitle:'Сайт студии лазерной эпиляции', type:'Веб-дизайн · сайт', image:'preview-epishik.png', summary:'Лендинг, который проводит клиента от первого знакомства с услугой до записи.', brief:'Здесь раскрывается задача бизнеса и вопросы, на которые клиенту важно получить ответ до записи.', solution:'Структура сайта и визуальные акценты помогают быстро разобраться в услугах, условиях и следующем шаге.', result:'Дизайн и прототип страницы студии. Материалы кейса можно раскрыть экранами и метриками.', tools:'Веб-дизайн · Figma · прототипирование', accent:'rose' },
-  game: { title:'Игровой проект', subtitle:'Интерактивная сцена и механики', type:'Игры · creative coding', image:'', summary:'Эксперимент с атмосферой и взаимодействием — здесь будет живой игровой прототип.', brief:'Заглушка для задачи игрового проекта: какую эмоцию или механику нужно было проверить.', solution:'Один ясный игровой сценарий, в котором управление и обратная связь помогают почувствовать механику.', result:'Здесь появятся скриншоты, короткое описание хода разработки и ссылка на демо.', tools:'Three.js · интерактив · прототипирование', accent:'rose' },
-  poster: { title:'Чебатков', subtitle:'Афиша стендап-концерта', type:'Графический дизайн · афиша', image:'Чебатков.png', summary:'Визуальная история для афиши концерта — крупный образ и ясная типографика.', brief:'Афиша должна быстро передавать характер выступления и оставаться читаемой в цифровой ленте.', solution:'Контрастная типографика и центральный визуальный образ формируют понятную иерархию.', result:'Готовая афиша концерта Евгения Чебаткова «На других берегах».', tools:'Графический дизайн · типографика', accent:'rose' },
-  logo: { title:'Miloslava Family', subtitle:'Знак семейного бренда', type:'Айдентика · логотип', image:'Miloslava.svg', summary:'Тёплый знак для семейного бренда одежды ручной работы из натуральных материалов.', brief:'Логотип должен передавать теплоту ручного труда, натуральность и семейные ценности.', solution:'Мягкая рукописная пластика и спокойный характер знака поддерживают ощущение заботы.', result:'Знак стал основой айдентики бренда и работает на бирке одежды и в интернет-магазине.', tools:'Illustrator · Figma · айдентика', accent:'green' },
-  short: { title:'Коротко', subtitle:'Промо-баннер', type:'Графический дизайн · баннер', image:'Коротко.png', summary:'Промо-баннер для офлайн-сервиса ясной речи.', brief:'Нужно было быстро сообщить об акции и перевести внимание к следующему действию.', solution:'Оффер, иллюстрация и QR-код собраны в короткую, легко сканируемую композицию.', result:'Готовый промо-баннер с акционным предложением.', tools:'Графический дизайн · композиция', accent:'blue' },
-  river: { title:'Сплав по реке Тверца', subtitle:'Афиша мероприятия', type:'Графический дизайн · афиша', image:'Сплав_по_реке_Тверца.png', summary:'Афиша SUP-сплава по маршруту Торжок — Тверь.', brief:'Визуально объединить природу, маршрут и ощущение приключения.', solution:'Пейзажная композиция поддерживает атмосферу поездки и помогает афише выделиться.', result:'Готовая афиша мероприятия.', tools:'Графический дизайн · афиша', accent:'green' }
+  flowpay:{title:'FlowPay', subtitle:'Цифровой банк с ИИ-арбитром', type:'UX/UI · концепт', number:'01', accent:'violet', summary:'Банк, который помогает проводить безопасные сделки между людьми, которые пока не доверяют друг другу.', brief:'Онлайн-сделки часто срываются: исполнитель боится остаться без оплаты, заказчик — не получить результат, а нейтральной стороны для разбора спора нет.', solution:'«Скрепа» сопровождает сделку в чате, фиксирует условия и помогает разбирать спор. Деньги остаются под защитой эскроу до выполнения договорённостей.', result:'Концепт цифрового банка: сценарии, дизайн-система и интерактивный прототип с переводами и сделками.', tools:'UX/UI · сценарии · прототип'},
+  sample02:{title:'Проект 02',subtitle:'Короткое описание проекта',type:'UX/UI · веб',number:'02',accent:'blue',summary:'Заглушка для короткого вступления к проекту.',brief:'Здесь будет задача проекта — в одном или двух предложениях.',solution:'Здесь будет ключевое решение и логика интерфейса.',result:'Здесь будет результат проекта или ссылка на демо.',tools:'UX/UI · Figma'},
+  sample03:{title:'Проект 03',subtitle:'Короткое описание проекта',type:'Веб · концепт',number:'03',accent:'amber',summary:'Заглушка для краткого описания проекта.',brief:'Задача проекта появится здесь.',solution:'Ключевое решение появится здесь.',result:'Результат появится здесь.',tools:'Веб-дизайн · прототип'},
+  sample04:{title:'Проект 04',subtitle:'Короткое описание проекта',type:'Продукт · интерфейс',number:'04',accent:'blue',summary:'Заглушка для краткого описания проекта.',brief:'Задача проекта появится здесь.',solution:'Ключевое решение появится здесь.',result:'Результат появится здесь.',tools:'Продуктовый дизайн · Figma'},
+  game01:{title:'Игровой проект',subtitle:'Интерактивная сцена и механики',type:'Игры · прототип',number:'01',accent:'violet',summary:'Заглушка игрового проекта: короткий текст о механике и ощущении.',brief:'Какую игровую ситуацию или эмоцию хотелось проверить?',solution:'Один основной сценарий, в котором управление и обратная связь раскрывают механику.',result:'Здесь появятся материалы и ссылка на интерактивное демо.',tools:'Three.js · интерактив'},
+  game02:{title:'Эксперимент 02',subtitle:'Игровой прототип',type:'Игры · эксперимент',number:'02',accent:'blue',summary:'Заглушка для описания игрового эксперимента.',brief:'Здесь будет задача эксперимента.',solution:'Здесь будет краткое объяснение механики.',result:'Здесь будет результат и ссылка на демо.',tools:'Creative coding'},
+  art01:{title:'Визуальная история',subtitle:'Афиша · графика',type:'Арт · графический дизайн',number:'01',accent:'amber',summary:'Заглушка для афиши, графической работы или визуального исследования.',brief:'Какую идею нужно было передать и для кого?',solution:'Короткий рассказ о композиции и визуальном приёме.',result:'Здесь будет итоговая работа или серия.',tools:'Графика · типографика'},
+  art02:{title:'Знак 02',subtitle:'Айдентика · логотип',type:'Арт · айдентика',number:'02',accent:'violet',summary:'Заглушка проекта айдентики.',brief:'Задача и контекст бренда.',solution:'Логика знака и визуальной системы.',result:'Результат айдентики.',tools:'Айдентика · Figma'},
+  art03:{title:'Плакат 03',subtitle:'Графический дизайн',type:'Арт · плакат',number:'03',accent:'blue',summary:'Заглушка проекта плаката.',brief:'Задача плаката.',solution:'Композиция, образ и типографика.',result:'Готовая визуальная работа.',tools:'Типографика · графика'},
+  art04:{title:'Эксперимент 04',subtitle:'Визуальный эксперимент',type:'Арт · исследование',number:'04',accent:'amber',summary:'Заглушка для свободного визуального исследования.',brief:'Отправная точка эксперимента.',solution:'Выбранный визуальный ход.',result:'Итоговая серия или один артефакт.',tools:'Графика · эксперимент'}
 };
 const SECTIONS = {
-  design:{title:'Дизайн',lead:'Проектирую интерфейсы и визуальные системы: от логики сценария до деталей, которые делают продукт понятным и живым.',focus:'UX/UI · сайты · айдентика',projects:['flowpay','microplant','dreamer','mortgage','incube','epishik']},
-  dev:{title:'Код',lead:'Собираю идеи в работающие прототипы — чтобы интерфейс можно было не только рассмотреть, но и проверить в действии.',focus:'HTML · CSS · JavaScript',projects:['flowpay','mortgage','microplant','incube']},
-  games:{title:'Игры',lead:'Интерактивные сцены, игровые механики и эксперименты с тем, как цифровая среда отвечает на действия человека.',focus:'Three.js · интерактив',projects:['game','dreamer']},
-  art:{title:'Арт',lead:'Графика и визуальные истории: афиши, айдентика и композиции, в которых у изображения есть характер.',focus:'Графика · типографика',projects:['poster','logo','short','river']}
+  design:{title:'Дизайн',lead:'Интерфейсы и цифровые продукты. Здесь будут проекты о том, как идея превращается в понятный пользовательский сценарий.',focus:'UX/UI · веб · продукты',projects:['flowpay','sample02','sample03','sample04']},
+  dev:{title:'Код',lead:'Интерактивные прототипы и небольшие цифровые инструменты. В этой категории можно показать результат не только в макете, но и в действии.',focus:'HTML · CSS · JavaScript',projects:['flowpay','sample02','sample03','sample04']},
+  games:{title:'Игры',lead:'Игровые механики, интерактивные сцены и эксперименты с поведением цифровой среды.',focus:'Игровые механики · интерактив',projects:['game01','game02']},
+  art:{title:'Арт',lead:'Графика, типографика и визуальные эксперименты — отдельное пространство для выразительных образов.',focus:'Графика · типографика',projects:['art01','art02','art03','art04']}
 };
 
 const sectionEl = document.getElementById('section');
@@ -1063,23 +1095,25 @@ let sectionReturn = null;
 let projectReturn = null;
 let currentProjectCount = 0;
 let currentProjectPage = 0;
-const PROJECTS_PER_PAGE = 4;
+function pageSize() { return body.dataset.view === 'mobile' ? 1 : 4; }
 
 function buildCells(projectIds, page = 0) {
+  const perPage = pageSize();
   currentProjectIds = projectIds;
   currentProjectCount = projectIds.length;
-  const pages = Math.max(1, Math.ceil(currentProjectCount / PROJECTS_PER_PAGE));
+  const pages = Math.max(1, Math.ceil(currentProjectCount / perPage));
   currentProjectPage = Math.min(Math.max(0, page), pages - 1);
-  const actualCount = Math.max(0, Math.min(PROJECTS_PER_PAGE, currentProjectCount - currentProjectPage * PROJECTS_PER_PAGE));
+  const actualCount = Math.max(0, Math.min(perPage, currentProjectCount - currentProjectPage * perPage));
   sectionGrid.replaceChildren();
-  const shown = projectIds.slice(currentProjectPage * PROJECTS_PER_PAGE, currentProjectPage * PROJECTS_PER_PAGE + actualCount);
+  const shown = projectIds.slice(currentProjectPage * perPage, currentProjectPage * perPage + actualCount);
   shown.forEach((id, index) => {
     const data = PROJECTS[id];
     const cell = document.createElement('button');
     cell.type = 'button';
     cell.className = 'project-card';
     cell.setAttribute('aria-label', `Открыть кейс «${data.title}»`);
-    cell.innerHTML = `<img class="project-card__image" src="${data.image ? ASSET + encodeURIComponent(data.image) : ''}" alt="" ${data.image ? 'loading="lazy"' : 'hidden'}><span class="project-card__wash"></span><span class="project-card__type">${data.type.split('·')[0].trim()}</span><span class="project-card__open" aria-hidden="true">↗</span><span class="project-card__copy"><span class="project-card__title">${data.title}</span><span class="project-card__subtitle">${data.subtitle}</span></span>`;
+    cell.classList.add(`project-card--${data.accent}`);
+    cell.innerHTML = `<span class="project-card__orb" aria-hidden="true"></span><span class="project-card__type">${data.number} <i>·</i> ${data.type.split('·')[0].trim()}</span><span class="project-card__open" aria-hidden="true">↗</span><span class="project-card__copy"><span class="project-card__title">${data.title}</span><span class="project-card__subtitle">${data.subtitle}</span></span>`;
     cell.addEventListener('click', () => openProject(id, cell));
     sectionGrid.appendChild(cell);
   });
@@ -1107,25 +1141,36 @@ function openProject(id, trigger) {
   if (!p) return;
   projectReturn = trigger || document.activeElement;
   const isFlowpay = id === 'flowpay';
-  const visualImage = isFlowpay ? 'flowpay-1.png' : p.image;
   const blocks = [['01', 'Задача', p.brief], ['02', 'Решение', p.solution], ['03', 'Результат', p.result]];
-  const links = `${p.link ? `<a class="case-detail__link" href="${p.link}" target="_blank" rel="noreferrer">Открыть прототип ↗</a>` : ''}${p.video ? `<a class="case-detail__link case-detail__link--quiet" href="${p.video}" target="_blank" rel="noreferrer">Видео кейса ↗</a>` : ''}`;
+
   const sectionId = Object.keys(SECTIONS).find(key => SECTIONS[key].title === sectionName.textContent);
   const detail = document.getElementById('caseDetail');
   detail.innerHTML = `<div class="case-detail__inner">
     <div class="case-detail__top"><button class="case-detail__back" id="caseBack"><span aria-hidden="true">←</span> К проектам</button><span class="case-detail__crumb">${SECTIONS[sectionId].title} <span aria-hidden="true">/</span> ${p.title}</span></div>
-    <div class="case-detail__hero"><div><div class="case-detail__kicker">${p.type}</div><h1 class="case-detail__title">${p.title}</h1><p class="case-detail__summary">${p.summary}</p><div class="case-detail__chips">${p.tools.split('·').map(x => `<span>${x.trim()}</span>`).join('')}</div><div class="case-detail__links">${links}</div></div>
-      <div class="case-detail__visual ${isFlowpay ? 'case-detail__visual--flowpay' : ''}">${visualImage ? `<img src="${ASSET + encodeURIComponent(visualImage)}" alt="Визуальный материал проекта ${p.title}" onerror="this.style.display='none'">` : ''}<div class="case-detail__visual-note"><small>${isFlowpay ? 'Ключевой сценарий' : 'Визуальная концепция'}</small>${isFlowpay ? 'Безопасная сделка — от первого сообщения до выплаты' : p.subtitle}</div></div>
+    <div class="case-detail__hero"><div><div class="case-detail__kicker">${p.type}</div><h1 class="case-detail__title">${p.title}</h1><p class="case-detail__summary">${p.summary}</p><div class="case-detail__chips">${p.tools.split('·').map(x => `<span>${x.trim()}</span>`).join('')}</div><div class="case-detail__links"><a class="case-detail__link" href="https://t.me/zeletsky" target="_blank" rel="noreferrer">Обсудить проект ↗</a></div></div>
+      <div class="case-detail__visual case-detail__visual--${p.accent}"><span class="case-detail__visual-index">${p.number}</span><div class="case-detail__visual-note"><small>${isFlowpay ? 'Ключевой сценарий' : 'Заглушка проекта'}</small>${isFlowpay ? 'Безопасная сделка — от первого сообщения до выплаты' : p.subtitle}</div></div>
     </div>
     <div class="case-detail__facts"><div class="case-detail__fact"><small>Роль</small><strong>${isFlowpay ? 'UX/UI · продуктовый дизайн' : p.type}</strong></div><div class="case-detail__fact"><small>Подход</small><strong>${isFlowpay ? 'Сценарии · состояния · доверие' : 'Задача · интерфейс · проверка'}</strong></div><div class="case-detail__fact"><small>Инструменты</small><strong>${p.tools}</strong></div></div>
     <div class="case-detail__story-title"><h3>От задачи к решению</h3><p>${isFlowpay ? 'Главные решения работают вместе: условия зафиксированы, деньги защищены, спор разбирает нейтральная сторона.' : 'Короткий разбор логики кейса. Визуалы и детали можно дополнить по мере готовности материалов.'}</p></div>
-    <div class="case-detail__story">${blocks.map(([n, title, text]) => `<article class="case-detail__block"><small>${n} / 03</small><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>
+    <div class="case-detail__story">${blocks.map(([n, title, text]) => `<article class="case-detail__block"><small>${n} / 03</small><h4>${title}</h4><p>${text}</p></article>`).join('')}</div><div class="case-detail__mobile-pager"><button type="button" id="casePrev" aria-label="Предыдущий слайд">←</button><span id="casePage">1 / 2</span><button type="button" id="caseNext" aria-label="Следующий слайд">→</button></div>
   </div>`;
   body.dataset.screen = 'project';
   sectionEl.inert = true;
   detail.scrollTop = 0;
+  detail.dataset.step = '1';
   detail.querySelector('#caseBack').addEventListener('click', closeProject);
+  detail.querySelector('#casePrev').addEventListener('click', () => setCaseStep(1));
+  detail.querySelector('#caseNext').addEventListener('click', () => setCaseStep(2));
+  setCaseStep(1);
   detail.querySelector('#caseBack').focus();
+}
+
+function setCaseStep(step) {
+  const detail = document.getElementById('caseDetail');
+  detail.dataset.step = String(step);
+  detail.querySelector('#casePage').textContent = `${step} / 2`;
+  detail.querySelector('#casePrev').disabled = step === 1;
+  detail.querySelector('#caseNext').disabled = step === 2;
 }
 
 function closeProject() {
@@ -1141,7 +1186,7 @@ function openSection(id) {
   sectionReturn = from || document.querySelector('.card[data-dir="' + id + '"]');
   sectionName.textContent = data.title;
   sectionLead.textContent = data.lead;
-  sectionActions.innerHTML = `<span class="section__focus">${data.focus}</span><span class="section__total">${data.projects.length} проектов</span>`;
+  sectionActions.innerHTML = `<span class="section__focus">${data.focus}</span><a class="section__contact" href="https://t.me/zeletsky" target="_blank" rel="noreferrer">Telegram ↗</a><a class="section__contact section__contact--quiet" href="mailto:yan.zeletsky@yandex.ru">Почта ↗</a>`;
   sectionEl.classList.remove('is-open');
   
   body.dataset.screen = 'section';
