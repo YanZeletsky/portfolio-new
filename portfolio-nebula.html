@@ -404,14 +404,14 @@ body[data-view="desktop"] .section__grid {
 
 /* Desktop layouts use equal tracks; five cards are centered on the last row. */
 body[data-view="desktop"] .section__grid[data-count="1"] { grid-template-rows: minmax(0, 1fr); }
-body[data-view="desktop"] .section__grid[data-count="1"] .cell { grid-column: 1 / -1; grid-row: 1; }
+body[data-view="desktop"] .section__grid[data-count="1"] .project-card { grid-column: 1 / -1; grid-row: 1; }
 body[data-view="desktop"] .section__grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
 body[data-view="desktop"] .section__grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
-body[data-view="desktop"] .section__grid[data-count="4"] .cell { grid-column: span 3; }
-body[data-view="desktop"] .section__grid[data-count="5"] .cell:nth-child(-n+3) { grid-column: span 2; }
-body[data-view="desktop"] .section__grid[data-count="5"] .cell:nth-child(4) { grid-column: 2 / span 2; }
-body[data-view="desktop"] .section__grid[data-count="5"] .cell:nth-child(5) { grid-column: 4 / span 2; }
-body[data-view="desktop"] .section__grid[data-count="6+"] .cell { grid-column: span 2; }
+body[data-view="desktop"] .section__grid[data-count="4"] .project-card { grid-column: span 3; }
+body[data-view="desktop"] .section__grid[data-count="5"] .project-card:nth-child(-n+3) { grid-column: span 2; }
+body[data-view="desktop"] .section__grid[data-count="5"] .project-card:nth-child(4) { grid-column: 2 / span 2; }
+body[data-view="desktop"] .section__grid[data-count="5"] .project-card:nth-child(5) { grid-column: 4 / span 2; }
+body[data-view="desktop"] .section__grid[data-count="6+"] .project-card { grid-column: span 2; }
 
 .section__pager {
   flex: none;
@@ -498,19 +498,19 @@ body[data-view="mobile"] .section.is-open .section__chevron svg { transform: rot
 body[data-view="mobile"] .section__grid {
   flex: 1 1 auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   min-height: 0;
 }
 body[data-view="mobile"] .section__gallery { flex: 1 1 auto; }
 
 body[data-view="mobile"] .section__grid[data-count="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-body[data-view="mobile"] .section__grid[data-count="1"] .cell { grid-column: 1; grid-row: 1; }
+body[data-view="mobile"] .section__grid[data-count="1"] .project-card { grid-column: 1; grid-row: 1; }
 body[data-view="mobile"] .section__grid[data-count="2"] { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
-body[data-view="mobile"] .section__grid[data-count="2"] .cell { grid-column: 1; }
+body[data-view="mobile"] .section__grid[data-count="2"] .project-card { grid-column: 1; }
 body[data-view="mobile"] .section__grid[data-count="3"] { grid-template-rows: repeat(2, minmax(0, 1fr)); }
-body[data-view="mobile"] .section__grid[data-count="3"] .cell:nth-child(3) { grid-column: 1 / -1; }
-body[data-view="mobile"] .section__grid[data-count="5"] .cell:nth-child(5) { grid-column: 1 / -1; width: calc(50% - var(--gap) / 2); justify-self: center; }
-body[data-view="mobile"] .cell { min-height: 0; }
+body[data-view="mobile"] .section__grid[data-count="3"] .project-card:nth-child(3) { grid-column: 1 / -1; }
+body[data-view="mobile"] .section__grid[data-count="5"] .project-card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - var(--gap) / 2); justify-self: center; }
+body[data-view="mobile"] .project-card { min-height: 0; }
 
 body[data-view="mobile"] .section.is-open { padding: 0; }
 body[data-view="mobile"] .section.is-open .section__panel {
@@ -537,6 +537,93 @@ body[data-view="mobile"] .section.is-open .section__body {
 body[data-view="mobile"] .section.is-open .section__grid { display: none; }
 body[data-view="mobile"] .section__pager { min-height: 36px; }
 body[data-view="mobile"]:not(.is-real-mobile) .section { padding-top: var(--space-3); }
+
+/* Case UI: keep the existing home screen; give categories and cases a clear hierarchy. */
+body[data-screen="section"][data-view="desktop"] .section { grid-template-columns: minmax(260px, 30%) minmax(0, 1fr); gap: clamp(18px, 2.5vw, 36px); }
+body[data-screen="section"] .section__panel { padding: clamp(20px, 2.4vw, 36px); border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); background: linear-gradient(160deg, rgba(28,32,49,.82), rgba(10,11,19,.78)); backdrop-filter: blur(18px); }
+body[data-screen="section"] .section__bar { border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 18px; }
+body[data-screen="section"] .section__body { padding-top: clamp(20px, 4vh, 48px); }
+body[data-screen="section"] .section__lead { font-size: clamp(14px, 1.15vw, 17px); line-height: 1.65; color: rgba(255,255,255,.78); }
+body[data-screen="section"] .section__actions { margin-top: auto; }
+body[data-screen="section"] .section__gallery { gap: 12px; }
+body[data-screen="section"] .section__grid { gap: var(--gap); }
+.project-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 0; padding: 0; overflow: hidden; text-align: left; color: #fff; cursor: pointer; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: #14151f; isolation: isolate; transition: transform .35s var(--ease), border-color .3s, box-shadow .3s; }
+.project-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.38); box-shadow: 0 18px 42px rgba(0,0,0,.22); }
+.project-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .65s var(--ease); }
+.project-card:hover .project-card__image { transform: scale(1.035); }
+.project-card__wash { position:absolute; inset:0; z-index:-1; background: linear-gradient(180deg,rgba(7,8,14,.02) 16%,rgba(7,8,14,.18) 42%,rgba(7,8,14,.92) 100%); }
+.project-card__type { position:absolute; top:14px; left:14px; padding:7px 10px; border:1px solid rgba(255,255,255,.25); border-radius:99px; background:rgba(5,6,12,.36); backdrop-filter:blur(12px); font-size:10px; letter-spacing:.04em; }
+.project-card__open { position:absolute; top:12px; right:12px; width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:rgba(5,6,12,.38); border:1px solid rgba(255,255,255,.25); transition:transform .3s,background .3s; }
+.project-card:hover .project-card__open { transform:rotate(45deg); background:rgba(255,255,255,.18); }
+.project-card__copy { padding:clamp(14px,1.8vw,24px); }
+.project-card__title { display:block; font-size:clamp(17px,2vw,26px); font-weight:600; line-height:1.08; letter-spacing:-.04em; }
+.project-card__subtitle { display:block; margin-top:6px; color:rgba(255,255,255,.72); font-size:clamp(10px,.9vw,12px); }
+.case-detail { display:none; position:absolute; inset:0; z-index:8; overflow:auto; padding:clamp(16px,2.5vw,36px); scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.3) transparent; background:linear-gradient(145deg,rgba(7,8,15,.98),rgba(10,12,20,.98)); }
+body[data-screen="project"] #section { display:none !important; }
+body[data-screen="project"] .case-detail { display:block; }
+.case-detail__inner { max-width:1480px; margin:0 auto; }
+.case-detail__top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:clamp(18px,3vh,34px); }
+.case-detail__back { display:flex; align-items:center; gap:10px; min-height:42px; padding:0 16px; border:1px solid rgba(255,255,255,.2); border-radius:99px; color:#f4f4fa; background:rgba(255,255,255,.06); cursor:pointer; }
+.case-detail__back:hover { background:rgba(255,255,255,.14); }
+.case-detail__crumb { color:rgba(255,255,255,.48); font-size:11px; }
+.case-detail__hero { display:grid; grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr); gap:clamp(22px,4vw,58px); align-items:center; }
+.case-detail__kicker { color:#c5a9ff; font-size:10px; letter-spacing:.16em; text-transform:uppercase; }
+.case-detail__title { margin:14px 0; font-size:clamp(38px,6vw,76px); line-height:.94; letter-spacing:-.07em; font-weight:600; }
+.case-detail__summary { max-width:42em; color:rgba(255,255,255,.72); font-size:clamp(13px,1.2vw,16px); line-height:1.7; }
+.case-detail__chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px; }
+.case-detail__chips span { padding:7px 10px; border:1px solid rgba(255,255,255,.15); border-radius:99px; color:rgba(255,255,255,.75); font-size:10px; }
+.case-detail__links { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+.case-detail__link { display:inline-flex; align-items:center; gap:9px; min-height:42px; padding:0 16px; text-decoration:none; border-radius:99px; background:#d9c8ff; color:#181222; font-size:11px; font-weight:600; }
+.case-detail__link--quiet { background:rgba(255,255,255,.07); color:#f5f3fa; border:1px solid rgba(255,255,255,.18); }
+.case-detail__visual { position:relative; min-height:clamp(260px,42vh,440px); overflow:hidden; border:1px solid rgba(255,255,255,.16); border-radius:var(--radius); background:radial-gradient(ellipse at 52% 42%,rgba(166,112,255,.75),transparent 33%),radial-gradient(ellipse at 70% 80%,rgba(37,172,199,.48),transparent 45%),linear-gradient(135deg,#23203d,#12121e 70%); display:grid; place-items:center; }
+.case-detail__visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.58; mix-blend-mode:screen; }
+.case-detail__visual-note { position:relative; max-width:75%; padding:18px 22px; border:1px solid rgba(255,255,255,.25); border-radius:18px; background:rgba(9,10,20,.68); backdrop-filter:blur(15px); font-size:clamp(15px,2vw,24px); line-height:1.3; box-shadow:0 20px 55px rgba(0,0,0,.24); }
+.case-detail__visual-note small { display:block; margin-bottom:10px; color:#c5a9ff; font-size:9px; text-transform:uppercase; letter-spacing:.13em; }
+.case-detail__facts { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin:clamp(18px,3vh,32px) 0; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:16px; background:rgba(255,255,255,.12); }
+.case-detail__fact { padding:15px 18px; background:rgba(15,16,25,.94); }
+.case-detail__fact small { display:block; color:rgba(255,255,255,.45); text-transform:uppercase; letter-spacing:.12em; font-size:9px; }
+.case-detail__fact strong { display:block; margin-top:7px; color:rgba(255,255,255,.86); font-size:12px; font-weight:500; }
+.case-detail__story-title { display:flex; align-items:end; justify-content:space-between; gap:20px; margin:26px 0 14px; }
+.case-detail__story-title h3 { margin:0; font-size:clamp(22px,3vw,34px); letter-spacing:-.055em; font-weight:500; }
+.case-detail__story-title p { max-width:390px; margin:0; color:rgba(255,255,255,.5); font-size:11px; line-height:1.55; }
+.case-detail__story { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.case-detail__block { padding:18px; border:1px solid rgba(255,255,255,.12); border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); }
+.case-detail__block small { color:#c5a9ff; font-size:9px; letter-spacing:.12em; }
+.case-detail__block h4 { margin:11px 0 7px; font-size:14px; font-weight:600; }
+.case-detail__block p { margin:0; color:rgba(255,255,255,.65); font-size:11px; line-height:1.7; }
+body[data-screen="project"] .home { visibility:hidden; pointer-events:none; }
+body[data-screen="project"] #stage { touch-action:auto; }
+.case-detail { touch-action:pan-y; }
+.section__focus,.section__total { display:inline-flex; align-items:center; min-height:34px; padding:0 12px; border:1px solid rgba(255,255,255,.18); border-radius:99px; color:rgba(255,255,255,.72); font-size:10px; }
+.section__focus { background:rgba(255,255,255,.06); }
+.section__total { color:#d6c2ff; border-color:rgba(197,169,255,.28); }
+@media (max-width: 760px) {
+  body[data-screen="section"] .section { gap:var(--space-3); }
+  body[data-screen="section"] .section__panel { padding:var(--space-2) var(--space-3); border-radius:18px; }
+  body[data-screen="section"] .section__bar { border:0; padding:0; }
+  body[data-screen="section"] .section__name { font-size:16px; }
+  body[data-screen="section"] .section__lead { font-size:13px; }
+  body[data-screen="section"] .section.is-open .section__panel { background:#0b0c14; }
+  .project-card { border-radius:18px; }
+  .project-card__type { top:9px; left:9px; font-size:8px; padding:6px 8px; }
+  .project-card__open { top:8px; right:8px; width:28px; height:28px; }
+  .project-card__copy { padding:12px; }
+  .project-card__title { font-size:15px; }
+  .project-card__subtitle { font-size:9px; }
+  .case-detail { padding:12px; }
+  .case-detail__crumb { display:none; }
+  .case-detail__hero { grid-template-columns:1fr; gap:16px; }
+  .case-detail__visual { min-height:230px; }
+  .case-detail__title { font-size:42px; margin:10px 0; }
+  .case-detail__summary { font-size:12px; }
+  .case-detail__chips { margin-top:13px; }
+  .case-detail__links { margin-top:15px; }
+  .case-detail__facts { grid-template-columns:1fr 1fr; }
+  .case-detail__fact:last-child { grid-column:1/-1; }
+  .case-detail__story-title { display:block; }
+  .case-detail__story-title p { margin-top:7px; }
+  .case-detail__story { grid-template-columns:1fr; }
+}
 
 </style>
 </head>
@@ -656,6 +743,7 @@ body[data-view="mobile"]:not(.is-real-mobile) .section { padding-top: var(--spac
     </nav>
   </div>
 </section>
+<section class="case-detail" id="caseDetail" aria-label="Кейс проекта"></section>
 </div>
 
 <script>
@@ -938,12 +1026,25 @@ const viewButtons = document.querySelectorAll('.switch button');
 const cards = document.querySelectorAll('.card');
 const narrowMQ = matchMedia('(max-width: 760px)');
 
-/* MOCK DATA: Number of projects per section */
+const ASSET = 'https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/';
+const PROJECTS = {
+  flowpay: { title:'FlowPay', subtitle:'Цифровой банк с ИИ-арбитром', type:'UX/UI · продуктовый дизайн', image:'flowpay.png', summary:'Концепт цифрового банка, где главная ценность — безопасные сделки между людьми, которые раньше не могли доверять друг другу.', brief:'Онлайн-сделки между незнакомыми людьми срываются из-за недоверия: исполнитель боится, что ему не заплатят, заказчик — что не получит результат, а рассудить спор некому.', solution:'В центре продукта — «Скрепа», ИИ-арбитр: он сопровождает сделку в чате, фиксирует условия, удерживает деньги на эскроу и помогает решить спор по заранее согласованным критериям.', result:'Интерактивный концепт цифрового банка: исследование, user flow, дизайн-система и прототип со сделками, переводами и live-demo арбитража.', tools:'UX/UI · продуктовый дизайн · HTML/CSS/JS · прототип', link:'https://yanzeletsky.github.io/FlowPay/', video:'https://vkvideo.ru/video-239041389_456239024', accent:'violet' },
+  microplant: { title:'MicroPlant', subtitle:'ERP-система для фермы микрозелени', type:'UX/UI · продукт', image:'preview-microplant.png', summary:'Рабочая панель, которая собирает производство и заказы фермы в одном понятном интерфейсе.', brief:'Команде важно быстро видеть, что посеяно, что готово к сбору и какие заказы требуют внимания.', solution:'Основные статусы и действия собраны в общей панели: меньше поиска по таблицам, быстрее переход от проблемы к следующему шагу.', result:'Концепция ERP-интерфейса и ключевые сценарии для ежедневной работы фермы.', tools:'UX/UI · структура экранов · прототипирование', accent:'green' },
+  dreamer: { title:'Сновидец', subtitle:'Приложение для осознанных сновидений', type:'UX/UI · мобильное приложение', image:'preview-snovidets.png', summary:'Концепт приложения для тех, кто хочет замечать повторяющиеся детали снов и вести личный дневник.', brief:'Запись сна нужно сделать сразу после пробуждения, пока детали не забылись. Длинные формы мешают этому моменту.', solution:'Короткий сценарий записи, бережная подача и простая навигация помогают возвращаться к заметкам и находить повторяющиеся мотивы.', result:'Концепт мобильного продукта с быстрым дневником и способом замечать свои паттерны.', tools:'UX/UI · мобильный интерфейс · Figma', accent:'dream' },
+  mortgage: { title:'Ипотечный калькулятор', subtitle:'Интерактивный финансовый инструмент', type:'UX/UI · frontend', image:'ipoteka.png', summary:'Калькулятор показывает не только платёж, но и то, как условия кредита меняют структуру долга.', brief:'Банковские калькуляторы часто перегружены или скрывают график платежей за таблицами. Изменения параметров сложно оценить наглядно.', solution:'Параметры расположены рядом с результатом; интерактивный график перестраивается сразу и позволяет разбирать платежи по годам.', result:'HTML-прототип с четырьмя цветовыми темами, аннуитетным расчётом и демо-режимом.', tools:'HTML/CSS/JS · Chart.js · адаптивный интерфейс', link:'https://yanzeletsky.github.io/Ipoteka/', accent:'blue' },
+  incube: { title:'InCube', subtitle:'Сайт инди-студии разработки', type:'Веб-дизайн · прототипирование', image:'preview-incube.png', summary:'Сайт-витрина, который сам становится доказательством уровня студии.', brief:'InCube нужна была ясная презентация услуг без лишних страниц и маркетинговых клише.', solution:'Все направления собраны в одной структуре. Прямой тон и аккуратная подача помогают быстро оценить возможности команды.', result:'Прототип и дизайн лендинга, работающего как самодостаточный аргумент в пользу студии.', tools:'Веб-дизайн · Figma · прототипирование', accent:'blue' },
+  epishik: { title:'Эпишик', subtitle:'Сайт студии лазерной эпиляции', type:'Веб-дизайн · сайт', image:'preview-epishik.png', summary:'Лендинг, который проводит клиента от первого знакомства с услугой до записи.', brief:'Здесь раскрывается задача бизнеса и вопросы, на которые клиенту важно получить ответ до записи.', solution:'Структура сайта и визуальные акценты помогают быстро разобраться в услугах, условиях и следующем шаге.', result:'Дизайн и прототип страницы студии. Материалы кейса можно раскрыть экранами и метриками.', tools:'Веб-дизайн · Figma · прототипирование', accent:'rose' },
+  game: { title:'Игровой проект', subtitle:'Интерактивная сцена и механики', type:'Игры · creative coding', image:'', summary:'Эксперимент с атмосферой и взаимодействием — здесь будет живой игровой прототип.', brief:'Заглушка для задачи игрового проекта: какую эмоцию или механику нужно было проверить.', solution:'Один ясный игровой сценарий, в котором управление и обратная связь помогают почувствовать механику.', result:'Здесь появятся скриншоты, короткое описание хода разработки и ссылка на демо.', tools:'Three.js · интерактив · прототипирование', accent:'rose' },
+  poster: { title:'Чебатков', subtitle:'Афиша стендап-концерта', type:'Графический дизайн · афиша', image:'Чебатков.png', summary:'Визуальная история для афиши концерта — крупный образ и ясная типографика.', brief:'Афиша должна быстро передавать характер выступления и оставаться читаемой в цифровой ленте.', solution:'Контрастная типографика и центральный визуальный образ формируют понятную иерархию.', result:'Готовая афиша концерта Евгения Чебаткова «На других берегах».', tools:'Графический дизайн · типографика', accent:'rose' },
+  logo: { title:'Miloslava Family', subtitle:'Знак семейного бренда', type:'Айдентика · логотип', image:'Miloslava.svg', summary:'Тёплый знак для семейного бренда одежды ручной работы из натуральных материалов.', brief:'Логотип должен передавать теплоту ручного труда, натуральность и семейные ценности.', solution:'Мягкая рукописная пластика и спокойный характер знака поддерживают ощущение заботы.', result:'Знак стал основой айдентики бренда и работает на бирке одежды и в интернет-магазине.', tools:'Illustrator · Figma · айдентика', accent:'green' },
+  short: { title:'Коротко', subtitle:'Промо-баннер', type:'Графический дизайн · баннер', image:'Коротко.png', summary:'Промо-баннер для офлайн-сервиса ясной речи.', brief:'Нужно было быстро сообщить об акции и перевести внимание к следующему действию.', solution:'Оффер, иллюстрация и QR-код собраны в короткую, легко сканируемую композицию.', result:'Готовый промо-баннер с акционным предложением.', tools:'Графический дизайн · композиция', accent:'blue' },
+  river: { title:'Сплав по реке Тверца', subtitle:'Афиша мероприятия', type:'Графический дизайн · афиша', image:'Сплав_по_реке_Тверца.png', summary:'Афиша SUP-сплава по маршруту Торжок — Тверь.', brief:'Визуально объединить природу, маршрут и ощущение приключения.', solution:'Пейзажная композиция поддерживает атмосферу поездки и помогает афише выделиться.', result:'Готовая афиша мероприятия.', tools:'Графический дизайн · афиша', accent:'green' }
+};
 const SECTIONS = {
-  design: { title: 'Дизайн', lead: 'Интерфейсы, сайты и визуальные системы. Проектирую так, чтобы было ясно, красиво и немного дерзко.', count: 5 },
-  dev: { title: 'Код', lead: 'Приложения и интерактив: PWA, частицы, живые фичи.', count: 3 },
-  games: { title: 'Игры', lead: 'Three.js, toon и магия.', count: 2 },
-  art: { title: 'Арт', lead: 'Всё остальное.', count: 4 }
+  design:{title:'Дизайн',lead:'Проектирую интерфейсы и визуальные системы: от логики сценария до деталей, которые делают продукт понятным и живым.',focus:'UX/UI · сайты · айдентика',projects:['flowpay','microplant','dreamer','mortgage','incube','epishik']},
+  dev:{title:'Код',lead:'Собираю идеи в работающие прототипы — чтобы интерфейс можно было не только рассмотреть, но и проверить в действии.',focus:'HTML · CSS · JavaScript',projects:['flowpay','mortgage','microplant','incube']},
+  games:{title:'Игры',lead:'Интерактивные сцены, игровые механики и эксперименты с тем, как цифровая среда отвечает на действия человека.',focus:'Three.js · интерактив',projects:['game','dreamer']},
+  art:{title:'Арт',lead:'Графика и визуальные истории: афиши, айдентика и композиции, в которых у изображения есть характер.',focus:'Графика · типографика',projects:['poster','logo','short','river']}
 };
 
 const sectionEl = document.getElementById('section');
@@ -954,37 +1055,43 @@ const pageNext = document.getElementById('pageNext');
 const pageLabel = document.getElementById('pageLabel');
 const sectionName = document.getElementById('sectionName');
 const sectionLead = document.getElementById('sectionLead');
+const sectionActions = document.querySelector('.section__actions');
 const sectionChevron = document.getElementById('sectionChevron');
 const sectionBody = document.getElementById('sectionBody');
 const homeEl = document.querySelector('.home');
 let sectionReturn = null;
+let projectReturn = null;
 let currentProjectCount = 0;
 let currentProjectPage = 0;
-const PROJECTS_PER_PAGE = 6;
+const PROJECTS_PER_PAGE = 4;
 
-function buildCells(count, page = 0) {
-  currentProjectCount = Math.max(0, Number(count) || 0);
+function buildCells(projectIds, page = 0) {
+  currentProjectIds = projectIds;
+  currentProjectCount = projectIds.length;
   const pages = Math.max(1, Math.ceil(currentProjectCount / PROJECTS_PER_PAGE));
   currentProjectPage = Math.min(Math.max(0, page), pages - 1);
   const actualCount = Math.max(0, Math.min(PROJECTS_PER_PAGE, currentProjectCount - currentProjectPage * PROJECTS_PER_PAGE));
   sectionGrid.replaceChildren();
-  for (let i = 0; i < actualCount; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'cell';
-    cell.setAttribute('aria-hidden', 'true');
+  const shown = projectIds.slice(currentProjectPage * PROJECTS_PER_PAGE, currentProjectPage * PROJECTS_PER_PAGE + actualCount);
+  shown.forEach((id, index) => {
+    const data = PROJECTS[id];
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'project-card';
+    cell.setAttribute('aria-label', `Открыть кейс «${data.title}»`);
+    cell.innerHTML = `<img class="project-card__image" src="${data.image ? ASSET + encodeURIComponent(data.image) : ''}" alt="" ${data.image ? 'loading="lazy"' : 'hidden'}><span class="project-card__wash"></span><span class="project-card__type">${data.type.split('·')[0].trim()}</span><span class="project-card__open" aria-hidden="true">↗</span><span class="project-card__copy"><span class="project-card__title">${data.title}</span><span class="project-card__subtitle">${data.subtitle}</span></span>`;
+    cell.addEventListener('click', () => openProject(id, cell));
     sectionGrid.appendChild(cell);
-  }
+  });
   
-  if (actualCount >= 6) {
-    sectionGrid.dataset.count = '6+';
-  } else {
-    sectionGrid.dataset.count = actualCount;
-  }
+  sectionGrid.dataset.count = actualCount;
   sectionPager.hidden = pages <= 1;
   pagePrev.disabled = currentProjectPage === 0;
   pageNext.disabled = currentProjectPage >= pages - 1;
   pageLabel.textContent = `${currentProjectPage + 1} / ${pages}`;
 }
+
+let currentProjectIds = [];
 
 function syncSectionChrome() {
   const mobile = body.dataset.view === 'mobile';
@@ -995,6 +1102,38 @@ function syncSectionChrome() {
   sectionGrid.setAttribute('aria-hidden', String(mobile && sectionEl.classList.contains('is-open')));
 }
 
+function openProject(id, trigger) {
+  const p = PROJECTS[id];
+  if (!p) return;
+  projectReturn = trigger || document.activeElement;
+  const isFlowpay = id === 'flowpay';
+  const visualImage = isFlowpay ? 'flowpay-1.png' : p.image;
+  const blocks = [['01', 'Задача', p.brief], ['02', 'Решение', p.solution], ['03', 'Результат', p.result]];
+  const links = `${p.link ? `<a class="case-detail__link" href="${p.link}" target="_blank" rel="noreferrer">Открыть прототип ↗</a>` : ''}${p.video ? `<a class="case-detail__link case-detail__link--quiet" href="${p.video}" target="_blank" rel="noreferrer">Видео кейса ↗</a>` : ''}`;
+  const sectionId = Object.keys(SECTIONS).find(key => SECTIONS[key].title === sectionName.textContent);
+  const detail = document.getElementById('caseDetail');
+  detail.innerHTML = `<div class="case-detail__inner">
+    <div class="case-detail__top"><button class="case-detail__back" id="caseBack"><span aria-hidden="true">←</span> К проектам</button><span class="case-detail__crumb">${SECTIONS[sectionId].title} <span aria-hidden="true">/</span> ${p.title}</span></div>
+    <div class="case-detail__hero"><div><div class="case-detail__kicker">${p.type}</div><h1 class="case-detail__title">${p.title}</h1><p class="case-detail__summary">${p.summary}</p><div class="case-detail__chips">${p.tools.split('·').map(x => `<span>${x.trim()}</span>`).join('')}</div><div class="case-detail__links">${links}</div></div>
+      <div class="case-detail__visual ${isFlowpay ? 'case-detail__visual--flowpay' : ''}">${visualImage ? `<img src="${ASSET + encodeURIComponent(visualImage)}" alt="Визуальный материал проекта ${p.title}" onerror="this.style.display='none'">` : ''}<div class="case-detail__visual-note"><small>${isFlowpay ? 'Ключевой сценарий' : 'Визуальная концепция'}</small>${isFlowpay ? 'Безопасная сделка — от первого сообщения до выплаты' : p.subtitle}</div></div>
+    </div>
+    <div class="case-detail__facts"><div class="case-detail__fact"><small>Роль</small><strong>${isFlowpay ? 'UX/UI · продуктовый дизайн' : p.type}</strong></div><div class="case-detail__fact"><small>Подход</small><strong>${isFlowpay ? 'Сценарии · состояния · доверие' : 'Задача · интерфейс · проверка'}</strong></div><div class="case-detail__fact"><small>Инструменты</small><strong>${p.tools}</strong></div></div>
+    <div class="case-detail__story-title"><h3>От задачи к решению</h3><p>${isFlowpay ? 'Главные решения работают вместе: условия зафиксированы, деньги защищены, спор разбирает нейтральная сторона.' : 'Короткий разбор логики кейса. Визуалы и детали можно дополнить по мере готовности материалов.'}</p></div>
+    <div class="case-detail__story">${blocks.map(([n, title, text]) => `<article class="case-detail__block"><small>${n} / 03</small><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>
+  </div>`;
+  body.dataset.screen = 'project';
+  sectionEl.inert = true;
+  detail.scrollTop = 0;
+  detail.querySelector('#caseBack').addEventListener('click', closeProject);
+  detail.querySelector('#caseBack').focus();
+}
+
+function closeProject() {
+  delete body.dataset.screen;
+  sectionEl.inert = false;
+  if (projectReturn && projectReturn.isConnected) projectReturn.focus();
+}
+
 function openSection(id) {
   const data = SECTIONS[id];
   if (!data) return;
@@ -1002,13 +1141,14 @@ function openSection(id) {
   sectionReturn = from || document.querySelector('.card[data-dir="' + id + '"]');
   sectionName.textContent = data.title;
   sectionLead.textContent = data.lead;
+  sectionActions.innerHTML = `<span class="section__focus">${data.focus}</span><span class="section__total">${data.projects.length} проектов</span>`;
   sectionEl.classList.remove('is-open');
   
   body.dataset.screen = 'section';
   homeEl.inert = true;
   
   syncSectionChrome();
-  buildCells(data.count);
+  buildCells(data.projects);
   document.getElementById('sectionBack').focus();
 }
 
@@ -1021,8 +1161,8 @@ function closeSection() {
 }
 
 document.getElementById('sectionBack').addEventListener('click', closeSection);
-pagePrev.addEventListener('click', () => buildCells(currentProjectCount, currentProjectPage - 1));
-pageNext.addEventListener('click', () => buildCells(currentProjectCount, currentProjectPage + 1));
+pagePrev.addEventListener('click', () => buildCells(currentProjectIds, currentProjectPage - 1));
+pageNext.addEventListener('click', () => buildCells(currentProjectIds, currentProjectPage + 1));
 sectionChevron.addEventListener('click', () => {
   if (body.dataset.view === 'mobile') {
     sectionEl.classList.toggle('is-open');
@@ -1031,7 +1171,8 @@ sectionChevron.addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && body.dataset.screen === 'section') closeSection();
+  if (e.key === 'Escape' && body.dataset.screen === 'project') closeProject();
+  else if (e.key === 'Escape' && body.dataset.screen === 'section') closeSection();
 });
 cards.forEach(card => {
   card.addEventListener('click', () => openSection(card.dataset.dir));
@@ -1049,7 +1190,7 @@ function setView(view, replay = true) {
     syncSectionChrome();
     const currentTitle = sectionName.textContent;
     const id = Object.keys(SECTIONS).find(k => SECTIONS[k].title === currentTitle);
-    if (id) buildCells(SECTIONS[id].count);
+    if (id) buildCells(SECTIONS[id].projects);
   }
 }
 viewButtons.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
