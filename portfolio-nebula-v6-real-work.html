@@ -928,7 +928,185 @@ body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: fle
   .work-card, .work-card__image img, .case-gallery__item img { transition: none !important; }
 }
 
-  </style>
+  
+
+/* V7 — UX/UI only: compact chrome, fixed two-by-two project grid. */
+:root { --bar: 64px; }
+body.is-real-mobile { --bar: 56px; }
+
+.bar {
+  height: var(--bar);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 clamp(14px, 2vw, 30px);
+}
+.bar__brand { min-width: 160px; font-size: 12px; }
+.bar__brand small { font-size: 7px; }
+.bar .row:not(.row--single) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  transform: translate(-50%, -50%);
+}
+.bar .row--single { position: static; width: auto; transform: none; }
+#tabsPal button:not(:first-child) { display: none !important; }
+#tabsPal button { min-width: 76px; justify-content: center; }
+.bar .switch { position: static; }
+.bar .row--single { justify-content: flex-end; padding: 0; }
+
+.section {
+  padding: 14px clamp(18px, 2vw, 28px);
+  gap: clamp(20px, 2.2vw, 32px);
+  grid-template-columns: minmax(205px, 230px) minmax(0, 1fr);
+}
+.portfolio-side { padding: 0 20px 0 0; }
+.portfolio-side__intro { margin-top: clamp(16px, 2.4vh, 26px); }
+.portfolio-side__title {
+  margin: 8px 0 12px;
+  font-size: clamp(46px, 4.6vw, 62px);
+}
+.portfolio-side__lead { font-size: 12px; line-height: 1.55; max-width: 27ch; }
+.portfolio-profile { margin-top: 17px; padding: 10px 0; }
+.portfolio-profile img { width: 38px; height: 38px; }
+.portfolio-profile div span,
+.portfolio-profile__status { display: none !important; }
+.portfolio-filters { margin-top: 16px; }
+.portfolio-filters button {
+  width: auto;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 99px;
+  background: rgba(255,255,255,.055);
+}
+.portfolio-filters button[aria-pressed="true"] {
+  border-color: rgba(255,255,255,.22);
+  background: rgba(255,255,255,.09);
+}
+.portfolio-filters button span { margin-left: 9px; }
+.portfolio-side__footer { padding-top: 14px; }
+
+body[data-section-id="design"] .work-area {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+body[data-section-id="design"] .work-area__head {
+  position: static;
+  min-height: 28px;
+  margin: 0 0 11px;
+  padding: 0 0 5px;
+  background: none;
+  backdrop-filter: none;
+}
+body[data-section-id="design"] .work-area__hint { display: none; }
+body[data-section-id="design"] .work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(10px, 1.1vw, 16px);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+body[data-section-id="design"] .work-grid[data-filter="uxui"] .work-card {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-height: 0;
+}
+body[data-section-id="design"] .work-card { min-height: 0; }
+
+@media (max-width: 900px) {
+  body[data-view="desktop"] .section {
+    grid-template-columns: minmax(190px, 210px) minmax(0, 1fr);
+    gap: 18px;
+    padding: 12px 16px;
+  }
+  body[data-section-id="design"] .work-grid { gap: 10px; }
+  .portfolio-side { padding-right: 14px; }
+  .portfolio-side__title { font-size: 46px; }
+}
+
+body[data-view="mobile"] .section {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px;
+}
+body[data-view="mobile"] .portfolio-side {
+  min-height: 0;
+  padding: 0 0 10px;
+  border-right: 0;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+body[data-view="mobile"] .portfolio-side__top { gap: 10px; }
+body[data-view="mobile"] .portfolio-side__intro { margin-top: 10px; }
+body[data-view="mobile"] .portfolio-side__title { margin: 4px 0 0; font-size: 32px; }
+body[data-view="mobile"] .portfolio-side__lead,
+body[data-view="mobile"] .portfolio-profile,
+body[data-view="mobile"] .portfolio-side__footer { display: none !important; }
+body[data-view="mobile"] .portfolio-filters {
+  flex-direction: row;
+  margin-top: 8px;
+  gap: 6px;
+  overflow: visible;
+}
+body[data-view="mobile"] .portfolio-filters button {
+  min-height: 28px;
+  padding: 0 11px;
+  font-size: 9px;
+}
+body[data-view="mobile"] .work-area { min-height: 0; overflow: hidden; padding: 0; }
+body[data-view="mobile"] .work-area__head { min-height: 22px; margin-bottom: 7px; padding-bottom: 3px; }
+body[data-view="mobile"] .work-area__heading { gap: 8px; }
+body[data-view="mobile"] .work-area__heading strong { font-size: 9px; }
+body[data-view="mobile"] .work-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .work-grid .work-card {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-height: 0;
+  border-radius: 14px;
+}
+body[data-view="mobile"] .work-card__top { top: 9px; left: 9px; right: 9px; gap: 5px; }
+body[data-view="mobile"] .work-card__type,
+body[data-view="mobile"] .work-card__number {
+  min-height: 19px;
+  padding: 0 7px;
+  font-size: 7px;
+}
+body[data-view="mobile"] .work-card__copy { left: 11px; right: 11px; bottom: 11px; gap: 4px; }
+body[data-view="mobile"] .work-card__title { font-size: clamp(13px, 3.8vw, 18px); }
+body[data-view="mobile"] .work-card__subtitle { font-size: 8px; line-height: 1.25; }
+body[data-view="mobile"] .work-card__open { width: 25px; height: 25px; right: 10px; }
+
+@media (max-width: 760px) {
+  .bar { height: 56px; justify-content: center; padding: 0 12px; }
+  .bar__brand, .bar .row--single { display: none; }
+  .bar .row:not(.row--single) {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+  }
+  body.is-real-mobile { --bar: 56px; }
+}
+</style>
 </head>
 <body data-view="desktop">
 <header class="bar">
@@ -968,13 +1146,10 @@ body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: fle
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
-      <h2 class="card__title">Дизайн</h2>
-      <p class="card__desc">Продуктовый дизайн, интерфейсы и визуальные системы. От сценария — до работающего продукта.</p>
+      <h2 class="card__title">UX/UI</h2>
+      <p class="card__desc">Цифровые продукты и интерфейсы: продуманные сценарии, понятная логика и выразительная визуальная система.</p>
       <div class="card__chips">
-        <span class="chip">UX / UI</span>
-        <span class="chip">Веб</span>
-        <span class="chip">Айдентика</span>
-        <span class="chip">Логотипы</span>
+        <span class="chip">UX/UI</span>
       </div>
     </div>
   </article>
@@ -1029,16 +1204,14 @@ body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: fle
     </div>
     <div class="portfolio-side__intro">
       <div class="eyebrow" id="sectionIndex">01 / 04 — SELECTED WORK</div>
-      <h1 class="portfolio-side__title" id="sectionName">Дизайн<span>—</span></h1>
-      <p class="portfolio-side__lead" id="sectionLead">Интерфейсы и цифровые продукты, в которых визуальная идея опирается на понятный сценарий.</p>
+      <h1 class="portfolio-side__title" id="sectionName">UX/UI<span>—</span></h1>
+      <p class="portfolio-side__lead" id="sectionLead">Цифровые продукты и интерфейсы: понятные сценарии, логика и визуальная система.</p>
     </div>
     <div class="portfolio-profile">
       <img src="https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/photo.jpg" alt="Ян Зелецкий" loading="lazy">
       <div>
         <strong>Ян Зелецкий</strong>
-        <span>Product & Digital Designer</span>
       </div>
-      <span class="portfolio-profile__status" aria-label="Открыт к проектам"></span>
     </div>
     <nav class="portfolio-filters" id="sectionFilters" aria-label="Фильтр проектов"></nav>
     <div class="portfolio-side__footer">
@@ -1100,10 +1273,7 @@ const CONFIG = {
 };
 
 const PALETTES = [
-  { name: 'Кольцо', space: '#04060e', core1: '#14388f', core2: '#2aa6c6', mid: '#e8b86a', edge: '#ff5f48', outer: '#8a2348', hot: '#ffe6c8', hazeA: '#1c1850', hazeB: '#5a1c50' },
-  { name: 'Синяя', space: '#050814', core1: '#123a8a', core2: '#3cb4e8', mid: '#e7b15a', edge: '#ff6a3d', outer: '#8a2e62', hot: '#ffe9d2', hazeA: '#15245a', hazeB: '#4a1c48' },
-  { name: 'Огонь', space: '#12080a', core1: '#9a2218', core2: '#ff6a2c', mid: '#46c8c2', edge: '#ffd36a', outer: '#163e62', hot: '#fff0d4', hazeA: '#3a1418', hazeB: '#0e3044' },
-  { name: 'Зелень', space: '#06110e', core1: '#0d6a45', core2: '#2ed39a', mid: '#e8c56a', edge: '#d46ad4', outer: '#5c2048', hot: '#e8fff4', hazeA: '#0c3024', hazeB: '#3a1840' }
+  { name: 'Кольцо', space: '#04060e', core1: '#14388f', core2: '#2aa6c6', mid: '#e8b86a', edge: '#ff5f48', outer: '#8a2348', hot: '#ffe6c8', hazeA: '#1c1850', hazeB: '#5a1c50' }
 ];
 let palIdx = 0;
 
@@ -1546,25 +1716,19 @@ const SOUNDFIELD = {
   links:[{label:"Открыть Soundfield →",url:"https://github.com/YanZeletsky/Magicfield"}]
 };
 const SECTION_PROJECTS = {
-  design:["22","1","2","21","3","4","5","13","6","7","8","9","10","17","11","12","16","20"],
+  design:["22","1","2","21"],
   dev:["22","1","2","21"],
   games:["soundfield"],
   art:["6","7","8","9","10","11","12","16","17","20"]
 };
 const SECTION_DATA = {
-  design:{title:"Дизайн",index:"01 / 04 — SELECTED WORK",lead:"Продуктовый дизайн, сайты и визуальные системы. От сценария пользователя — до выразительного интерфейса."},
+  design:{title:"UX/UI",index:"01 / 01 — SELECTED WORK",lead:"Цифровые продукты и интерфейсы: понятные сценарии, логика и визуальная система."},
   dev:{title:"Код",index:"02 / 04 — DIGITAL TOOLS",lead:"Работающие прототипы и цифровые инструменты: интерфейсы, логика и взаимодействие, которые можно попробовать."},
   games:{title:"Эксперименты",index:"03 / 04 — INTERACTIVE",lead:"Звуковое поле, генеративная графика и исследование интерактивного 2D / 3D-пространства."},
   art:{title:"Арт",index:"04 / 04 — VISUAL NOTES",lead:"Айдентика, плакаты и графические истории. Визуальные решения с характером и собственным голосом."}
 };
 const FILTERS = {
-  design:[
-    {id:"uxui",label:"UX / UI"},
-    {id:"web",label:"Сайты"},
-    {id:"logos",label:"Айдентика"},
-    {id:"posters",label:"Графика"},
-    {id:"all",label:"Все работы"}
-  ],
+  design:[{id:"uxui",label:"UX/UI"}],
   dev:[{id:"all",label:"Прототипы"}],
   games:[{id:"all",label:"Soundfield"}],
   art:[
