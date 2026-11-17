@@ -663,6 +663,7 @@ body[data-screen="project"] .section { display: none !important; }
 .work-grid[data-filter="logos"] .work-card { grid-column: span 4; grid-row: span 1; }
 .work-grid[data-filter="posters"] { grid-auto-rows: clamp(190px, 20vw, 270px); }
 .work-grid[data-filter="posters"] .work-card { grid-column: span 4; grid-row: span 2; }
+.work-grid[data-filter="all"] .work-card { grid-column: span 4; grid-row: span 1; }
 .work-grid[data-filter="all"] .work-card[data-project-id="22"] { grid-column: span 8; grid-row: span 2; }
 .work-grid[data-filter="all"] .work-card[data-project-id="1"],
 .work-grid[data-filter="all"] .work-card[data-project-id="2"] { grid-column: span 4; grid-row: span 1; }
@@ -1642,7 +1643,8 @@ function renderWorkGrid() {
   const ids = getVisibleIds();
   workGrid.dataset.filter = activeFilter;
   workGrid.dataset.section = activeSection;
-  workCount.textContent = String(ids.length).padStart(2,"0") + " " + (ids.length === 1 ? "проект" : "проекта");
+  const n = ids.length; const mod10 = n % 10; const mod100 = n % 100; const word = (mod10 === 1 && mod100 !== 11) ? "проект" : (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) ? "проекта" : "проектов";
+  workCount.textContent = String(n).padStart(2,"0") + " " + word;
   workGrid.innerHTML = ids.map(function(id, index) {
     const p = getProject(id);
     const m = getMeta(id);
@@ -1711,7 +1713,7 @@ function openProject(id, trigger) {
   projectReturn = trigger || document.activeElement;
   const meta = getMeta(id);
   const preview = getPreview(id);
-  const gallery = (p.gallery && p.gallery.length) ? p.gallery.slice() : (p.image ? [p.image] : []);
+  const gallery = (p.gallery && p.gallery.length) ? p.gallery.slice() : ((p.image && meta.category !== "logos" && meta.category !== "posters" && meta.category !== "interactive") ? [p.image] : []);
   const title = id === "22" ? "FlowPay" : p.title;
   const description = id === "soundfield" ? p.description : (meta.short || p.description || "");
   const blocks = descriptionBlocks(p.description || "");
