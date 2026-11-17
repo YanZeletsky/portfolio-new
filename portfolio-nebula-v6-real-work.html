@@ -989,6 +989,12 @@ body.is-real-mobile { --bar: 56px; }
 .portfolio-filters button span { margin-left: 9px; }
 .portfolio-side__footer { padding-top: 14px; }
 
+body[data-section-id="design"] .portfolio-filters { align-items: flex-start; }
+body[data-section-id="design"] .portfolio-filters button {
+  align-self: flex-start;
+  min-width: 96px;
+  justify-content: space-between;
+}
 body[data-section-id="design"] .work-area {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
