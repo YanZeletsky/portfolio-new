@@ -1114,118 +1114,136 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
 }
 
 
-/* V8 — Composition C: horizontal profile strip and overlapping infinite carousel.
-   Desktop only; the existing mobile layout remains in place. */
-.about-trigger,
-.carousel-controls { display: none; }
+/* V9 — Category screen follows the home-screen design system.
+   One featured project, two quiet neighbours, and no detached carousel controls. */
 
+/* The top chrome is deliberately reduced to the desktop/mobile preview switch. */
+:root { --bar: 64px; }
+body.is-real-mobile { --bar: 56px; }
+.bar {
+  height: var(--bar);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 clamp(14px, 2vw, 30px);
+  gap: 0;
+}
+.bar__brand,
+.bar .row:not(.row--single),
+.bar .meter { display: none !important; }
+.bar .row--single {
+  display: flex;
+  position: static;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  transform: none;
+}
+.bar .switch { position: static; }
+
+/* Desktop category header: back, title + description, then the three actions. */
 @media (min-width: 761px) {
   body[data-view="desktop"][data-section-id="design"] .section {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
-    gap: clamp(12px, 1.5vh, 18px);
-    padding: clamp(18px, 2.1vh, 26px) clamp(24px, 3vw, 44px) clamp(18px, 2.4vh, 30px);
+    gap: clamp(20px, 2.6vh, 32px);
+    padding: clamp(18px, 2.3vh, 28px) clamp(26px, 3vw, 44px) clamp(20px, 2.8vh, 32px);
     overflow: hidden;
   }
 
   body[data-view="desktop"][data-section-id="design"] .portfolio-side {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    grid-template-rows: minmax(64px, auto);
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-rows: minmax(52px, auto);
     align-items: center;
-    gap: clamp(16px, 2vw, 30px);
+    gap: clamp(18px, 2vw, 30px);
     min-width: 0;
     min-height: 0;
-    padding: 0 0 clamp(13px, 1.7vh, 20px);
+    padding: 0;
     border: 0;
-    border-bottom: 1px solid rgba(255,255,255,.13);
   }
   body[data-view="desktop"][data-section-id="design"] .portfolio-side__top {
     grid-column: 1;
+    display: flex;
+    align-items: center;
     justify-content: flex-start;
     min-width: 0;
   }
-  body[data-view="desktop"][data-section-id="design"] .portfolio-side__top > .eyebrow {
-    display: none;
-  }
   body[data-view="desktop"][data-section-id="design"] .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 38px;
-    padding: 0 13px;
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 99px;
-    color: rgba(255,255,255,.7);
-    background: rgba(255,255,255,.035);
-    font-size: 10px;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: transform .6s var(--ease), background .4s ease, border-color .3s ease;
+  }
+  body[data-view="desktop"][data-section-id="design"] .back-link svg {
+    width: 42%;
+    height: 42%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .6s var(--ease);
   }
   body[data-view="desktop"][data-section-id="design"] .back-link:hover {
-    border-color: rgba(255,255,255,.3);
-    background: rgba(255,255,255,.08);
+    background: rgba(255,255,255,.28);
+    border-color: rgba(255,255,255,.42);
+  }
+  body[data-view="desktop"][data-section-id="design"] .back-link:hover svg {
+    transform: rotate(-45deg);
   }
 
   body[data-view="desktop"][data-section-id="design"] .portfolio-side__intro {
     grid-column: 2;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: clamp(18px, 2vw, 28px);
+    gap: clamp(20px, 2.3vw, 34px);
     min-width: 0;
     margin: 0;
   }
-  body[data-view="desktop"][data-section-id="design"] #sectionIndex { display: none; }
+  body[data-view="desktop"][data-section-id="design"] #sectionIndex { display: none !important; }
   body[data-view="desktop"][data-section-id="design"] .portfolio-side__title {
     flex: none;
     margin: 0;
     color: #f5f5fa;
-    font-size: clamp(38px, 3.3vw, 50px);
-    letter-spacing: -.075em;
+    font-size: clamp(38px, 3.4vw, 50px);
+    font-weight: 600;
+    letter-spacing: -.055em;
     line-height: .95;
+    white-space: nowrap;
   }
-  body[data-view="desktop"][data-section-id="design"] .portfolio-side__title span { color: rgba(183,211,255,.75); }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__title span { display: none; }
   body[data-view="desktop"][data-section-id="design"] .portfolio-side__lead {
-    max-width: 56ch;
+    max-width: 58ch;
     margin: 0;
-    color: rgba(255,255,255,.66);
-    font-size: clamp(12px, .95vw, 14px);
-    line-height: 1.5;
+    color: rgba(255,255,255,.72);
+    font-size: clamp(13px, 1vw, 15px);
+    line-height: 1.55;
   }
-
   body[data-view="desktop"][data-section-id="design"] .portfolio-profile,
   body[data-view="desktop"][data-section-id="design"] .portfolio-filters {
     display: none !important;
   }
-  body[data-view="desktop"][data-section-id="design"] .about-trigger {
-    grid-column: 3;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 42px;
-    padding: 0 17px;
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 99px;
-    color: rgba(255,255,255,.9);
-    background: rgba(255,255,255,.055);
-    font: 500 12px/1 var(--font);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background .25s ease, border-color .25s ease, transform .35s var(--ease);
-  }
-  body[data-view="desktop"][data-section-id="design"] .about-trigger:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255,255,255,.32);
-    background: rgba(255,255,255,.11);
-  }
-  body[data-view="desktop"][data-section-id="design"] .about-trigger span {
-    transition: transform .45s var(--ease);
-  }
-  body[data-view="desktop"][data-section-id="design"] .about-trigger:hover span { transform: translate(2px,-2px); }
 
   body[data-view="desktop"][data-section-id="design"] .portfolio-side__footer {
-    grid-column: 4;
-    display: block;
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    min-width: 0;
     margin: 0;
     padding: 0;
   }
@@ -1233,62 +1251,60 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
   }
-  body[data-view="desktop"][data-section-id="design"] .portfolio-contact a {
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact a,
+  body[data-view="desktop"][data-section-id="design"] .about-trigger {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 42px;
-    padding: 0 14px;
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 99px;
-    color: rgba(255,255,255,.78);
-    background: rgba(255,255,255,.035);
-    font-size: 11px;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 15px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 100px;
+    color: rgba(255,255,255,.9);
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font: 500 12px/1 var(--font);
     white-space: nowrap;
+    cursor: pointer;
+    transition: transform .4s var(--ease), background .35s ease, border-color .3s ease;
   }
-  body[data-view="desktop"][data-section-id="design"] .portfolio-contact a:hover {
-    border-color: rgba(255,255,255,.32);
-    color: #fff;
-    background: rgba(255,255,255,.09);
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact a:hover,
+  body[data-view="desktop"][data-section-id="design"] .about-trigger:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,.38);
+    background: rgba(255,255,255,.18);
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact svg,
+  body[data-view="desktop"][data-section-id="design"] .about-trigger svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   body[data-view="desktop"][data-section-id="design"] .portfolio-copyright { display: none; }
 
+  /* The carousel owns the whole remaining stage. No scroll area or footer controls. */
   body[data-view="desktop"][data-section-id="design"] .work-area {
     position: relative;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) 54px;
+    display: block;
     min-width: 0;
     min-height: 0;
     overflow: visible;
     padding: 0;
   }
-  body[data-view="desktop"][data-section-id="design"] .work-area__head {
-    position: relative;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 26px;
-    margin: 0 0 5px;
-    padding: 0;
-    background: none;
-    backdrop-filter: none;
-  }
-  body[data-view="desktop"][data-section-id="design"] .work-area__heading { gap: 14px; }
-  body[data-view="desktop"][data-section-id="design"] .work-area__heading .eyebrow {
-    color: rgba(255,255,255,.48);
-    font-size: 10px;
-  }
-  body[data-view="desktop"][data-section-id="design"] .work-area__heading strong {
-    color: rgba(255,255,255,.42);
-    font-size: 11px;
-  }
-  body[data-view="desktop"][data-section-id="design"] .work-area__hint { display: none; }
-
+  body[data-view="desktop"][data-section-id="design"] .work-area__head,
+  body[data-view="desktop"][data-section-id="design"] .work-count { display: none !important; }
   body[data-view="desktop"][data-section-id="design"] .work-grid {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -1300,116 +1316,181 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
   }
   body[data-view="desktop"][data-section-id="design"] .work-card {
     position: absolute;
-    left: var(--slot-x);
-    top: var(--slot-y);
-    width: var(--slot-w);
-    height: var(--slot-h);
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 56%;
+    height: 78%;
     min-width: 0;
     min-height: 0;
-    border-radius: clamp(20px, 2vw, 30px);
-    transform: rotate(var(--slot-r)) scale(var(--slot-s, 1));
-    transform-origin: center;
-    z-index: var(--slot-z);
+    padding: 0;
     overflow: hidden;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: var(--radius);
+    color: #fff;
+    background: #0a0a10;
+    text-align: left;
+    cursor: pointer;
+    isolation: isolate;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    z-index: 10;
+    opacity: 1;
+    filter: none;
+    box-shadow: 0 22px 65px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.08) inset;
     transition:
-      left .72s cubic-bezier(.2,.8,.2,1),
-      top .72s cubic-bezier(.2,.8,.2,1),
-      width .72s cubic-bezier(.2,.8,.2,1),
-      height .72s cubic-bezier(.2,.8,.2,1),
-      transform .72s cubic-bezier(.2,.8,.2,1),
-      border-color .3s ease,
-      box-shadow .35s ease;
-    will-change: left, top, width, height, transform;
+      left .72s var(--ease),
+      top .72s var(--ease),
+      width .72s var(--ease),
+      height .72s var(--ease),
+      transform .72s var(--ease),
+      opacity .55s ease,
+      filter .55s ease,
+      border-color .35s ease,
+      box-shadow .45s ease;
+    will-change: left, transform, opacity, filter;
   }
-  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="left"] {
-    --slot-x: 3%;
-    --slot-y: 16%;
-    --slot-w: 40%;
-    --slot-h: 49%;
-    --slot-r: -7deg;
-    --slot-s: .96;
-    --slot-z: 2;
+  body[data-view="desktop"][data-section-id="design"] .work-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgba(4,6,10,.78) 0%, rgba(4,6,10,.28) 30%, transparent 67%);
+    pointer-events: none;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hero"] {
-    --slot-x: 40%;
-    --slot-y: 6%;
-    --slot-w: 53%;
-    --slot-h: 55%;
-    --slot-r: 4deg;
-    --slot-s: 1;
-    --slot-z: 6;
+    left: 50%;
+    top: 50%;
+    width: 56%;
+    height: 78%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    opacity: 1;
+    filter: none;
   }
-  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="lower"] {
-    --slot-x: 6%;
-    --slot-y: 49%;
-    --slot-w: 43%;
-    --slot-h: 43%;
-    --slot-r: -4deg;
-    --slot-s: .98;
-    --slot-z: 4;
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="left"] {
+    left: 0;
+    top: 50%;
+    width: 40%;
+    height: 68%;
+    transform: translate(-18%, -50%) scale(.88) rotate(-3deg);
+    transform-origin: center;
+    z-index: 3;
+    opacity: .58;
+    filter: blur(1.8px) saturate(.72) brightness(.78);
   }
   body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="right"] {
-    --slot-x: 53%;
-    --slot-y: 45%;
-    --slot-w: 43%;
-    --slot-h: 47%;
-    --slot-r: 5deg;
-    --slot-s: .97;
-    --slot-z: 5;
+    left: 100%;
+    top: 50%;
+    width: 40%;
+    height: 68%;
+    transform: translate(-82%, -50%) scale(.88) rotate(3deg);
+    transform-origin: center;
+    z-index: 3;
+    opacity: .58;
+    filter: blur(1.8px) saturate(.72) brightness(.78);
   }
-  body[data-view="desktop"][data-section-id="design"] .work-card:hover {
-    z-index: 30;
-    transform: translateY(-10px) rotate(var(--slot-r)) scale(1.025);
-    border-color: rgba(220,235,255,.46);
-    box-shadow: 0 26px 58px rgba(0,0,0,.48), 0 0 36px rgba(128,166,218,.09);
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hidden"] {
+    left: 50%;
+    top: 50%;
+    width: 38%;
+    height: 62%;
+    transform: translate(-50%, -50%) scale(.72);
+    z-index: 1;
+    opacity: 0;
+    filter: blur(8px);
+    pointer-events: none;
+    visibility: hidden;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hero"]:hover {
+    transform: translate(-50%, -51%) scale(1.015);
+    z-index: 12;
+    border-color: rgba(255,255,255,.42);
+    box-shadow: 0 30px 80px rgba(0,0,0,.48), 0 0 34px rgba(160,190,235,.08);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="left"]:hover {
+    transform: translate(-12%, -50%) scale(.92) rotate(-2deg);
+    z-index: 8;
+    opacity: .82;
+    filter: blur(.5px) saturate(.9) brightness(.92);
+    border-color: rgba(255,255,255,.34);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="right"]:hover {
+    transform: translate(-88%, -50%) scale(.92) rotate(2deg);
+    z-index: 8;
+    opacity: .82;
+    filter: blur(.5px) saturate(.9) brightness(.92);
+    border-color: rgba(255,255,255,.34);
+  }
+
+  body[data-view="desktop"][data-section-id="design"] .work-card__image img {
+    transition: transform .8s var(--ease), opacity .45s ease;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hero"]:hover .work-card__image img {
+    transform: scale(1.025);
   }
   body[data-view="desktop"][data-section-id="design"] .work-card__top {
-    top: clamp(14px, 1.4vw, 20px);
-    left: clamp(14px, 1.5vw, 22px);
-    right: clamp(14px, 1.5vw, 22px);
+    top: clamp(17px, 1.5vw, 23px);
+    left: clamp(17px, 1.5vw, 23px);
+    right: clamp(17px, 1.5vw, 23px);
+    gap: 10px;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card__type,
   body[data-view="desktop"][data-section-id="design"] .work-card__number {
-    min-height: 27px;
+    min-height: 30px;
     padding: 0 12px;
-    font-size: 9px;
-    letter-spacing: .1em;
+    border-color: rgba(255,255,255,.24);
+    background: rgba(255,255,255,.13);
+    font-size: 10px;
+    letter-spacing: .08em;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card__copy {
-    left: clamp(18px, 2vw, 28px);
-    right: clamp(18px, 2vw, 28px);
-    bottom: clamp(18px, 2vw, 28px);
+    left: clamp(22px, 2.1vw, 30px);
+    right: clamp(22px, 2.1vw, 30px);
+    bottom: clamp(22px, 2.1vw, 30px);
     gap: 8px;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card__title {
-    max-width: calc(100% - 58px);
-    font-size: clamp(24px, 2.2vw, 34px);
+    max-width: calc(100% - 68px);
+    font-size: clamp(25px, 2.45vw, 38px);
     line-height: 1;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card__subtitle {
     max-width: 44ch;
-    font-size: clamp(11px, .95vw, 13px);
+    font-size: clamp(12px, 1vw, 14px);
     line-height: 1.45;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hero"] .work-card__title {
-    font-size: clamp(30px, 2.8vw, 42px);
+    font-size: clamp(30px, 2.8vw, 44px);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="left"] .work-card__copy {
+    right: 12px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="right"] .work-card__copy {
+    left: 48%;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="left"] .work-card__number,
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="right"] .work-card__type {
+    display: none;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card__open {
-    top: auto;
-    right: clamp(16px, 1.8vw, 24px);
-    bottom: clamp(16px, 1.8vw, 24px);
+    position: absolute;
+    top: clamp(17px, 1.5vw, 23px);
+    right: clamp(17px, 1.5vw, 23px);
+    bottom: auto;
     display: grid;
-    width: clamp(42px, 3.7vw, 54px);
-    height: clamp(42px, 3.7vw, 54px);
+    width: clamp(42px, 3.6vw, 54px);
+    height: clamp(42px, 3.6vw, 54px);
     place-items: center;
     border: 1px solid rgba(255,255,255,.28);
     border-radius: 50%;
     color: #fff;
     background: rgba(255,255,255,.14);
     backdrop-filter: blur(10px);
-    opacity: 1;
-    transform: none;
-    transition: transform .6s var(--ease), background .4s ease, border-color .3s ease;
+    opacity: 0;
+    transform: scale(.86);
+    pointer-events: none;
+    transition: transform .6s var(--ease), opacity .3s ease, background .4s ease, border-color .3s ease;
   }
   body[data-view="desktop"][data-section-id="design"] .work-card__open svg {
     width: 42%;
@@ -1420,83 +1501,67 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  body[data-view="desktop"][data-section-id="design"] .work-card:hover .work-card__open {
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hero"]:hover .work-card__open {
+    opacity: 1;
     transform: rotate(45deg) scale(1.08);
     background: rgba(255,255,255,.28);
     border-color: rgba(255,255,255,.42);
   }
-  body[data-view="desktop"][data-section-id="design"] .carousel-controls {
-    position: relative;
-    grid-row: 3;
-    justify-self: end;
-    align-self: center;
-    z-index: 40;
-    display: flex;
-    gap: 10px;
-    padding-right: clamp(8px, 1vw, 16px);
-  }
-  body[data-view="desktop"][data-section-id="design"] .carousel-control {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 50%;
-    color: rgba(255,255,255,.9);
-    background: rgba(16,20,29,.58);
-    backdrop-filter: blur(14px);
-    cursor: pointer;
-    transition: transform .3s ease, background .3s ease, border-color .3s ease;
-  }
-  body[data-view="desktop"][data-section-id="design"] .carousel-control:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255,255,255,.42);
-    background: rgba(255,255,255,.14);
-  }
-  body[data-view="desktop"][data-section-id="design"] .carousel-control svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 }
 
-/* The About dialog is shared, but its trigger is intentionally desktop-only for this iteration. */
+/* About modal: portrait and the full agreed introduction. */
 .about-dialog {
-  width: min(680px, calc(100vw - 36px));
+  width: min(860px, calc(100vw - 40px));
   max-width: none;
-  max-height: min(78vh, 720px);
+  max-height: min(82vh, 760px);
   margin: auto;
   padding: 0;
   overflow: auto;
-  border: 1px solid rgba(255,255,255,.17);
-  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 30px;
   color: #f5f5fa;
   background: radial-gradient(ellipse at 80% 0%, rgba(60,94,142,.2), transparent 48%), #0d111b;
   box-shadow: 0 28px 100px rgba(0,0,0,.58);
 }
 .about-dialog::backdrop { background: rgba(3,5,10,.7); backdrop-filter: blur(12px); }
-.about-dialog__inner { position: relative; padding: clamp(26px, 4vw, 44px); }
-.about-dialog__inner .eyebrow { font-size: 9px; }
-.about-dialog__inner h2 {
-  margin: 18px 0 22px;
-  font-size: clamp(32px, 4vw, 44px);
-  font-weight: 500;
-  letter-spacing: -.06em;
+.about-dialog__inner { position: relative; padding: clamp(24px, 3.2vw, 38px); }
+.about-dialog__layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(22px, 3vw, 34px);
 }
-.about-dialog__inner p {
-  margin: 0 0 16px;
-  color: rgba(255,255,255,.74);
-  font-size: 15px;
-  line-height: 1.75;
+.about-dialog__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 310px;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 22px;
+}
+.about-dialog__copy { min-width: 0; padding: 10px 0; }
+.about-dialog__copy .eyebrow { color: rgba(255,255,255,.46); font-size: 10px; letter-spacing: .16em; }
+.about-dialog__copy h2 {
+  margin: 12px 0 20px;
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 600;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+.about-dialog__copy p {
+  margin: 0 0 15px;
+  color: rgba(255,255,255,.76);
+  font-size: 14px;
+  line-height: 1.7;
 }
 .about-dialog__close {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
   display: grid;
   width: 38px;
   height: 38px;
@@ -1504,13 +1569,19 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
   border: 1px solid rgba(255,255,255,.18);
   border-radius: 50%;
   color: #fff;
-  background: rgba(255,255,255,.06);
+  background: rgba(255,255,255,.08);
   font: 300 25px/1 var(--font);
   cursor: pointer;
+  transition: background .25s ease, transform .35s var(--ease);
 }
+.about-dialog__close:hover { background: rgba(255,255,255,.16); transform: rotate(90deg); }
 @media (max-width: 760px) {
   .about-dialog { max-height: 84vh; border-radius: 22px; }
-  .about-dialog__inner p { font-size: 13px; }
+  .about-dialog__inner { padding: 22px; }
+  .about-dialog__layout { grid-template-columns: 1fr; gap: 18px; }
+  .about-dialog__photo { height: 180px; min-height: 0; max-height: 180px; object-position: center 38%; }
+  .about-dialog__copy { padding: 0; }
+  .about-dialog__copy p { font-size: 13px; }
 }
 </style>
 </head>
@@ -1605,56 +1676,51 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
 <section class="section" id="section" aria-label="Портфолио">
   <aside class="portfolio-side">
     <div class="portfolio-side__top">
-      <span class="eyebrow">PORTFOLIO / 2026</span>
-      <button class="back-link" type="button" id="sectionBack"><span aria-hidden="true">↖</span> На главную</button>
+      <button class="back-link" type="button" id="sectionBack" aria-label="Вернуться на главную">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17 7 7M7 16V7h9"/></svg>
+      </button>
     </div>
     <div class="portfolio-side__intro">
-      <div class="eyebrow" id="sectionIndex">01 / 04 — SELECTED WORK</div>
-      <h1 class="portfolio-side__title" id="sectionName">UX/UI<span>—</span></h1>
+      <span class="eyebrow" id="sectionIndex" aria-hidden="true">01 / 04</span>
+      <h1 class="portfolio-side__title" id="sectionName">UX/UI</h1>
       <p class="portfolio-side__lead" id="sectionLead">Цифровые продукты и интерфейсы: понятные сценарии, логика и визуальная система.</p>
     </div>
-    <div class="portfolio-profile">
-      <img src="https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/photo.jpg" alt="Ян Зелецкий" loading="lazy">
-      <div>
-        <strong>Ян Зелецкий</strong>
-      </div>
-    </div>
-    <button class="about-trigger" type="button" id="aboutTrigger">Обо мне <span aria-hidden="true">↗</span></button>
-    <nav class="portfolio-filters" id="sectionFilters" aria-label="Фильтр проектов"></nav>
+    <nav class="portfolio-filters" id="sectionFilters" aria-label="Фильтр проектов" hidden></nav>
     <div class="portfolio-side__footer">
       <div class="portfolio-contact">
-        <a href="https://t.me/zeletsky" target="_blank" rel="noreferrer">Telegram <span>↗</span></a>
-        <a href="https://max.ru/u/f9LHodD0cOI0S0DPyqoMvi6olTMcbbEuO0hLfxbAVoNyLspFmpAQz7UTwjk" target="_blank" rel="noreferrer">MAX <span>↗</span></a>
+        <a href="https://t.me/zeletsky" target="_blank" rel="noreferrer" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.9-7.1L3 10.1 21 3Z"/><path d="m9.9 13.9 4.7-4.7"/></svg>
+          <span>Telegram</span>
+        </a>
+        <a href="https://max.ru/u/f9LHodD0cOI0S0DPyqoMvi6olTMcbbEuO0hLfxbAVoNyLspFmpAQz7UTwjk" target="_blank" rel="noreferrer" aria-label="MAX">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.2-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 10v4m0-4 3 4 3-4v4"/></svg>
+          <span>MAX</span>
+        </a>
       </div>
+      <button class="about-trigger" type="button" id="aboutTrigger" aria-label="Обо мне">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
+        <span>Обо мне</span>
+      </button>
       <span class="portfolio-copyright">© 2026 · YZ</span>
     </div>
   </aside>
   <div class="work-area" role="main">
-    <div class="work-area__head">
-      <div class="work-area__heading">
-        <span class="eyebrow">SELECTED WORK</span>
-        <strong id="workCount">04 проекта</strong>
-      </div>
-      <span class="work-area__hint">Открой проект, чтобы увидеть детали <span aria-hidden="true">↗</span></span>
-    </div>
+    <span id="workCount" class="work-count" aria-live="polite">04 проекта</span>
     <div class="work-grid" id="sectionGrid" aria-live="polite"></div>
-    <div class="carousel-controls" role="group" aria-label="Переключение проектов">
-      <button class="carousel-control" type="button" id="carouselPrev" aria-label="Предыдущие проекты">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
-      </button>
-      <button class="carousel-control" type="button" id="carouselNext" aria-label="Следующие проекты">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
-      </button>
-    </div>
   </div>
 </section>
 <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutDialogTitle">
   <div class="about-dialog__inner">
     <button class="about-dialog__close" type="button" id="aboutClose" aria-label="Закрыть окно">×</button>
-    <span class="eyebrow">YAN ZELETSKY · ABOUT</span>
-    <h2 id="aboutDialogTitle">Обо мне</h2>
-    <p>Я дизайнер, но мои интересы выходят далеко за рамки одной профессии. Мне нравится придумывать, создавать и запускать цифровые продукты — от интерфейсов и сайтов до интерактивных проектов и визуальных экспериментов.</p>
-    <p>Для меня дизайн — это способ делать взаимодействие человека с технологиями проще, понятнее и приятнее. Я люблю переосмыслять привычные решения, убирать лишнее и искать новые способы взаимодействия. Мне интересен весь путь создания — от первой идеи до работающего результата; для этого я экспериментирую с AI-инструментами, анимацией, 3D и веб-технологиями.</p>
+    <div class="about-dialog__layout">
+      <img class="about-dialog__photo" src="https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/photo.jpg" alt="Ян Зелецкий">
+      <div class="about-dialog__copy">
+        <span class="eyebrow">ПОДХОД И ОПЫТ</span>
+        <h2 id="aboutDialogTitle">Обо мне</h2>
+        <p>Я дизайнер, но мои интересы выходят далеко за рамки одной профессии. Мне нравится придумывать, создавать и запускать цифровые продукты — от интерфейсов и сайтов до интерактивных проектов и визуальных экспериментов.</p>
+        <p>Для меня дизайн — это способ делать взаимодействие человека с технологиями проще, понятнее и приятнее. Я люблю переосмыслять привычные решения, убирать лишнее и искать новые способы взаимодействия. Мне интересен весь путь создания — от первой идеи до работающего результата; для этого я экспериментирую с AI-инструментами, анимацией, 3D и веб-технологиями.</p>
+      </div>
+    </div>
   </div>
 </dialog>
 <section class="case-detail" id="caseDetail" aria-label="Кейс проекта" aria-hidden="true"></section>
