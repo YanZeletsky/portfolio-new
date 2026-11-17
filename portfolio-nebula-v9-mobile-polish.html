@@ -3025,11 +3025,11 @@ function flowPortal(source) {
     top: rect.top + "px",
     width: rect.width + "px",
     height: rect.height + "px",
-    borderRadius: getComputedStyle(source).borderRadius || "26px"
+    borderRadius: getComputedStyle(source.closest(".work-card, .card") || source).borderRadius || "26px"
   });
 
   const picture = source.matches("img") ? source : source.querySelector("img");
-  if (picture && picture.currentSrc || picture && picture.src) {
+  if (picture && (picture.currentSrc || picture.src)) {
     const img = document.createElement("img");
     img.src = picture.currentSrc || picture.src;
     img.alt = "";
