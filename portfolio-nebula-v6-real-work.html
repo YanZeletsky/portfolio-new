@@ -1635,6 +1635,23 @@ body.is-real-mobile { --bar: 56px; }
     min-height: 0;
   }
 }
+
+/* Keep the compact phone preview as a four-card view; the coverflow is desktop-only. */
+body[data-view="mobile"] .portfolio-side {
+  padding-bottom: 0;
+  border: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .work-area {
+  display: block;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .work-grid {
+  height: 100%;
+  min-height: 0;
+}
 </style>
 </head>
 <body data-view="desktop">
