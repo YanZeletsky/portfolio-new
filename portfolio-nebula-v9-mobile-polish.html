@@ -3008,7 +3008,7 @@ function flowNavigate(change, sourceFn, destFn) {
   let oldDstName = "";
   const finish = function() {
     if (src && src.isConnected) src.style.viewTransitionName = oldSrcName;
-    if (dst && dst.isConnected) dst.style.viewTransitionName = oldDstName;
+    if (dst && dst !== src && dst.isConnected) dst.style.viewTransitionName = oldDstName;
     flowBusy = false;
   };
   if (typeof document.startViewTransition === "function") {
