@@ -729,10 +729,39 @@ body[data-screen="section"][data-view="desktop"] .section__grid[data-count="4"] 
 .project-card__orb { transition:opacity .3s ease,filter .3s ease; }
 .project-card:hover .project-card__orb { opacity:.62; filter:saturate(1.12) brightness(1.08); }
 
+/* The project field is the grid itself: it does not sit inside another panel. */
+body[data-screen="section"] .section__gallery { padding:0; border:0; border-radius:0; background:transparent; overflow:visible; gap:12px; }
+body[data-screen="section"] .section__gallery:before { display:none; }
+body[data-screen="section"] .section__gallery-head { display:none; }
+body[data-screen="section"] .section__grid { gap:16px; }
+
+/* The manual “Моб” switch and a real narrow screen share the same compact state. */
+body[data-screen="section"][data-view="mobile"] .section { padding:12px var(--outer-pad) var(--outer-pad); gap:12px; }
+body[data-screen="section"][data-view="mobile"] .section__panel { flex:none; height:auto; padding:8px 12px; border-radius:18px; background:linear-gradient(145deg,rgba(21,44,61,.96),rgba(29,18,30,.96)); }
+body[data-screen="section"][data-view="mobile"] .section__eyebrow { display:none; }
+body[data-screen="section"][data-view="mobile"] .section__bar { flex-direction:row; align-items:center; gap:8px; min-height:42px; margin:0; padding:0; border:0; }
+body[data-screen="section"][data-view="mobile"] .section__back { display:grid !important; width:32px; height:32px; border:0; background:transparent; }
+body[data-screen="section"][data-view="mobile"] .section__back svg { width:17px; height:17px; }
+body[data-screen="section"][data-view="mobile"] .section__name { flex:1; margin:0; font-size:17px; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body[data-screen="section"][data-view="mobile"] .section__chevron { display:grid; margin-left:auto; width:34px; height:34px; }
+body[data-screen="section"][data-view="mobile"] .section:not(.is-open) .section__body { display:none !important; }
+body[data-screen="section"][data-view="mobile"] .section__gallery { flex:1 1 auto; min-height:0; padding:0; border:0; border-radius:0; background:transparent; }
+body[data-screen="section"][data-view="mobile"] .section__grid { grid-template-columns:1fr; grid-template-rows:1fr; gap:0; }
+body[data-screen="section"][data-view="mobile"] .section__grid .project-card { grid-column:1; grid-row:1; }
+body[data-screen="section"][data-view="mobile"] .section.is-open { padding:0; }
+body[data-screen="section"][data-view="mobile"] .section.is-open .section__panel { position:absolute; inset:0; z-index:6; height:auto; padding:24px; border-radius:0; background:linear-gradient(145deg,#111d29,#160f1a); }
+body[data-screen="section"][data-view="mobile"] .section.is-open .section__bar { margin:0; }
+body[data-screen="section"][data-view="mobile"] .section.is-open .section__back { width:40px; height:40px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); }
+body[data-screen="section"][data-view="mobile"] .section.is-open .section__name { font-size:42px; }
+body[data-screen="section"][data-view="mobile"] .section.is-open .section__body { display:flex; flex:1; flex-direction:column; padding-top:28px; }
+body[data-screen="section"][data-view="mobile"] .section.is-open .section__grid,
+body[data-screen="section"][data-view="mobile"] .section.is-open .section__pager { display:none; }
+
 @media(max-width:760px){
   body[data-screen="section"][data-view="mobile"] .section__grid { grid-template-columns:1fr; grid-template-rows:1fr; }
   body[data-screen="section"][data-view="mobile"] .section__grid .project-card { grid-column:1; grid-row:1; }
   body[data-screen="section"] .section__gallery { min-height:0; }
+  body[data-screen="section"] .section__gallery { padding:0; border:0; border-radius:0; background:transparent; }
   body[data-screen="section"][data-view="mobile"] .section:not(.is-open) .section__body { display:none; }
   body[data-screen="section"][data-view="mobile"] .section:not(.is-open) .section__back { display:grid; width:32px; height:32px; border:0; background:transparent; }
   body[data-screen="section"][data-view="mobile"] .section:not(.is-open) .section__back svg { width:17px; height:17px; }
@@ -1314,6 +1343,7 @@ function setView(view, replay = true) {
   body.dataset.view = view;
   viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
   if (replay && !prefersReduce) cards.forEach(c => { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; });
+  if (view === 'mobile') sectionEl.classList.remove('is-open');
   if (body.dataset.screen === 'section') {
     sectionEl.classList.remove('is-open');
     syncSectionChrome();
