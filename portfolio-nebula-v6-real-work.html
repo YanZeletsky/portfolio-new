@@ -1583,6 +1583,58 @@ body.is-real-mobile { --bar: 56px; }
   .about-dialog__copy { padding: 0; }
   .about-dialog__copy p { font-size: 13px; }
 }
+
+/* Shared small controls and hidden state used by the one-category prototype. */
+#sectionIndex,
+#sectionFilters,
+.work-count { display: none !important; }
+.back-link {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background .4s ease, border-color .3s ease;
+}
+.back-link svg {
+  width: 42%;
+  height: 42%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .6s var(--ease);
+}
+.back-link:hover {
+  background: rgba(255,255,255,.28);
+  border-color: rgba(255,255,255,.42);
+}
+.back-link:hover svg { transform: rotate(-45deg); }
+
+@media (max-width: 760px) {
+  body[data-view="mobile"] .portfolio-side {
+    padding-bottom: 0;
+    border: 0;
+  }
+  body[data-view="mobile"] .work-area {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+  body[data-view="mobile"] .work-grid {
+    height: 100%;
+    min-height: 0;
+  }
+}
 </style>
 </head>
 <body data-view="desktop">
