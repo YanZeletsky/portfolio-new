@@ -2241,8 +2241,6 @@ const sectionIndex = document.getElementById("sectionIndex");
 const workCount = document.getElementById("workCount");
 const caseDetail = document.getElementById("caseDetail");
 const aboutDialog = document.getElementById("aboutDialog");
-const carouselPrev = document.getElementById("carouselPrev");
-const carouselNext = document.getElementById("carouselNext");
 let carouselIndex = 0;
 let sectionReturn = null;
 let projectReturn = null;
@@ -2307,12 +2305,29 @@ function updateCarouselSlots() {
     return;
   }
   carouselIndex = ((carouselIndex % total) + total) % total;
-  const slots = ["hero", "right", "lower", "left"];
   cards.forEach(function(card) {
     const index = Number(card.dataset.carouselIndex);
     const offset = (index - carouselIndex + total) % total;
-    card.dataset.slot = slots[offset] || "lower";
+    let slot = "hidden";
+    if (body.dataset.view === "mobile") {
+      slot = "grid";
+    } else if (offset === 0) {
+      slot = "hero";
+    } else if (offset === 1) {
+      slot = "right";
+    } else if (offset === total - 1) {
+      slot = "left";
+    }
+    card.dataset.slot = slot;
     card.setAttribute("aria-current", offset === 0 ? "true" : "false");
+    card.setAttribute("aria-hidden", slot === "hidden" ? "true" : "false");
+    card.tabIndex = slot === "hidden" ? -1 : 0;
+    const title = card.querySelector(".work-card__title");
+    if (title) {
+      card.setAttribute("aria-label", slot === "hero" || slot === "grid"
+        ? "Открыть проект " + title.textContent
+        : "Показать проект " + title.textContent);
+    }
   });
   workCount.textContent = String(carouselIndex + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
 }
@@ -2334,14 +2349,25 @@ function renderWorkGrid() {
     const image = getPreview(id);
     const title = id === "22" ? "FlowPay" : p.title;
     const subtitle = m.short || p.type || "";
-    return '<button class="work-card work-card--' + m.category + '" type="button" data-project-id="' + id + '" data-carousel-index="' + index + '" aria-label="Открыть проект ' + escapeHTML(title) + '">' +
+    return '<button class="work-card work-card--' + m.category + '" type="button" data-project-id="' + id + '" data-carousel-index="' + index + '" aria-label="Показать проект ' + escapeHTML(title) + '">' +
       '<span class="work-card__image">' + (image ? '<img src="' + image + '" alt="' + escapeHTML(title) + '" loading="eager" decoding="async">' : '') + '</span>' +
       '<span class="work-card__top"><span class="work-card__type">' + escapeHTML(m.label) + '</span><span class="work-card__number">' + String(index + 1).padStart(2,"0") + ' / ' + String(ids.length).padStart(2,"0") + '</span></span>' +
       '<span class="work-card__copy"><strong class="work-card__title">' + escapeHTML(title) + '</strong><span class="work-card__subtitle">' + escapeHTML(subtitle) + '</span></span>' +
       '<span class="work-card__open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>';
   }).join("");
   workGrid.querySelectorAll(".work-card").forEach(function(card) {
-    card.addEventListener("click", function() { openProject(card.dataset.projectId, card); });
+    card.addEventListener("click", function() {
+      const slot = card.dataset.slot;
+      if (body.dataset.view === "mobile" || slot === "hero" || slot === "grid") {
+        openProject(card.dataset.projectId, card);
+        return;
+      }
+      if (slot === "left" || slot === "right") {
+        carouselIndex = Number(card.dataset.carouselIndex);
+        updateCarouselSlots();
+        card.focus({preventScroll:true});
+      }
+    });
   });
   updateCarouselSlots();
 }
@@ -2353,7 +2379,7 @@ function openSection(id) {
   activeSection = id;
   activeFilter = DEFAULT_FILTER[id] || "all";
   carouselIndex = 0;
-  sectionName.innerHTML = escapeHTML(data.title) + '<span>—</span>';
+  sectionName.textContent = data.title;
   sectionIndex.textContent = data.index;
   sectionLead.textContent = data.lead;
   workArea.scrollTop = 0;
@@ -2452,8 +2478,6 @@ function closeProject() {
   if (projectReturn && projectReturn.isConnected) projectReturn.focus();
 }
 document.getElementById("sectionBack").addEventListener("click", closeSection);
-carouselPrev.addEventListener("click", function() { moveCarousel(-1); });
-carouselNext.addEventListener("click", function() { moveCarousel(1); });
 document.getElementById("aboutTrigger").addEventListener("click", function() {
   if (typeof aboutDialog.showModal === "function") aboutDialog.showModal();
 });
