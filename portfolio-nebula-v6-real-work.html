@@ -1258,7 +1258,7 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
   body[data-view="desktop"][data-section-id="design"] .work-area {
     position: relative;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) 54px;
     min-width: 0;
     min-height: 0;
     overflow: visible;
@@ -1426,12 +1426,14 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
     border-color: rgba(255,255,255,.42);
   }
   body[data-view="desktop"][data-section-id="design"] .carousel-controls {
-    position: absolute;
-    right: clamp(8px, 1vw, 16px);
-    bottom: clamp(2px, .6vh, 8px);
+    position: relative;
+    grid-row: 3;
+    justify-self: end;
+    align-self: center;
     z-index: 40;
     display: flex;
     gap: 10px;
+    padding-right: clamp(8px, 1vw, 16px);
   }
   body[data-view="desktop"][data-section-id="design"] .carousel-control {
     display: grid;
@@ -2394,7 +2396,8 @@ aboutDialog.addEventListener("click", function(e) {
   if (e.target === aboutDialog) aboutDialog.close();
 });
 document.addEventListener("keydown", function(e) {
-  if (body.dataset.screen === "section" && body.dataset.sectionId === "design" && !aboutDialog.open) {
+  if (aboutDialog.open) return;
+  if (body.dataset.screen === "section" && body.dataset.sectionId === "design") {
     if (e.key === "ArrowRight") { e.preventDefault(); moveCarousel(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); moveCarousel(-1); }
   }
