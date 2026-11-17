@@ -749,7 +749,8 @@ body[data-screen="project"] #stage { touch-action: pan-y; }
   position: relative;
   display: grid;
   min-width: 0;
-  min-height: clamp(250px, 38vw, 520px);
+  height: clamp(250px, 38vw, 520px);
+  min-height: 0;
   place-items: center;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.13);
@@ -757,7 +758,7 @@ body[data-screen="project"] #stage { touch-action: pan-y; }
   background: #11151d;
 }
 .case-hero__media img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: contain; }
-.case-hero__media--wide img { object-fit: cover; }
+.case-hero__media--wide img { object-fit: contain; }
 .case-blocks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -786,7 +787,8 @@ body[data-screen="project"] #stage { touch-action: pan-y; }
 .case-gallery__item {
   display: grid;
   min-width: 0;
-  min-height: 240px;
+  height: clamp(220px, 32vw, 460px);
+  min-height: 0;
   place-items: center;
   overflow: hidden;
   padding: 0;
@@ -895,11 +897,11 @@ body[data-view="mobile"] .work-card__open { opacity: 1; transform: translateY(-5
 body[data-view="mobile"] .case-detail { padding: 15px; }
 body[data-view="mobile"] .case-hero { grid-template-columns: 1fr; gap: 18px; margin-bottom: 26px; }
 body[data-view="mobile"] .case-hero__title { font-size: 42px; }
-body[data-view="mobile"] .case-hero__media { min-height: 250px; }
+body[data-view="mobile"] .case-hero__media { height: 250px; min-height: 0; }
 body[data-view="mobile"] .case-blocks,
 body[data-view="mobile"] .case-gallery__grid { grid-template-columns: 1fr; gap: 10px; }
 body[data-view="mobile"] .case-block { padding: 17px; }
-body[data-view="mobile"] .case-gallery__item { min-height: 210px; }
+body[data-view="mobile"] .case-gallery__item { height: 230px; min-height: 0; }
 body[data-view="mobile"] .case-top__index { display: none; }
 body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: flex-start; }
 @media (max-width: 900px) {
@@ -1000,7 +1002,7 @@ body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: fle
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
-      <h2 class="card__title">Эксперименты</h2>
+      <h2 class="card__title">3D</h2>
       <span class="card__tag">Soundfield · 2D / 3D</span>
     </div>
   </article>
@@ -1047,7 +1049,7 @@ body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: fle
       <span class="portfolio-copyright">© 2026 · YZ</span>
     </div>
   </aside>
-  <main class="work-area">
+  <div class="work-area" role="main">
     <div class="work-area__head">
       <div class="work-area__heading">
         <span class="eyebrow">SELECTED WORK</span>
@@ -1056,7 +1058,7 @@ body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: fle
       <span class="work-area__hint">Открой проект, чтобы увидеть детали <span aria-hidden="true">↗</span></span>
     </div>
     <div class="work-grid" id="sectionGrid" aria-live="polite"></div>
-  </main>
+  </div>
 </section>
 <section class="case-detail" id="caseDetail" aria-label="Кейс проекта" aria-hidden="true"></section>
 
@@ -1541,9 +1543,9 @@ const SOUNDFIELD = {
   type:"Creative coding · 2D / 3D · интерактив",
   details:"JavaScript · Three.js · WebGL · Audio",
   description:"Интерактивное звуковое поле с несколькими режимами сцены. Проект объединяет генеративную графику, 2D- и 3D-пространство и управление визуальной средой.",
-  image:"magicfield:apple-touch-icon.png",
+  image:"magicfield:icon-512.png",
   gallery:[],
-  links:[{label:"Открыть Soundfield →",url:"https://yanzeletsky.github.io/Magicfield/"}]
+  links:[{label:"Открыть Soundfield →",url:"https://github.com/YanZeletsky/Magicfield"}]
 };
 const SECTION_PROJECTS = {
   design:["22","1","2","21","3","4","5","13","6","7","8","9","10","17","11","12","16","20"],
@@ -1607,7 +1609,7 @@ function getProject(id) {
   return projects[id];
 }
 function getMeta(id) {
-  if (id === "soundfield") return {category:"interactive",label:"Интерактив",short:"Генеративное звуковое поле · 2D / 3D",preview:"magicfield:apple-touch-icon.png"};
+  if (id === "soundfield") return {category:"interactive",label:"Интерактив",short:"Генеративное звуковое поле · 2D / 3D",preview:"magicfield:icon-512.png"};
   return PROJECT_META[id] || {category:"other",label:"Проект",short:""};
 }
 function getPreview(id) {
