@@ -2097,6 +2097,82 @@ body[data-view="mobile"][data-section-id="design"] .work-card__subtitle {
     bottom: 15px;
   }
 }
+
+/* SPATIAL FLOW • one motion language across home, categories and cases. */
+:root { --flow-ease: cubic-bezier(.22,1,.36,1); }
+
+/* The source card/image morphs into its destination while the background softly shifts. */
+::view-transition-old(root) { animation: flow-old-screen 550ms ease-in both; }
+::view-transition-new(root) { animation: flow-new-screen 760ms var(--flow-ease) both; }
+::view-transition-group(flow-feature) {
+  animation-duration: 820ms;
+  animation-timing-function: var(--flow-ease);
+}
+::view-transition-old(flow-feature) { animation: flow-old-feature 660ms ease both; }
+::view-transition-new(flow-feature) { animation: flow-new-feature 820ms var(--flow-ease) both; }
+@keyframes flow-old-screen {
+  0% { opacity:1; filter:blur(0); transform:scale(1); }
+  72% { opacity:.42; filter:blur(5px); transform:scale(.987); }
+  100% { opacity:0; filter:blur(10px); transform:scale(.975); }
+}
+@keyframes flow-new-screen {
+  0% { opacity:0; filter:blur(12px); transform:scale(1.024); }
+  58% { opacity:.94; filter:blur(2px); transform:scale(1.005); }
+  100% { opacity:1; filter:blur(0); transform:scale(1); }
+}
+@keyframes flow-old-feature { 0%,25%{opacity:1} 100%{opacity:.12} }
+@keyframes flow-new-feature { 0%,22%{opacity:.12} 100%{opacity:1} }
+
+/* Existing coverflow geometry remains intact; transitions now share the same spring. */
+body[data-section-id="design"] .work-card {
+  transition-property: left, top, width, height, transform, opacity, filter, border-color, box-shadow;
+  transition-duration: 760ms,760ms,760ms,760ms,760ms,620ms,620ms,280ms,420ms;
+  transition-timing-function: var(--flow-ease);
+}
+body[data-screen="section"][data-section-id="design"] .work-area { isolation: isolate; }
+body[data-screen="section"][data-section-id="design"] .work-area::after {
+  content:"";
+  position:absolute;
+  inset:8% 12%;
+  z-index:30;
+  pointer-events:none;
+  opacity:0;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,
+    rgba(144,169,218,.13),rgba(105,105,167,.06) 38%,transparent 72%);
+  filter:blur(42px);
+}
+body[data-screen="section"][data-section-id="design"] .work-area[data-flowing="true"]::after {
+  animation:flow-sheen 850ms var(--flow-ease) both;
+}
+@keyframes flow-sheen {
+  0%,100%{opacity:0;transform:translateX(-6%) scale(.82)}
+  48%{opacity:.72;transform:translateX(4%) scale(1.1)}
+}
+.about-dialog[open]::backdrop { animation:flow-backdrop 420ms ease-out both; }
+@keyframes flow-backdrop {
+  from { background:rgba(3,5,10,0); backdrop-filter:blur(0); }
+  to { background:rgba(3,5,10,.7); backdrop-filter:blur(12px); }
+}
+.case-lightbox.is-open { animation:flow-lightbox 420ms var(--flow-ease) both; }
+.case-lightbox.is-open img { animation:flow-lightbox-image 530ms var(--flow-ease) both; }
+@keyframes flow-lightbox { from{opacity:0;filter:blur(9px)} to{opacity:1;filter:blur(0)} }
+@keyframes flow-lightbox-image {
+  from{opacity:0;transform:translateY(12px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(flow-feature),
+  ::view-transition-old(flow-feature),
+  ::view-transition-new(flow-feature) { animation-duration:.01ms !important; }
+  body[data-section-id="design"] .work-card { transition-duration:.01ms !important; }
+  body[data-screen="section"][data-section-id="design"] .work-area[data-flowing="true"]::after,
+  .about-dialog[open]::backdrop,.case-lightbox.is-open,.case-lightbox.is-open img {
+    animation:none !important;
+  }
+}
 </style>
 </head>
 <body data-view="desktop">
@@ -2858,6 +2934,7 @@ function updateCarouselSlots() {
       dot.addEventListener("click", function() {
         carouselIndex = Number(dot.dataset.slide);
         updateCarouselSlots();
+        flowCarousel();
       });
     });
   }
@@ -2873,6 +2950,7 @@ function moveCarousel(direction) {
   if (!total) return;
   carouselIndex = (carouselIndex + direction + total) % total;
   updateCarouselSlots();
+  flowCarousel();
 }
 function renderWorkGrid() {
   const ids = getVisibleIds();
@@ -2904,12 +2982,134 @@ function renderWorkGrid() {
       if (slot === "left" || slot === "right") {
         carouselIndex = Number(card.dataset.carouselIndex);
         updateCarouselSlots();
+        flowCarousel();
       }
     });
   });
   updateCarouselSlots();
 }
+
+/* Spatial Flow: native view transitions with a small WAAPI fallback. */
+const flowReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+const flowEase = "cubic-bezier(.22,1,.36,1)";
+let flowBusy = false, flowSheenTimer = null, aboutClosing = false;
+function flowCarousel() {
+  if (flowReduced.matches || body.dataset.screen !== "section") return;
+  workArea.dataset.flowing = "true";
+  if (flowSheenTimer) clearTimeout(flowSheenTimer);
+  flowSheenTimer = setTimeout(function() { delete workArea.dataset.flowing; flowSheenTimer = null; }, 850);
+}
+function flowNavigate(change, sourceFn, destFn) {
+  if (flowBusy) return false;
+  if (flowReduced.matches) { change(); return true; }
+  const src = sourceFn && sourceFn();
+  let dst = null;
+  const oldSrcName = src ? src.style.viewTransitionName : "";
+  let oldDstName = "";
+  const finish = function() {
+    if (src && src.isConnected) src.style.viewTransitionName = oldSrcName;
+    if (dst && dst.isConnected) dst.style.viewTransitionName = oldDstName;
+    flowBusy = false;
+  };
+  if (typeof document.startViewTransition === "function") {
+    flowBusy = true;
+    if (src) src.style.viewTransitionName = "flow-feature";
+    try {
+      const vt = document.startViewTransition(function() {
+        change();
+        dst = destFn && destFn();
+        if (dst) {
+          oldDstName = dst.style.viewTransitionName;
+          dst.style.viewTransitionName = "flow-feature";
+        }
+      });
+      vt.finished.catch(function() {}).finally(finish);
+      return true;
+    } catch (err) {
+      finish(); change(); return true;
+    }
+  }
+  /* Graceful fallback for browsers without same-document View Transitions. */
+  flowBusy = true;
+  const outgoing = body.dataset.screen === "project" ? caseDetail :
+    body.dataset.screen === "section" ? sectionEl : homeEl;
+  const exit = outgoing.animate([
+    {opacity: 1, filter: "blur(0px)", transform: "scale(1)"},
+    {opacity: 0, filter: "blur(7px)", transform: "scale(.98)"}
+  ], {duration: 190, easing: "ease-in", fill: "forwards"});
+  exit.finished.catch(function() {}).then(function() {
+    exit.cancel();
+    change();
+    const incoming = body.dataset.screen === "project" ? caseDetail :
+      body.dataset.screen === "section" ? sectionEl : homeEl;
+    return incoming.animate([
+      {opacity: 0, filter: "blur(11px)", transform: "scale(1.025)"},
+      {opacity: 1, filter: "blur(0px)", transform: "scale(1)"}
+    ], {duration: 570, easing: flowEase}).finished;
+  }).catch(function() { /* animation errors must not interrupt subsequent navigation */ })
+    .finally(finish);
+  return true;
+}
 function openSection(id) {
+  if (!SECTION_DATA[id] || body.dataset.screen) return;
+  return flowNavigate(
+    function() { openSectionInstant(id); },
+    function() { return document.querySelector('.home .card[data-dir="' + id + '"]'); },
+    function() { return workGrid.querySelector('.work-card[data-slot="hero"]') || workGrid.querySelector(".work-card"); }
+  );
+}
+function closeSection() {
+  if (body.dataset.screen !== "section") return;
+  const id = activeSection;
+  return flowNavigate(
+    closeSectionInstant,
+    function() { return workGrid.querySelector('.work-card[data-slot="hero"]') || workGrid.querySelector(".work-card"); },
+    function() { return document.querySelector('.home .card[data-dir="' + id + '"]'); }
+  );
+}
+function openProject(id, trigger) {
+  if (body.dataset.screen !== "section") return;
+  return flowNavigate(
+    function() { openProjectInstant(id, trigger); },
+    function() { return trigger && (trigger.querySelector(".work-card__image") || trigger); },
+    function() { return caseDetail.querySelector(".case-hero__media"); }
+  );
+}
+function closeProject() {
+  if (body.dataset.screen !== "project") return;
+  return flowNavigate(
+    closeProjectInstant,
+    function() { return caseDetail.querySelector(".case-hero__media"); },
+    function() { return projectReturn && projectReturn.isConnected ?
+      (projectReturn.querySelector(".work-card__image") || projectReturn) :
+      workGrid.querySelector('.work-card[data-slot="hero"] .work-card__image'); }
+  );
+}
+function openAboutFlow() {
+  if (aboutDialog.open || aboutClosing) return;
+  aboutDialog.showModal();
+  if (flowReduced.matches) return;
+  const pane = aboutDialog.querySelector(".about-dialog__inner");
+  pane.animate([
+    {opacity:0, filter:"blur(10px)", transform:"translateY(16px) scale(.96)"},
+    {opacity:1, filter:"blur(0px)", transform:"translateY(0) scale(1)"}
+  ], {duration:620,easing:flowEase});
+}
+function closeAboutFlow() {
+  if (!aboutDialog.open || aboutClosing) return;
+  if (flowReduced.matches) { aboutDialog.close(); return; }
+  aboutClosing = true;
+  const animation = aboutDialog.animate([
+    {opacity:1,filter:"blur(0px)",transform:"translateY(0) scale(1)"},
+    {opacity:0,filter:"blur(6px)",transform:"translateY(8px) scale(.98)"}
+  ], {duration:240,easing:"ease-in",fill:"forwards"});
+  animation.finished.catch(function(){}).finally(function() {
+    if (aboutDialog.open) aboutDialog.close();
+    animation.cancel(); aboutClosing = false;
+  });
+}
+
+function openSectionInstant(id) {
   const data = SECTION_DATA[id];
   if (!data) return;
   const from = document.activeElement && document.activeElement.closest(".card");
@@ -2929,7 +3129,7 @@ function openSection(id) {
   renderWorkGrid();
   document.getElementById("sectionBack").focus();
 }
-function closeSection() {
+function closeSectionInstant() {
   delete body.dataset.screen;
   delete body.dataset.sectionId;
   homeEl.inert = false;
@@ -2957,7 +3157,7 @@ function formatBlockBody(body) {
   }
   return html;
 }
-function openProject(id, trigger) {
+function openProjectInstant(id, trigger) {
   const p = getProject(id);
   if (!p) return;
   projectReturn = trigger || document.activeElement;
@@ -3009,7 +3209,7 @@ function openProject(id, trigger) {
   lightbox.addEventListener("click", function() { lightbox.classList.remove("is-open"); });
   caseDetail.querySelector("#caseBack").focus();
 }
-function closeProject() {
+function closeProjectInstant() {
   body.dataset.screen = "section";
   sectionEl.inert = false;
   caseDetail.setAttribute("aria-hidden","true");
@@ -3057,13 +3257,10 @@ workGrid.addEventListener("touchend", function(e) {
 workGrid.addEventListener("touchcancel", function() { swipeStart = null; }, {passive:true});
 
 document.getElementById("sectionBack").addEventListener("click", closeSection);
-document.getElementById("aboutTrigger").addEventListener("click", function() {
-  if (typeof aboutDialog.showModal === "function") aboutDialog.showModal();
-});
-document.getElementById("aboutClose").addEventListener("click", function() { aboutDialog.close(); });
-aboutDialog.addEventListener("click", function(e) {
-  if (e.target === aboutDialog) aboutDialog.close();
-});
+document.getElementById("aboutTrigger").addEventListener("click", openAboutFlow);
+document.getElementById("aboutClose").addEventListener("click", closeAboutFlow);
+aboutDialog.addEventListener("cancel", function(e) { e.preventDefault(); closeAboutFlow(); });
+aboutDialog.addEventListener("click", function(e) { if (e.target === aboutDialog) closeAboutFlow(); });
 document.addEventListener("keydown", function(e) {
   if (aboutDialog.open) return;
   if (body.dataset.screen === "section" && body.dataset.sectionId === "design") {
@@ -3102,7 +3299,13 @@ function setView(view, replay) {
   }
 }
 viewButtons.forEach(function(button) {
-  button.addEventListener("click", function() { setView(button.dataset.view, true); });
+  button.addEventListener("click", function() {
+    if (body.dataset.view === button.dataset.view) return;
+    flowNavigate(
+      function() { setView(button.dataset.view, false); },
+      function() { return stage; }, function() { return stage; }
+    );
+  });
 });
 function syncReal() {
   body.classList.toggle("is-real-mobile", narrowMQ.matches);
