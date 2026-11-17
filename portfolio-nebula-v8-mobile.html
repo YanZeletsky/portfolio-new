@@ -2723,7 +2723,9 @@ function updateCarouselSlots() {
     const index = Number(card.dataset.carouselIndex);
     const offset = (index - carouselIndex + total) % total;
     let slot = "hidden";
-    if (offset === 0) {
+    if (activeSection !== "design") {
+      slot = "grid";
+    } else if (offset === 0) {
       slot = "hero";
     } else if (offset === 1) {
       slot = "right";
@@ -2736,7 +2738,7 @@ function updateCarouselSlots() {
     card.tabIndex = slot === "hidden" ? -1 : 0;
     const title = card.querySelector(".work-card__title");
     if (title) {
-      card.setAttribute("aria-label", slot === "hero"
+      card.setAttribute("aria-label", slot === "hero" || slot === "grid"
         ? "Открыть проект " + title.textContent
         : "Показать проект " + title.textContent);
     }
@@ -2775,6 +2777,7 @@ function renderWorkGrid() {
   workGrid.dataset.section = activeSection;
   if (carouselIndex >= ids.length) carouselIndex = 0;
   workCount.textContent = String(carouselIndex + 1).padStart(2, "0") + " / " + String(ids.length).padStart(2, "0");
+  carouselIndicators.innerHTML = "";
   workGrid.innerHTML = ids.map(function(id, index) {
     const p = getProject(id);
     const m = getMeta(id);
@@ -2791,7 +2794,7 @@ function renderWorkGrid() {
     card.addEventListener("click", function() {
       const slot = card.dataset.slot;
       if (performance.now() < swipeSuppressClickUntil) return;
-      if (slot === "hero") {
+      if (slot === "hero" || slot === "grid") {
         openProject(card.dataset.projectId, card);
         return;
       }
