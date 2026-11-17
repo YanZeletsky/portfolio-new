@@ -1581,6 +1581,7 @@ const MAGICFIELD_ROOT = "https://raw.githubusercontent.com/YanZeletsky/Magicfiel
 const sectionEl = document.getElementById("section");
 const homeEl = document.querySelector(".home");
 const workGrid = document.getElementById("sectionGrid");
+const workArea = document.querySelector(".work-area");
 const sectionFilters = document.getElementById("sectionFilters");
 const sectionName = document.getElementById("sectionName");
 const sectionLead = document.getElementById("sectionLead");
@@ -1636,6 +1637,7 @@ function renderFilters() {
   sectionFilters.querySelectorAll("button").forEach(function(button) {
     button.addEventListener("click", function() {
       activeFilter = button.dataset.filter;
+      workArea.scrollTop = 0;
       renderFilters();
       renderWorkGrid();
     });
@@ -1673,6 +1675,7 @@ function openSection(id) {
   sectionName.innerHTML = escapeHTML(data.title) + '<span>—</span>';
   sectionIndex.textContent = data.index;
   sectionLead.textContent = data.lead;
+  workArea.scrollTop = 0;
   body.dataset.screen = "section";
   body.dataset.sectionId = id;
   homeEl.inert = true;
