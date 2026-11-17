@@ -1507,12 +1507,11 @@ function buildCells(projectIds, page = 0) {
 let currentProjectIds = [];
 
 function syncSectionChrome() {
-  const mobile = body.dataset.view === 'mobile';
-  const expanded = mobile ? sectionEl.classList.contains('is-open') : true;
-  sectionChevron.setAttribute('aria-expanded', String(expanded));
-  sectionChevron.setAttribute('aria-label', expanded ? 'Свернуть раздел' : 'Развернуть раздел');
-  sectionBody.setAttribute('aria-hidden', String(!expanded));
-  sectionGrid.setAttribute('aria-hidden', String(mobile && sectionEl.classList.contains('is-open')));
+  /* In the mobile composition the category intro is always visible. */
+  sectionChevron.setAttribute('aria-expanded', 'true');
+  sectionChevron.setAttribute('aria-label', 'Раздел открыт');
+  sectionBody.setAttribute('aria-hidden', 'false');
+  sectionGrid.setAttribute('aria-hidden', 'false');
 }
 
 function openProject(id, trigger) {
