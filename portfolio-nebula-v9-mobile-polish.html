@@ -3273,8 +3273,25 @@ function openProjectInstant(id, trigger) {
     });
   });
   const lightbox = document.getElementById("caseLightbox");
-  lightbox.addEventListener("click", function() { lightbox.classList.remove("is-open"); });
+  lightbox.addEventListener("click", function() { closeLightboxFlow(lightbox); });
   caseDetail.querySelector("#caseBack").focus();
+}
+function closeLightboxFlow(lightbox) {
+  if (!lightbox || !lightbox.classList.contains("is-open") || lightbox.dataset.closing === "true") return;
+  if (flowReduced.matches || typeof lightbox.animate !== "function") {
+    lightbox.classList.remove("is-open");
+    return;
+  }
+  lightbox.dataset.closing = "true";
+  const closing = lightbox.animate([
+    {opacity:1,filter:"blur(0px)",transform:"scale(1)"},
+    {opacity:0,filter:"blur(7px)",transform:"scale(.98)"}
+  ], {duration:230,easing:"ease-in",fill:"forwards"});
+  closing.finished.catch(function() {}).finally(function() {
+    lightbox.classList.remove("is-open");
+    delete lightbox.dataset.closing;
+    closing.cancel();
+  });
 }
 function closeProjectInstant() {
   body.dataset.screen = "section";
@@ -3335,7 +3352,7 @@ document.addEventListener("keydown", function(e) {
     if (e.key === "ArrowLeft") { e.preventDefault(); moveCarousel(-1); }
   }
   if (e.key === "Escape" && document.getElementById("caseLightbox") && document.getElementById("caseLightbox").classList.contains("is-open")) {
-    document.getElementById("caseLightbox").classList.remove("is-open");
+    closeLightboxFlow(document.getElementById("caseLightbox"));
   } else if (e.key === "Escape" && body.dataset.screen === "project") {
     closeProject();
   } else if (e.key === "Escape" && body.dataset.screen === "section") {
