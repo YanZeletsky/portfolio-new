@@ -1112,6 +1112,404 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
   }
   body.is-real-mobile { --bar: 56px; }
 }
+
+
+/* V8 — Composition C: horizontal profile strip and overlapping infinite carousel.
+   Desktop only; the existing mobile layout remains in place. */
+.about-trigger,
+.carousel-controls { display: none; }
+
+@media (min-width: 761px) {
+  body[data-view="desktop"][data-section-id="design"] .section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(12px, 1.5vh, 18px);
+    padding: clamp(18px, 2.1vh, 26px) clamp(24px, 3vw, 44px) clamp(18px, 2.4vh, 30px);
+    overflow: hidden;
+  }
+
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(64px, auto);
+    align-items: center;
+    gap: clamp(16px, 2vw, 30px);
+    min-width: 0;
+    min-height: 0;
+    padding: 0 0 clamp(13px, 1.7vh, 20px);
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__top {
+    grid-column: 1;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__top > .eyebrow {
+    display: none;
+  }
+  body[data-view="desktop"][data-section-id="design"] .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 99px;
+    color: rgba(255,255,255,.7);
+    background: rgba(255,255,255,.035);
+    font-size: 10px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .back-link:hover {
+    border-color: rgba(255,255,255,.3);
+    background: rgba(255,255,255,.08);
+  }
+
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__intro {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2vw, 28px);
+    min-width: 0;
+    margin: 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] #sectionIndex { display: none; }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__title {
+    flex: none;
+    margin: 0;
+    color: #f5f5fa;
+    font-size: clamp(38px, 3.3vw, 50px);
+    letter-spacing: -.075em;
+    line-height: .95;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__title span { color: rgba(183,211,255,.75); }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__lead {
+    max-width: 56ch;
+    margin: 0;
+    color: rgba(255,255,255,.66);
+    font-size: clamp(12px, .95vw, 14px);
+    line-height: 1.5;
+  }
+
+  body[data-view="desktop"][data-section-id="design"] .portfolio-profile,
+  body[data-view="desktop"][data-section-id="design"] .portfolio-filters {
+    display: none !important;
+  }
+  body[data-view="desktop"][data-section-id="design"] .about-trigger {
+    grid-column: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 99px;
+    color: rgba(255,255,255,.9);
+    background: rgba(255,255,255,.055);
+    font: 500 12px/1 var(--font);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .25s ease, border-color .25s ease, transform .35s var(--ease);
+  }
+  body[data-view="desktop"][data-section-id="design"] .about-trigger:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,.32);
+    background: rgba(255,255,255,.11);
+  }
+  body[data-view="desktop"][data-section-id="design"] .about-trigger span {
+    transition: transform .45s var(--ease);
+  }
+  body[data-view="desktop"][data-section-id="design"] .about-trigger:hover span { transform: translate(2px,-2px); }
+
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__footer {
+    grid-column: 4;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 99px;
+    color: rgba(255,255,255,.78);
+    background: rgba(255,255,255,.035);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact a:hover {
+    border-color: rgba(255,255,255,.32);
+    color: #fff;
+    background: rgba(255,255,255,.09);
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-copyright { display: none; }
+
+  body[data-view="desktop"][data-section-id="design"] .work-area {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-area__head {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 26px;
+    margin: 0 0 5px;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-area__heading { gap: 14px; }
+  body[data-view="desktop"][data-section-id="design"] .work-area__heading .eyebrow {
+    color: rgba(255,255,255,.48);
+    font-size: 10px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-area__heading strong {
+    color: rgba(255,255,255,.42);
+    font-size: 11px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-area__hint { display: none; }
+
+  body[data-view="desktop"][data-section-id="design"] .work-grid {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+    isolation: isolate;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card {
+    position: absolute;
+    left: var(--slot-x);
+    top: var(--slot-y);
+    width: var(--slot-w);
+    height: var(--slot-h);
+    min-width: 0;
+    min-height: 0;
+    border-radius: clamp(20px, 2vw, 30px);
+    transform: rotate(var(--slot-r)) scale(var(--slot-s, 1));
+    transform-origin: center;
+    z-index: var(--slot-z);
+    overflow: hidden;
+    transition:
+      left .72s cubic-bezier(.2,.8,.2,1),
+      top .72s cubic-bezier(.2,.8,.2,1),
+      width .72s cubic-bezier(.2,.8,.2,1),
+      height .72s cubic-bezier(.2,.8,.2,1),
+      transform .72s cubic-bezier(.2,.8,.2,1),
+      border-color .3s ease,
+      box-shadow .35s ease;
+    will-change: left, top, width, height, transform;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="left"] {
+    --slot-x: 3%;
+    --slot-y: 15%;
+    --slot-w: 40%;
+    --slot-h: 53%;
+    --slot-r: -7deg;
+    --slot-s: .96;
+    --slot-z: 2;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hero"] {
+    --slot-x: 40%;
+    --slot-y: 2%;
+    --slot-w: 53%;
+    --slot-h: 60%;
+    --slot-r: 5deg;
+    --slot-s: 1;
+    --slot-z: 6;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="lower"] {
+    --slot-x: 6%;
+    --slot-y: 50%;
+    --slot-w: 43%;
+    --slot-h: 46%;
+    --slot-r: -4deg;
+    --slot-s: .98;
+    --slot-z: 4;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="right"] {
+    --slot-x: 53%;
+    --slot-y: 45%;
+    --slot-w: 43%;
+    --slot-h: 51%;
+    --slot-r: 6deg;
+    --slot-s: .97;
+    --slot-z: 5;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card:hover {
+    z-index: 30;
+    transform: translateY(-10px) rotate(var(--slot-r)) scale(1.025);
+    border-color: rgba(220,235,255,.46);
+    box-shadow: 0 26px 58px rgba(0,0,0,.48), 0 0 36px rgba(128,166,218,.09);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__top {
+    top: clamp(14px, 1.4vw, 20px);
+    left: clamp(14px, 1.5vw, 22px);
+    right: clamp(14px, 1.5vw, 22px);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__type,
+  body[data-view="desktop"][data-section-id="design"] .work-card__number {
+    min-height: 27px;
+    padding: 0 12px;
+    font-size: 9px;
+    letter-spacing: .1em;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__copy {
+    left: clamp(18px, 2vw, 28px);
+    right: clamp(18px, 2vw, 28px);
+    bottom: clamp(18px, 2vw, 28px);
+    gap: 8px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__title {
+    max-width: calc(100% - 58px);
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__subtitle {
+    max-width: 44ch;
+    font-size: clamp(11px, .95vw, 13px);
+    line-height: 1.45;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card[data-slot="hero"] .work-card__title {
+    font-size: clamp(30px, 2.8vw, 42px);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__open {
+    top: auto;
+    right: clamp(16px, 1.8vw, 24px);
+    bottom: clamp(16px, 1.8vw, 24px);
+    display: grid;
+    width: clamp(42px, 3.7vw, 54px);
+    height: clamp(42px, 3.7vw, 54px);
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(10px);
+    opacity: 1;
+    transform: none;
+    transition: transform .6s var(--ease), background .4s ease, border-color .3s ease;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__open svg {
+    width: 42%;
+    height: 42%;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card:hover .work-card__open {
+    transform: rotate(45deg) scale(1.08);
+    background: rgba(255,255,255,.28);
+    border-color: rgba(255,255,255,.42);
+  }
+  body[data-view="desktop"][data-section-id="design"] .carousel-controls {
+    position: absolute;
+    right: clamp(8px, 1vw, 16px);
+    bottom: clamp(2px, .6vh, 8px);
+    z-index: 40;
+    display: flex;
+    gap: 10px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .carousel-control {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    color: rgba(255,255,255,.9);
+    background: rgba(16,20,29,.58);
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: transform .3s ease, background .3s ease, border-color .3s ease;
+  }
+  body[data-view="desktop"][data-section-id="design"] .carousel-control:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,.42);
+    background: rgba(255,255,255,.14);
+  }
+  body[data-view="desktop"][data-section-id="design"] .carousel-control svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* The About dialog is shared, but its trigger is intentionally desktop-only for this iteration. */
+.about-dialog {
+  width: min(680px, calc(100vw - 36px));
+  max-width: none;
+  max-height: min(78vh, 720px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 28px;
+  color: #f5f5fa;
+  background: radial-gradient(ellipse at 80% 0%, rgba(60,94,142,.2), transparent 48%), #0d111b;
+  box-shadow: 0 28px 100px rgba(0,0,0,.58);
+}
+.about-dialog::backdrop { background: rgba(3,5,10,.7); backdrop-filter: blur(12px); }
+.about-dialog__inner { position: relative; padding: clamp(26px, 4vw, 44px); }
+.about-dialog__inner .eyebrow { font-size: 9px; }
+.about-dialog__inner h2 {
+  margin: 18px 0 22px;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -.06em;
+}
+.about-dialog__inner p {
+  margin: 0 0 16px;
+  color: rgba(255,255,255,.74);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.about-dialog__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.06);
+  font: 300 25px/1 var(--font);
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .about-dialog { max-height: 84vh; border-radius: 22px; }
+  .about-dialog__inner p { font-size: 13px; }
+}
 </style>
 </head>
 <body data-view="desktop">
@@ -1219,11 +1617,12 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
         <strong>Ян Зелецкий</strong>
       </div>
     </div>
+    <button class="about-trigger" type="button" id="aboutTrigger">Обо мне <span aria-hidden="true">↗</span></button>
     <nav class="portfolio-filters" id="sectionFilters" aria-label="Фильтр проектов"></nav>
     <div class="portfolio-side__footer">
       <div class="portfolio-contact">
         <a href="https://t.me/zeletsky" target="_blank" rel="noreferrer">Telegram <span>↗</span></a>
-        <a href="mailto:yan.zeletsky@yandex.ru">Email <span>↗</span></a>
+        <a href="https://max.ru/u/f9LHodD0cOI0S0DPyqoMvi6olTMcbbEuO0hLfxbAVoNyLspFmpAQz7UTwjk" target="_blank" rel="noreferrer">MAX <span>↗</span></a>
       </div>
       <span class="portfolio-copyright">© 2026 · YZ</span>
     </div>
@@ -1237,8 +1636,25 @@ body[data-view="mobile"][data-section-id="design"] .work-card__open { width: 25p
       <span class="work-area__hint">Открой проект, чтобы увидеть детали <span aria-hidden="true">↗</span></span>
     </div>
     <div class="work-grid" id="sectionGrid" aria-live="polite"></div>
+    <div class="carousel-controls" role="group" aria-label="Переключение проектов">
+      <button class="carousel-control" type="button" id="carouselPrev" aria-label="Предыдущие проекты">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+      </button>
+      <button class="carousel-control" type="button" id="carouselNext" aria-label="Следующие проекты">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+      </button>
+    </div>
   </div>
 </section>
+<dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutDialogTitle">
+  <div class="about-dialog__inner">
+    <button class="about-dialog__close" type="button" id="aboutClose" aria-label="Закрыть окно">×</button>
+    <span class="eyebrow">YAN ZELETSKY · ABOUT</span>
+    <h2 id="aboutDialogTitle">Обо мне</h2>
+    <p>Я дизайнер, но мои интересы выходят далеко за рамки одной профессии. Мне нравится придумывать, создавать и запускать цифровые продукты — от интерфейсов и сайтов до интерактивных проектов и визуальных экспериментов.</p>
+    <p>Для меня дизайн — это способ делать взаимодействие человека с технологиями проще, понятнее и приятнее. Я люблю переосмыслять привычные решения, убирать лишнее и искать новые способы взаимодействия. Мне интересен весь путь создания — от первой идеи до работающего результата; для этого я экспериментирую с AI-инструментами, анимацией, 3D и веб-технологиями.</p>
+  </div>
+</dialog>
 <section class="case-detail" id="caseDetail" aria-label="Кейс проекта" aria-hidden="true"></section>
 
 </div>
@@ -1756,6 +2172,10 @@ const sectionLead = document.getElementById("sectionLead");
 const sectionIndex = document.getElementById("sectionIndex");
 const workCount = document.getElementById("workCount");
 const caseDetail = document.getElementById("caseDetail");
+const aboutDialog = document.getElementById("aboutDialog");
+const carouselPrev = document.getElementById("carouselPrev");
+const carouselNext = document.getElementById("carouselNext");
+let carouselIndex = 0;
 let sectionReturn = null;
 let projectReturn = null;
 let activeSection = "design";
@@ -1811,27 +2231,51 @@ function renderFilters() {
     });
   });
 }
+function updateCarouselSlots() {
+  const cards = Array.from(workGrid.querySelectorAll(".work-card"));
+  const total = cards.length;
+  if (!total) {
+    workCount.textContent = "00 / 00";
+    return;
+  }
+  carouselIndex = ((carouselIndex % total) + total) % total;
+  const slots = ["hero", "right", "lower", "left"];
+  cards.forEach(function(card) {
+    const index = Number(card.dataset.carouselIndex);
+    const offset = (index - carouselIndex + total) % total;
+    card.dataset.slot = slots[offset] || "lower";
+    card.setAttribute("aria-current", offset === 0 ? "true" : "false");
+  });
+  workCount.textContent = String(carouselIndex + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+}
+function moveCarousel(direction) {
+  const total = workGrid.querySelectorAll(".work-card").length;
+  if (!total) return;
+  carouselIndex = (carouselIndex + direction + total) % total;
+  updateCarouselSlots();
+}
 function renderWorkGrid() {
   const ids = getVisibleIds();
   workGrid.dataset.filter = activeFilter;
   workGrid.dataset.section = activeSection;
-  const n = ids.length; const mod10 = n % 10; const mod100 = n % 100; const word = (mod10 === 1 && mod100 !== 11) ? "проект" : (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) ? "проекта" : "проектов";
-  workCount.textContent = String(n).padStart(2,"0") + " " + word;
+  if (carouselIndex >= ids.length) carouselIndex = 0;
+  workCount.textContent = String(carouselIndex + 1).padStart(2, "0") + " / " + String(ids.length).padStart(2, "0");
   workGrid.innerHTML = ids.map(function(id, index) {
     const p = getProject(id);
     const m = getMeta(id);
     const image = getPreview(id);
     const title = id === "22" ? "FlowPay" : p.title;
     const subtitle = m.short || p.type || "";
-    return '<button class="work-card work-card--' + m.category + '" type="button" data-project-id="' + id + '" aria-label="Открыть проект ' + escapeHTML(title) + '">' +
-      '<span class="work-card__image">' + (image ? '<img src="' + image + '" alt="' + escapeHTML(title) + '" loading="lazy" decoding="async">' : '') + '</span>' +
+    return '<button class="work-card work-card--' + m.category + '" type="button" data-project-id="' + id + '" data-carousel-index="' + index + '" aria-label="Открыть проект ' + escapeHTML(title) + '">' +
+      '<span class="work-card__image">' + (image ? '<img src="' + image + '" alt="' + escapeHTML(title) + '" loading="eager" decoding="async">' : '') + '</span>' +
       '<span class="work-card__top"><span class="work-card__type">' + escapeHTML(m.label) + '</span><span class="work-card__number">' + String(index + 1).padStart(2,"0") + ' / ' + String(ids.length).padStart(2,"0") + '</span></span>' +
       '<span class="work-card__copy"><strong class="work-card__title">' + escapeHTML(title) + '</strong><span class="work-card__subtitle">' + escapeHTML(subtitle) + '</span></span>' +
-      '<span class="work-card__open" aria-hidden="true">↗</span></button>';
+      '<span class="work-card__open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>';
   }).join("");
   workGrid.querySelectorAll(".work-card").forEach(function(card) {
     card.addEventListener("click", function() { openProject(card.dataset.projectId, card); });
   });
+  updateCarouselSlots();
 }
 function openSection(id) {
   const data = SECTION_DATA[id];
@@ -1840,6 +2284,7 @@ function openSection(id) {
   sectionReturn = from || document.querySelector('.card[data-dir="' + id + '"]');
   activeSection = id;
   activeFilter = DEFAULT_FILTER[id] || "all";
+  carouselIndex = 0;
   sectionName.innerHTML = escapeHTML(data.title) + '<span>—</span>';
   sectionIndex.textContent = data.index;
   sectionLead.textContent = data.lead;
@@ -1939,7 +2384,20 @@ function closeProject() {
   if (projectReturn && projectReturn.isConnected) projectReturn.focus();
 }
 document.getElementById("sectionBack").addEventListener("click", closeSection);
+carouselPrev.addEventListener("click", function() { moveCarousel(-1); });
+carouselNext.addEventListener("click", function() { moveCarousel(1); });
+document.getElementById("aboutTrigger").addEventListener("click", function() {
+  if (typeof aboutDialog.showModal === "function") aboutDialog.showModal();
+});
+document.getElementById("aboutClose").addEventListener("click", function() { aboutDialog.close(); });
+aboutDialog.addEventListener("click", function(e) {
+  if (e.target === aboutDialog) aboutDialog.close();
+});
 document.addEventListener("keydown", function(e) {
+  if (body.dataset.screen === "section" && body.dataset.sectionId === "design" && !aboutDialog.open) {
+    if (e.key === "ArrowRight") { e.preventDefault(); moveCarousel(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); moveCarousel(-1); }
+  }
   if (e.key === "Escape" && document.getElementById("caseLightbox") && document.getElementById("caseLightbox").classList.contains("is-open")) {
     document.getElementById("caseLightbox").classList.remove("is-open");
   } else if (e.key === "Escape" && body.dataset.screen === "project") {
