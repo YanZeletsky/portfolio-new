@@ -130,7 +130,7 @@ html, body {
 }
 .card:hover::after { opacity: 1; }
 
-.card__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.card__top { display: flex; justify-content: flex-end; align-items: flex-start; }
 .card__num {
   font-size: var(--t-small); font-weight: 500;
   letter-spacing: .22em;
@@ -2561,52 +2561,40 @@ body[data-view="mobile"][data-section-id="design"] .about-trigger svg {
   <article class="card" data-dir="dev" tabindex="0">
     <canvas class="card__fx card__gl"></canvas>
     <div class="card__top">
-      <span class="card__num">01</span>
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
-      <h2 class="card__title">Сайты</h2>
-      <p class="card__desc">Лендинги, промостраницы и выразительные веб-проекты.</p>
-      <div class="card__chips"><span class="chip">Веб-дизайн</span><span class="chip">Лендинги</span></div>
+      <h2 class="card__title">Web</h2>
     </div>
   </article>
 
 <article class="card" data-dir="art" tabindex="0">
     <canvas class="card__fx card__gl"></canvas>
     <div class="card__top">
-      <span class="card__num">02</span>
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
-      <h2 class="card__title">Арт</h2>
-      <span class="card__tag">Айдентика · графика · постеры</span>
+      <h2 class="card__title">Art</h2>
     </div>
   </article>
 
 <article class="card" data-dir="games" tabindex="0">
     <canvas class="card__fx card__gl"></canvas>
     <div class="card__top">
-      <span class="card__num">03</span>
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
-      <h2 class="card__title">Интерактив</h2>
-      <span class="card__tag">Soundfield · 2D / 3D</span>
+      <h2 class="card__title">Play</h2>
     </div>
   </article>
 
 <article class="card" data-dir="design" tabindex="0">
     <canvas class="card__fx card__gl"></canvas>
     <div class="card__top">
-      <span class="card__num">04</span>
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
       <h2 class="card__title">UX/UI</h2>
-      <p class="card__desc">Цифровые продукты и интерфейсы: продуманные сценарии, понятная логика и выразительная визуальная система.</p>
-      <div class="card__chips">
-        <span class="chip">UX/UI</span>
-      </div>
     </div>
   </article>
 
