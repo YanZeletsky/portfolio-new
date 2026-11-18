@@ -2997,19 +2997,6 @@ body[data-view="mobile"] .portfolio-about {display:none!important}
     </div>
     <nav class="portfolio-filters" id="sectionFilters" aria-label="Фильтр проектов" hidden></nav>
     <div class="portfolio-side__footer">
-      <section class="portfolio-about" aria-label="Обо мне">
-        <h2 class="portfolio-about__heading">Обо мне</h2>
-        <div class="portfolio-about__content">
-          <div class="portfolio-about__visual">
-            <img src="https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/photo.jpg" alt="Ян Зелецкий" loading="lazy" decoding="async">
-          </div>
-          <p>Я дизайнер. Создаю интерфейсы, сайты и визуальные эксперименты — от идеи до работающего прототипа.</p>
-        </div>
-      </section>
-      <button class="about-trigger" type="button" id="aboutTrigger" aria-label="Обо мне">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
-        <span>Обо мне</span>
-      </button>
       <div class="portfolio-contact" role="group" aria-label="Связаться">
         <a class="contact-button" href="https://t.me/zeletsky" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.04 15.6 8.62 20.2c.55 0 .79-.24 1.08-.52l2.6-2.48 5.38 3.94c.99.55 1.69.26 1.96-.91L22.92 4.2c.32-1.49-.54-2.07-1.52-1.7L2.63 10.3c-1.44.57-1.42 1.39-.24 1.77l4.86 1.52 11.3-7.1c.53-.35 1.01-.16.62.22Z"/></svg><span>Telegram</span></a>
         <a class="contact-button" href="mailto:yan.zeletsky@yandex.ru" aria-label="Email" title="Email"><svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg><span>Email</span></a>
@@ -3024,20 +3011,6 @@ body[data-view="mobile"] .portfolio-about {display:none!important}
     <nav class="carousel-indicators" id="carouselIndicators" aria-label="Выбор проекта"></nav>
   </div>
 </section>
-<dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutDialogTitle">
-  <div class="about-dialog__inner">
-    <button class="about-dialog__close" type="button" id="aboutClose" aria-label="Закрыть окно">×</button>
-    <div class="about-dialog__layout">
-      <img class="about-dialog__photo" src="https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/photo.jpg" alt="Ян Зелецкий">
-      <div class="about-dialog__copy">
-        <span class="eyebrow">ПОДХОД И ОПЫТ</span>
-        <h2 id="aboutDialogTitle">Обо мне</h2>
-        <p>Я дизайнер, но мои интересы выходят далеко за рамки одной профессии. Мне нравится придумывать, создавать и запускать цифровые продукты — от интерфейсов и сайтов до интерактивных проектов и визуальных экспериментов.</p>
-        <p>Для меня дизайн — это способ делать взаимодействие человека с технологиями проще, понятнее и приятнее. Я люблю переосмыслять привычные решения, убирать лишнее и искать новые способы взаимодействия. Мне интересен весь путь создания — от первой идеи до работающего результата; для этого я экспериментирую с AI-инструментами, анимацией, 3D и веб-технологиями.</p>
-      </div>
-    </div>
-  </div>
-</dialog>
 <section class="case-detail" id="caseDetail" aria-label="Кейс проекта" aria-hidden="true"></section>
 
 </div>
@@ -3555,7 +3528,6 @@ const sectionLead = document.getElementById("sectionLead");
 const sectionIndex = document.getElementById("sectionIndex");
 const workCount = document.getElementById("workCount");
 const caseDetail = document.getElementById("caseDetail");
-const aboutDialog = document.getElementById("aboutDialog");
 let carouselIndex = 0;
 let swipeSuppressClickUntil = 0;
 const carouselIndicators = document.getElementById("carouselIndicators");
@@ -3717,7 +3689,7 @@ function renderWorkGrid() {
    Deterministic on first entry, return and case navigation even from file://. */
 const flowReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 const flowEase = "cubic-bezier(.22,1,.36,1)";
-let flowBusy = false, flowSheenTimer = null, aboutClosing = false;
+let flowBusy = false, flowSheenTimer = null;
 const flowImages = new Map();
 
 /* The initial category must not wait until navigation to request its artwork. */
@@ -3886,30 +3858,6 @@ function closeProject() {
       workGrid.querySelector('.work-card[data-slot="hero"] .work-card__image'); }
   );
 }
-function openAboutFlow() {
-  if (aboutDialog.open || aboutClosing) return;
-  aboutDialog.showModal();
-  if (flowReduced.matches) return;
-  const pane = aboutDialog.querySelector(".about-dialog__inner");
-  pane.animate([
-    {opacity:0, filter:"blur(10px)", transform:"translateY(16px) scale(.96)"},
-    {opacity:1, filter:"blur(0px)", transform:"translateY(0) scale(1)"}
-  ], {duration:620,easing:flowEase});
-}
-function closeAboutFlow() {
-  if (!aboutDialog.open || aboutClosing) return;
-  if (flowReduced.matches) { aboutDialog.close(); return; }
-  aboutClosing = true;
-  const animation = aboutDialog.animate([
-    {opacity:1,filter:"blur(0px)",transform:"translateY(0) scale(1)"},
-    {opacity:0,filter:"blur(6px)",transform:"translateY(8px) scale(.98)"}
-  ], {duration:360,easing:"cubic-bezier(.38,0,.56,1)",fill:"forwards"});
-  animation.finished.catch(function(){}).finally(function() {
-    if (aboutDialog.open) aboutDialog.close();
-    animation.cancel(); aboutClosing = false;
-  });
-}
-
 function openSectionInstant(id) {
   const data = SECTION_DATA[id];
   if (!data) return;
@@ -4076,12 +4024,7 @@ workGrid.addEventListener("touchend", function(e) {
 workGrid.addEventListener("touchcancel", function() { swipeStart = null; }, {passive:true});
 
 document.getElementById("sectionBack").addEventListener("click", closeSection);
-document.getElementById("aboutTrigger").addEventListener("click", openAboutFlow);
-document.getElementById("aboutClose").addEventListener("click", closeAboutFlow);
-aboutDialog.addEventListener("cancel", function(e) { e.preventDefault(); closeAboutFlow(); });
-aboutDialog.addEventListener("click", function(e) { if (e.target === aboutDialog) closeAboutFlow(); });
 document.addEventListener("keydown", function(e) {
-  if (aboutDialog.open) return;
   if (body.dataset.screen === "section" && (body.dataset.view === "desktop" || body.dataset.sectionId === "design")) {
     if (e.key === "ArrowRight") { e.preventDefault(); moveCarousel(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); moveCarousel(-1); }
