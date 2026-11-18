@@ -77,10 +77,10 @@ html, body {
   gap: var(--gap);
 }
 
-.card[data-dir="design"] { grid-column: 1 / span 8;  grid-row: 1; }
-.card[data-dir="dev"]    { grid-column: 9 / span 4;  grid-row: 1; }
+.card[data-dir="dev"]    { grid-column: 1 / span 8;  grid-row: 1; }
+.card[data-dir="art"]    { grid-column: 9 / span 4;  grid-row: 1; }
 .card[data-dir="games"]  { grid-column: 1 / span 4;  grid-row: 2; }
-.card[data-dir="art"]    { grid-column: 5 / span 8;  grid-row: 2; }
+.card[data-dir="design"] { grid-column: 5 / span 8;  grid-row: 2; }
 
 .card {
   position: relative;
@@ -130,7 +130,7 @@ html, body {
 }
 .card:hover::after { opacity: 1; }
 
-.card__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.card__top { display: flex; justify-content: flex-end; align-items: flex-start; }
 .card__num {
   font-size: var(--t-small); font-weight: 500;
   letter-spacing: .22em;
@@ -154,6 +154,7 @@ html, body {
 
 .card__bottom { display: flex; flex-direction: column; gap: var(--space-3); }
 .card__title {
+  color: rgba(255,255,255,.85);
   font-size: var(--t-title);
   font-weight: 600;
   letter-spacing: -.045em;
@@ -190,10 +191,10 @@ body[data-view="mobile"] .home {
   grid-template-rows: repeat(5, 1fr);
 }
 body[data-view="mobile"] .card[data-dir] { padding: var(--space-3); }
-body[data-view="mobile"] .card[data-dir="design"] { grid-column: 1; grid-row: 1 / span 3; }
-body[data-view="mobile"] .card[data-dir="dev"]    { grid-column: 2; grid-row: 1 / span 2; }
+body[data-view="mobile"] .card[data-dir="dev"]    { grid-column: 1; grid-row: 1 / span 3; }
+body[data-view="mobile"] .card[data-dir="art"]    { grid-column: 2; grid-row: 1 / span 2; }
 body[data-view="mobile"] .card[data-dir="games"]  { grid-column: 1; grid-row: 4 / span 2; }
-body[data-view="mobile"] .card[data-dir="art"]    { grid-column: 2; grid-row: 3 / span 3; }
+body[data-view="mobile"] .card[data-dir="design"] { grid-column: 2; grid-row: 3 / span 3; }
 body[data-view="mobile"] .card__arrow { width: 34px; }
 body[data-view="mobile"] .card__num { padding: var(--space-1) var(--space-3); }
 body[data-view="mobile"] .chip { padding: var(--space-1) var(--space-3); }
@@ -249,6 +250,7 @@ body.is-real-mobile .home { padding-top: 0; }
 .pills button:hover { color: #fff; }
 .pills button[aria-pressed="true"] { background: rgba(255,255,255,.95); color: #0b0b10; }
 .pills button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.card:focus-visible { outline: 2px solid rgba(255,255,255,.92); outline-offset: 4px; }
 .switch { position: absolute; right: 14px; }
 body.is-real-mobile .switch, body.is-real-mobile .row__label { display: none; }
 body.is-real-mobile .row { padding: 0 var(--space-2); overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
@@ -904,6 +906,76 @@ body[data-view="mobile"] .case-block { padding: 17px; }
 body[data-view="mobile"] .case-gallery__item { height: 230px; min-height: 0; }
 body[data-view="mobile"] .case-top__index { display: none; }
 body[data-view="mobile"] .case-bottom { flex-direction: column; align-items: flex-start; }
+
+/* Non-UX/UI categories use a scrollable single-column project list on phones. */
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .portfolio-side__lead {
+  display: block !important;
+  max-width: 36ch;
+  font-size: 11px;
+  line-height: 1.4;
+}
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .portfolio-side__footer {
+  display: flex !important;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+}
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .portfolio-contact {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center;
+  gap: 8px;
+}
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .portfolio-contact .contact-button {
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.9);
+}
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .portfolio-contact .contact-button > span { display: none !important; }
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .portfolio-contact .contact-button svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  stroke: none;
+}
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .work-area {
+  display: block;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  -webkit-overflow-scrolling: touch;
+}
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: clamp(210px, 58vw, 280px);
+  height: auto;
+  min-height: 0;
+  gap: 11px;
+  overflow: visible;
+  padding: 0 0 12px;
+}
+body[data-view="mobile"][data-screen="section"]:not([data-section-id="design"]) .work-grid .work-card {
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  width: 100%;
+  min-height: 210px;
+  border-radius: 18px;
+}
 @media (max-width: 900px) {
   body[data-view="desktop"] .section { grid-template-columns: minmax(205px, 235px) minmax(0,1fr); gap: 20px; padding: 18px; }
   body[data-view="desktop"] .portfolio-side__title { font-size: 44px; }
@@ -1652,6 +1724,1261 @@ body[data-view="mobile"][data-section-id="design"] .work-grid {
   height: 100%;
   min-height: 0;
 }
+
+
+/* V8 — compact accessible phone coverflow; the desktop carousel stays unchanged. */
+body[data-view="desktop"][data-section-id="design"] .work-card__copy {
+  right: clamp(22px, 2.1vw, 30px);
+}
+body[data-view="desktop"][data-section-id="design"] .work-card__title {
+  max-width: 100%;
+}
+body[data-view="desktop"][data-section-id="design"] .work-card__open {
+  display: none !important;
+}
+.carousel-indicators { display: none; }
+
+body[data-view="mobile"][data-section-id="design"] .section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(8px, 1.65cqh, 16px);
+  padding: clamp(13px, 2.1cqh, 20px) 0 clamp(12px, 1.8cqh, 18px);
+  border: 0;
+  overflow: hidden;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  column-gap: 14px;
+  row-gap: clamp(12px, 1.8cqh, 16px);
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 clamp(16px, 4cqw, 24px);
+  border: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__top {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding-top: 2px;
+}
+body[data-view="mobile"][data-section-id="design"] .back-link {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  flex: none;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__intro {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__title {
+  margin: 0;
+  color: #f7f7fb;
+  font-size: clamp(29px, 7.8cqw, 37px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -.055em;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__lead {
+  display: block !important;
+  margin: 0;
+  max-width: 41ch;
+  color: rgba(255,255,255,.66);
+  font-size: clamp(11px, 3.1cqw, 13px);
+  font-weight: 400;
+  line-height: 1.42;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__footer {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact a,
+body[data-view="mobile"][data-section-id="design"] .about-trigger {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 clamp(11px, 3cqw, 15px);
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 100px;
+  background: rgba(255,255,255,.075);
+  color: rgba(255,255,255,.9);
+  font: 500 11px/1 var(--font);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color .25s ease, background .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact a:active,
+body[data-view="mobile"][data-section-id="design"] .about-trigger:active {
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.35);
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact svg,
+body[data-view="mobile"][data-section-id="design"] .about-trigger svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-copyright { display: none; }
+body[data-view="mobile"][data-section-id="design"] .portfolio-filters { display: none !important; }
+
+body[data-view="mobile"][data-section-id="design"] .work-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 40px;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .work-grid {
+  position: relative;
+  display: block;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card {
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  width: 77%;
+  height: 89%;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  border-radius: clamp(20px, 6cqw, 26px);
+  overflow: hidden;
+  z-index: 10;
+  opacity: 1;
+  filter: none;
+  transform: translate(-50%, -50%);
+  will-change: transform, left, opacity;
+  box-shadow: 0 22px 55px rgba(0,0,0,.44);
+  transition:
+    left .58s var(--ease),
+    top .58s var(--ease),
+    width .58s var(--ease),
+    height .58s var(--ease),
+    transform .58s var(--ease),
+    opacity .45s ease,
+    filter .45s ease,
+    border-color .3s ease;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="hero"] {
+  left: 50%;
+  width: 77%;
+  height: 89%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  opacity: 1;
+  filter: none;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="left"] {
+  left: 0;
+  width: 77%;
+  height: 80%;
+  transform: translate(-81%, -50%) scale(.91);
+  z-index: 2;
+  opacity: .48;
+  filter: blur(1.4px) saturate(.73) brightness(.82);
+}
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="right"] {
+  left: 100%;
+  width: 77%;
+  height: 80%;
+  transform: translate(-19%, -50%) scale(.91);
+  z-index: 2;
+  opacity: .48;
+  filter: blur(1.4px) saturate(.73) brightness(.82);
+}
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="hidden"] {
+  left: 50%;
+  width: 66%;
+  height: 72%;
+  transform: translate(-50%, -50%) scale(.73);
+  opacity: 0;
+  filter: blur(6px);
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(4,6,10,.88) 0%, rgba(4,6,10,.25) 36%, transparent 71%);
+}
+body[data-view="mobile"][data-section-id="design"] .work-card__top {
+  top: 17px;
+  left: 17px;
+  right: 17px;
+  gap: 8px;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card__type,
+body[data-view="mobile"][data-section-id="design"] .work-card__number {
+  min-height: 26px;
+  padding: 0 10px;
+  font-size: 9px;
+  letter-spacing: .08em;
+  border-color: rgba(255,255,255,.25);
+  background: rgba(9,11,17,.54);
+}
+body[data-view="mobile"][data-section-id="design"] .work-card__copy {
+  left: 19px;
+  right: 19px;
+  bottom: 23px;
+  gap: 8px;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card__title {
+  max-width: 100%;
+  font-size: clamp(26px, 7.6cqw, 33px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  overflow-wrap: break-word;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card__subtitle {
+  max-width: 34ch;
+  color: rgba(255,255,255,.78);
+  font-size: clamp(11px, 2.9cqw, 12px);
+  line-height: 1.4;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="left"] .work-card__copy,
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="right"] .work-card__copy {
+  opacity: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card__open { display: none !important; }
+
+body[data-view="mobile"][data-section-id="design"] .carousel-indicators {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .carousel-indicator {
+  display: grid;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-view="mobile"][data-section-id="design"] .carousel-indicator span {
+  width: 21px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.22);
+  transition: background .35s ease, width .35s ease;
+}
+body[data-view="mobile"][data-section-id="design"] .carousel-indicator[aria-pressed="true"] span {
+  width: 28px;
+  background: rgba(255,255,255,.92);
+}
+body[data-view="mobile"][data-section-id="design"] .carousel-indicator:focus-visible {
+  outline: 2px solid rgba(255,255,255,.8);
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+
+/* The compact phone layout uses the full safe-area viewport, no empty preview toolbar. */
+@media (max-width: 760px) {
+  body.is-real-mobile .bar { display: none !important; }
+  body.is-real-mobile[data-view="mobile"] .stage {
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    transform: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body.is-real-mobile[data-view="mobile"][data-section-id="design"] .section {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 610px) and (min-width: 761px) {
+  body[data-view="mobile"][data-section-id="design"] .portfolio-side__lead { font-size: 11px; }
+  body[data-view="mobile"][data-section-id="design"] .section { gap: 6px; }
+  body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="hero"] { height: 92%; }
+}
+
+
+
+/* V9 — Mobile polish after real-device review.
+   Contacts become a single aligned toolbar and the project gets the space back. */
+body[data-view="mobile"][data-section-id="design"] .section {
+  gap: clamp(5px, 1cqh, 10px);
+  padding-top: clamp(12px, 1.8cqh, 18px);
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side {
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 10px;
+  align-content: start;
+  padding-inline: 16px;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__intro {
+  gap: 5px;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__title {
+  font-size: clamp(29px, 8cqw, 36px);
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__lead {
+  max-width: 36ch;
+  font-size: clamp(11px, 3cqw, 12px);
+  line-height: 1.36;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__footer {
+  display: flex !important;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact a {
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  margin: 0;
+  border-radius: 50%;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact a > span {
+  display: none !important;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact a svg {
+  width: 19px;
+  height: 19px;
+}
+body[data-view="mobile"][data-section-id="design"] .about-trigger {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 15px;
+  font-size: 12px;
+}
+body[data-view="mobile"][data-section-id="design"] .work-area {
+  grid-template-rows: minmax(0, 1fr) 40px;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="hero"] {
+  height: 93%;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="left"],
+body[data-view="mobile"][data-section-id="design"] .work-card[data-slot="right"] {
+  height: 82%;
+}
+body[data-view="mobile"][data-section-id="design"] .work-grid {
+  cursor: grab;
+}
+body[data-view="mobile"][data-section-id="design"] .work-grid:active {
+  cursor: grabbing;
+}
+body[data-view="mobile"][data-section-id="design"] .work-card__subtitle {
+  font-size: clamp(11px, 3cqw, 12px);
+}
+
+/* Adapt gracefully to compact physical phone heights. */
+@media (max-height: 690px) {
+  body.is-real-mobile[data-view="mobile"][data-section-id="design"] .portfolio-side {
+    row-gap: 8px;
+  }
+  body.is-real-mobile[data-view="mobile"][data-section-id="design"] .section {
+    gap: 4px;
+  }
+  body.is-real-mobile[data-view="mobile"][data-section-id="design"] .work-card__copy {
+    bottom: 15px;
+  }
+}
+
+
+/* FLOW MOTION v2 — visible first-visit and reverse transitions; no dependency
+   on browser View Transitions or remote-image decode timing. */
+:root { --flow-ease: cubic-bezier(.22,1,.36,1); }
+.flow-portal {
+  position:fixed;
+  z-index:99999;
+  display:block;
+  overflow:hidden;
+  pointer-events:none;
+  transform-origin:top left;
+  opacity:0;
+  border:1px solid rgba(216,231,255,.36);
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(113,155,204,.28),transparent 65%),
+    rgba(10,14,23,.92);
+  box-shadow:0 18px 70px rgba(0,0,0,.44);
+  backdrop-filter:blur(10px);
+  will-change:transform,opacity,filter;
+}
+.flow-portal > img { display:block; width:100%; height:100%; object-fit:cover; }
+
+/* The coverflow retains its exact positions, but all geometry now uses one spring. */
+body[data-section-id="design"] .work-card {
+  transition-property:left,top,width,height,transform,opacity,filter,border-color,box-shadow;
+  transition-duration:780ms,780ms,780ms,780ms,780ms,650ms,650ms,280ms,420ms;
+  transition-timing-function:var(--flow-ease);
+}
+body[data-screen="section"][data-section-id="design"] .work-area { isolation:isolate; }
+body[data-screen="section"][data-section-id="design"] .work-area::after {
+  content:"";
+  position:absolute;
+  inset:8% 12%;
+  z-index:30;
+  pointer-events:none;
+  opacity:0;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(144,169,218,.13),rgba(105,105,167,.06) 38%,transparent 72%);
+  filter:blur(42px);
+}
+body[data-screen="section"][data-section-id="design"] .work-area[data-flowing="true"]::after {
+  animation:flow-sheen 820ms var(--flow-ease) both;
+}
+@keyframes flow-sheen {
+  0%,100%{opacity:0;transform:translateX(-6%) scale(.82)}
+  48%{opacity:.72;transform:translateX(4%) scale(1.1)}
+}
+.about-dialog[open]::backdrop { animation:flow-backdrop 420ms ease-out both; }
+@keyframes flow-backdrop {
+  from{background:rgba(3,5,10,0);backdrop-filter:blur(0)}
+  to{background:rgba(3,5,10,.7);backdrop-filter:blur(12px)}
+}
+.case-lightbox.is-open { animation:flow-lightbox 420ms var(--flow-ease) both; }
+.case-lightbox.is-open img { animation:flow-lightbox-image 530ms var(--flow-ease) both; }
+@keyframes flow-lightbox {from{opacity:0;filter:blur(9px)}to{opacity:1;filter:blur(0)}}
+@keyframes flow-lightbox-image {
+  from{opacity:0;transform:translateY(12px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-section-id="design"] .work-card {transition-duration:.01ms !important}
+  body[data-screen="section"][data-section-id="design"] .work-area[data-flowing="true"]::after,
+  .about-dialog[open]::backdrop,.case-lightbox.is-open,.case-lightbox.is-open img {animation:none !important}
+  .flow-portal{display:none !important}
+}
+
+/* SECOND LEVEL — vertical editorial sidebar / real work grid (desktop).
+   Original hero and mobile coverflow animations are intentionally untouched. */
+@media (min-width:761px) {
+  body[data-view="desktop"][data-section-id="design"] .section {
+    display: grid;
+    grid-template-columns: clamp(246px, 22.5vw, 310px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(20px, 2.5vw, 42px);
+    padding: clamp(18px, 2.4vh, 30px) clamp(20px, 2.8vw, 42px);
+    overflow: hidden;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 4px clamp(18px, 2.4vw, 30px) 4px 0;
+    border: 0;
+    border-right: 1px solid rgba(255,255,255,.11);
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] .back-link {
+    display: grid;
+    width: 49px;
+    height: 49px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25);
+    color: #fff;
+    background: rgba(255,255,255,.12);
+    transition: background .6s var(--ease), border-color .6s var(--ease);
+  }
+  body[data-view="desktop"][data-section-id="design"] .back-link svg {
+    width: 42%;
+    height: 42%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    transition: transform .75s var(--ease);
+  }
+  body[data-view="desktop"][data-section-id="design"] .back-link:hover svg {
+    transform: rotate(-45deg);
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: clamp(12px, 1.7vh, 18px);
+    min-width: 0;
+    margin: clamp(34px, 6.6vh, 62px) 0 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] #sectionIndex {
+    display: inline-block !important;
+    margin-bottom: 3px;
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: rgba(213,229,255,.58);
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__title {
+    display: block;
+    margin: 0;
+    font-size: clamp(45px, 4.7vw, 65px);
+    font-weight: 600;
+    line-height: .98;
+    letter-spacing: -.065em;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__lead {
+    display: block;
+    max-width: 28ch;
+    margin: 0;
+    color: rgba(255,255,255,.71);
+    font-size: clamp(13px, 1.1vw, 15px);
+    line-height: 1.62;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    margin: auto 0 0;
+    padding: 16px 0 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] .about-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    width: 100%;
+    min-height: 46px;
+    gap: 10px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 100px;
+    background: rgba(255,255,255,.075);
+    color: rgba(255,255,255,.9);
+    font: 500 13px/1 var(--font);
+    cursor: pointer;
+    transition: background .5s var(--ease), border-color .5s var(--ease), transform .6s var(--ease);
+  }
+  body[data-view="desktop"][data-section-id="design"] .about-trigger:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.36);
+  }
+  body[data-view="desktop"][data-section-id="design"] .about-trigger svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    fill: none;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    flex: none;
+    margin: 0;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact .contact-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    min-width: 0;
+    min-height: 45px;
+    padding: 0 12px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 100px;
+    color: rgba(255,255,255,.82);
+    background: rgba(255,255,255,.045);
+    font: 500 12px/1 var(--font);
+    text-decoration: none;
+    transition: background .5s var(--ease), border-color .5s var(--ease), transform .6s var(--ease);
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact .contact-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,.32);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact .contact-button svg {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    fill: currentColor;
+    stroke: none;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-contact .contact-button > span {
+    display: inline;
+    margin: 0;
+    font-size: 12px;
+    color: inherit;
+  }
+  body[data-view="desktop"][data-section-id="design"] .portfolio-side__footer .portfolio-copyright,
+  body[data-view="desktop"][data-section-id="design"] .portfolio-filters,
+  body[data-view="desktop"][data-section-id="design"] .portfolio-profile {
+    display: none !important;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-area {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(9px, 1.2vh, 13px);
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+  }
+  body[data-view="desktop"][data-section-id="design"] #workCount {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 24px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: rgba(255,255,255,.46);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-grid {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: clamp(12px, 1.45vw, 18px);
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px;
+    overflow: visible;
+    isolation: isolate;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-grid .work-card[data-slot="grid"] {
+    position: relative;
+    inset: auto;
+    display: block;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    transform: translateY(0) scale(1);
+    transform-origin: center;
+    opacity: 1;
+    filter: none;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+    border-radius: clamp(19px, 1.9vw, 27px);
+    border-color: rgba(255,255,255,.18);
+    box-shadow: 0 14px 36px rgba(0,0,0,.18);
+    transition: transform .72s var(--ease), box-shadow .72s var(--ease), border-color .6s var(--ease);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-grid .work-card[data-slot="grid"]:hover {
+    transform: translateY(-4px) scale(1.008);
+    z-index: 3;
+    border-color: rgba(255,255,255,.38);
+    box-shadow: 0 20px 54px rgba(0,0,0,.33);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__top {
+    top: clamp(15px, 1.35vw, 21px);
+    left: clamp(15px, 1.35vw, 21px);
+    right: clamp(15px, 1.35vw, 21px);
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__type,
+  body[data-view="desktop"][data-section-id="design"] .work-card__number {
+    min-height: 26px;
+    padding: 0 10px;
+    font-size: 9px;
+    line-height: 1;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__copy {
+    left: clamp(17px, 1.65vw, 24px);
+    right: clamp(17px, 1.65vw, 24px);
+    bottom: clamp(17px, 1.65vw, 24px);
+    gap: 7px;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__title,
+  body[data-view="desktop"][data-section-id="design"] .work-grid .work-card[data-slot="grid"] .work-card__title {
+    max-width: 100%;
+    font-size: clamp(20px, 1.9vw, 29px);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+  }
+  body[data-view="desktop"][data-section-id="design"] .work-card__subtitle {
+    max-width: 36ch;
+    font-size: clamp(10px, .95vw, 13px);
+    line-height: 1.45;
+  }
+  body[data-view="desktop"][data-section-id="design"] .carousel-indicators {
+    display: none !important;
+  }
+}
+
+/* Four authentic social buttons also fit in the mobile header. */
+body[data-view="mobile"][data-section-id="design"] .portfolio-side {
+  padding-inline: clamp(12px, 3.5cqw, 18px);
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-side__footer {
+  display: flex !important;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  width: 100%;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  width: auto;
+  min-width: 0;
+  order: 1;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact .contact-button {
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.9);
+  text-decoration: none;
+  transition: background .4s var(--ease), border-color .4s var(--ease);
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact .contact-button > span {
+  display: none !important;
+}
+body[data-view="mobile"][data-section-id="design"] .portfolio-contact .contact-button svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  stroke: none;
+  flex: none;
+}
+body[data-view="mobile"][data-section-id="design"] .about-trigger {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  order: 2;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 11px;
+  font: 500 11px/1 var(--font);
+  color: rgba(255,255,255,.92);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 99px;
+  background: rgba(255,255,255,.08);
+}
+body[data-view="mobile"][data-section-id="design"] .about-trigger svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-view="desktop"][data-section-id="design"] .work-grid .work-card[data-slot="grid"] {
+    transition: none !important;
+  }
+}
+
+
+/* ONE EDITORIAL LAYER — category sidebar and right-hand carousel on desktop.
+   Scoped to level two: home cards, shaders and mobile layout unchanged. */
+@media (min-width:761px) {
+ body[data-view="desktop"][data-screen="section"] .section {
+   display:grid;
+   grid-template-columns:clamp(232px,20vw,280px) minmax(0,1fr);
+   grid-template-rows:minmax(0,1fr);
+   gap:0;
+   padding:clamp(12px,2vh,24px) clamp(18px,2.6vw,38px);
+   min-width:0; min-height:0; overflow:hidden; background:transparent;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-side {
+   position:relative; z-index:8;
+   display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+   width:100%;height:100%; min-width:0;min-height:0;
+   margin:0; padding:clamp(17px,2.2vh,24px) clamp(15px,1.6vw,22px);
+   border:0; border-right:0;
+   border-radius:0;
+   background:transparent;
+   box-shadow:none;
+   overflow:visible;
+   isolation:isolate;
+ }
+ /* No painted panel or separator: the only depth cue is a right-side shadow.
+    Inset vertically so the shadow never appears at the top or bottom. */
+ body[data-view="desktop"][data-screen="section"] .portfolio-side::after {
+   content:"";position:absolute;z-index:-1;
+   top:22px;bottom:22px;right:-18px;width:18px;
+   border-radius:0 23px 23px 0;
+   background:linear-gradient(90deg,rgba(191,210,240,.115),rgba(191,210,240,.02) 55%,transparent);
+   filter:blur(9px);
+   pointer-events:none;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-side__top {
+   display:flex; align-items:center; justify-content:flex-start; width:100%;padding:0;margin:0;
+ }
+ body[data-view="desktop"][data-screen="section"] .back-link {
+   display:grid;place-items:center;
+   width:48px;height:48px;flex:none;margin:0;padding:0;
+   border-radius:50%;border:1px solid rgba(255,255,255,.23);
+   background:rgba(255,255,255,.1);color:rgba(255,255,255,.94);
+   transition:background .65s var(--ease),border-color .65s var(--ease);
+ }
+ body[data-view="desktop"][data-screen="section"] .back-link svg {
+   width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-side__intro {
+   display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+   min-width:0;gap:clamp(11px,1.7vh,17px);
+   margin:clamp(22px,3.4vh,34px) 0 0;padding:0;
+ }
+ body[data-view="desktop"][data-screen="section"] #sectionIndex {
+   display:inline-block!important;color:rgba(207,219,242,.54);
+   font-size:9px;letter-spacing:.13em;margin:0;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-side__title {
+   display:block; margin:0;
+   font-size:clamp(41px,3.8vw,53px);line-height:1.03;
+   font-weight:600;letter-spacing:-.055em;overflow-wrap:anywhere;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-side__lead {
+   display:block; margin:0;max-width:29ch;
+   color:rgba(255,255,255,.7);
+   font-size:clamp(12px,.96vw,14px);line-height:1.55;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-side__footer {
+   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
+   gap:clamp(11px,1.5vh,16px);width:100%;
+   min-width:0;margin:auto 0 0;padding:clamp(8px,1.2vh,13px) 0 0;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-about {
+   display:flex;flex-direction:column;gap:12px;min-width:0;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-about__heading {
+   margin:0;color:rgba(255,255,255,.87);
+   font:600 15px/1.2 var(--font);letter-spacing:-.02em;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-about__content {
+   display:grid;grid-template-columns:58px minmax(0,1fr);
+   align-items:start;column-gap:11px;min-width:0;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-about__content img {
+   display:block;width:58px;height:70px;object-fit:cover;
+   border-radius:15px;border:1px solid rgba(255,255,255,.2);
+   background:#242837;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-about__content p {
+   color:rgba(255,255,255,.67);
+   font:400 clamp(10px,.84vw,12px)/1.48 var(--font);
+   overflow-wrap:break-word;margin:0;
+ }
+ body[data-view="desktop"][data-screen="section"] .about-trigger,
+ body[data-view="desktop"][data-screen="section"] .portfolio-filters {
+   display:none!important;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact {
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+   gap:9px;width:100%;min-width:0;margin:0;padding:0;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button {
+   display:flex;align-items:center;justify-content:flex-start;
+   min-height:43px;min-width:0;padding:0 12px;gap:9px;
+   border:1px solid rgba(255,255,255,.17);border-radius:100px;
+   background:rgba(255,255,255,.05);color:rgba(255,255,255,.85);
+   font:500 11px/1 var(--font);text-decoration:none;
+   transition:transform .65s var(--ease),background .5s var(--ease),border-color .5s var(--ease);
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button:hover {
+   transform:translateY(-2px);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.32);color:#fff;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button svg {
+   display:block;flex:none;width:17px;height:17px;fill:currentColor;stroke:none;
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button > span {
+   display:inline;margin:0;font-size:11px;color:inherit;
+ }
+ body[data-view="desktop"][data-screen="section"] .work-area {
+   position:relative;z-index:1;
+   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 38px;
+   align-items:stretch;justify-items:stretch;gap:3px;
+   min-width:0;min-height:0;width:auto;height:100%;
+   margin:0 0 0 clamp(13px,1.5vw,20px);padding:0;
+   overflow:hidden;isolation:isolate;
+ }
+ body[data-view="desktop"][data-screen="section"] .work-grid {
+   position:relative;display:block;
+   grid-column:1;grid-row:1;
+   inset:auto;width:100%;height:100%;min-width:0;min-height:0;
+   padding:0;margin:0;overflow:hidden;isolation:isolate;cursor:grab;
+ }
+ body[data-view="desktop"][data-screen="section"] .work-grid:active {cursor:grabbing}
+ body[data-view="desktop"][data-screen="section"] .work-count {display:none!important}
+ body[data-view="desktop"][data-screen="section"] .work-card {
+   position:absolute;display:block;top:50%;left:50%;
+   width:48%;height:81%;min-width:0;min-height:0;max-width:none;max-height:none;
+   margin:0;padding:0;border-radius:var(--radius);
+   border:1px solid rgba(255,255,255,.18);
+   color:#fff;background:#0a0a10;transform-origin:center;
+   box-shadow:0 12px 28px rgba(0,0,0,.19);
+   transition:left .82s var(--flow-ease),top .82s var(--flow-ease),
+      width .82s var(--flow-ease),height .82s var(--flow-ease),
+      transform .82s var(--flow-ease),opacity .64s ease,
+      filter .64s ease,border-color .5s ease,box-shadow .65s ease;
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="hero"] {
+   top:50%;left:50%;width:48%;height:81%;
+   opacity:1;filter:none;z-index:10;
+   visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="left"] {
+   top:50%;left:13%;width:23%;height:81%;
+   opacity:.72;filter:brightness(.77) saturate(.85);
+   z-index:3;visibility:visible;pointer-events:auto;
+   transform:translate(-50%,-50%);
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="right"] {
+   top:50%;left:87%;width:23%;height:81%;
+   opacity:.72;filter:brightness(.77) saturate(.85);
+   z-index:3;visibility:visible;pointer-events:auto;
+   transform:translate(-50%,-50%);
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="hidden"] {
+   top:50%;left:50%;width:43%;height:81%;
+   opacity:0;filter:brightness(.8);z-index:0;
+   visibility:visible;pointer-events:none;
+   transform:translate(-50%,-50%) scale(.98);
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="hero"]:hover {
+   transform:translate(-50%,-50%) scale(1.008);z-index:12;
+   border-color:rgba(255,255,255,.36);
+   box-shadow:0 16px 35px rgba(0,0,0,.27);
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="left"]:hover {
+   opacity:.86;filter:brightness(.91) saturate(.95);
+   transform:translate(-50%,-50%) scale(1.006);
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="right"]:hover {
+   opacity:.86;filter:brightness(.91) saturate(.95);
+   transform:translate(-50%,-50%) scale(1.006);
+ }
+ body[data-view="desktop"][data-screen="section"] .carousel-indicators {
+   grid-row:2;grid-column:1;display:flex!important;align-items:center;justify-content:center;
+   gap:4px;width:100%;height:38px;min-height:38px;margin:0;padding:0;
+ }
+ body[data-view="desktop"][data-screen="section"] .carousel-indicator {
+   display:grid;place-items:center;flex:0 0 34px;
+   width:34px;height:36px;padding:0;
+   border:0;background:transparent;cursor:pointer;
+ }
+ body[data-view="desktop"][data-screen="section"] .carousel-indicator span {
+   display:block;width:23px;height:4px;border-radius:999px;
+   background:rgba(255,255,255,.25);
+   transition:background .55s var(--flow-ease),width .55s var(--flow-ease);
+ }
+ body[data-view="desktop"][data-screen="section"] .carousel-indicator[aria-pressed="true"] span {
+   width:29px;background:rgba(255,255,255,.92);
+ }
+ body[data-view="desktop"][data-screen="section"] .work-grid .work-card__title {
+   font-size:clamp(24px,2.6vw,38px);
+ }
+ /* Side previews are intentionally quiet: no cropped labels competing with the active case. */
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="left"] .work-card__top,
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="right"] .work-card__top,
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="left"] .work-card__copy,
+ body[data-view="desktop"][data-screen="section"] .work-card[data-slot="right"] .work-card__copy {
+   opacity:0;pointer-events:none;
+ }
+ body[data-view="desktop"][data-screen="section"] .work-card__top,
+ body[data-view="desktop"][data-screen="section"] .work-card__copy {
+   transition:opacity .3s ease;
+ }
+ body[data-view="desktop"][data-screen="section"] .work-grid .work-card__subtitle {
+   font-size:clamp(11px,1.05vw,14px);
+ }
+}
+/* Inline About is intentionally hidden on phone: compact mobile category view unchanged. */
+body[data-view="mobile"] .portfolio-about {display:none!important}
+@media (prefers-reduced-motion:reduce) {
+ body[data-view="desktop"][data-screen="section"] .work-card {transition:none!important}
+ body[data-view="desktop"][data-screen="section"] .carousel-indicator span {transition:none!important}
+}
+
+
+/* EDITORIAL SIDEBAR — three consecutive groups, no panel chrome or shadow. */
+@media (min-width:761px) {
+  body[data-view="desktop"][data-screen="section"] .section {
+    grid-template-columns: clamp(242px, 20.5vw, 300px) minmax(0,1fr);
+    gap: 0;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side {
+    position: relative;
+    align-self: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: 81%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0 clamp(15px, 1.6vw, 22px) 0 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side::before,
+  body[data-view="desktop"][data-screen="section"] .portfolio-side::after {
+    content: none !important;
+    display: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side__top {
+    flex: 0 0 auto;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side__intro {
+    flex: 0 0 auto;
+    gap: 10px;
+    margin: clamp(15px,2vh,22px) 0 0;
+    padding: 0;
+  }
+  body[data-view="desktop"][data-screen="section"] #sectionIndex {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.3;
+    letter-spacing: .13em;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side__title {
+    margin: 0;
+    font-size: clamp(38px, 3.7vw, 52px);
+    line-height: 1;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side__lead {
+    margin: 0;
+    max-width: 100%;
+    min-height: 4.4em;
+    color: rgba(255,255,255,.69);
+    font-size: clamp(11px, .94vw, 13px);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side__footer {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: clamp(14px,1.8vh,20px);
+    width: 100%;
+    margin: clamp(18px,2.8vh,27px) 0 0;
+    padding: 0;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about__heading {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.2;
+    color: rgba(255,255,255,.87);
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about__visual {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(128px,16.5vh,172px);
+    min-height: 0;
+    overflow: hidden;
+    border-radius: clamp(14px,1.25vw,19px);
+    background: #161923;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg,rgba(4,6,12,.18),transparent 52%);
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about__visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about__content p {
+    margin: 0;
+    color: rgba(255,255,255,.67);
+    font-size: clamp(11px,.86vw,12px);
+    line-height: 1.48;
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-contact {
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button {
+    min-height: 42px;
+  }
+}
+/* Compact viewport heights: retain all three groups without a vertical page scroll. */
+@media (min-width:761px) and (max-height:780px) {
+  body[data-view="desktop"][data-screen="section"] .portfolio-side {
+    height: 90%;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side__intro {
+    margin-top: 12px;
+    gap: 7px;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-side__footer {
+    margin-top: 12px;
+    gap: 10px;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about__visual {
+    height: clamp(94px,13vh,125px);
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-about {
+    gap: 7px;
+  }
+  body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button {
+    min-height: 38px;
+  }
+}
 </style>
 </head>
 <body data-view="desktop">
@@ -1685,58 +3012,43 @@ body[data-view="mobile"][data-section-id="design"] .work-grid {
 <div class="stage" id="stage">
 <main class="home">
 
-  <article class="card" data-dir="design" tabindex="0">
+  <article class="card" data-dir="dev" role="button" aria-label="Открыть категорию Web" tabindex="0">
     <canvas class="card__fx card__gl"></canvas>
     <div class="card__top">
-      <span class="card__num">01</span>
+      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="card__bottom">
+      <h2 class="card__title">Web</h2>
+    </div>
+  </article>
+
+<article class="card" data-dir="art" role="button" aria-label="Открыть категорию Art" tabindex="0">
+    <canvas class="card__fx card__gl"></canvas>
+    <div class="card__top">
+      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="card__bottom">
+      <h2 class="card__title">Art</h2>
+    </div>
+  </article>
+
+<article class="card" data-dir="games" role="button" aria-label="Открыть категорию Play" tabindex="0">
+    <canvas class="card__fx card__gl"></canvas>
+    <div class="card__top">
+      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="card__bottom">
+      <h2 class="card__title">Play</h2>
+    </div>
+  </article>
+
+<article class="card" data-dir="design" role="button" aria-label="Открыть категорию UX/UI" tabindex="0">
+    <canvas class="card__fx card__gl"></canvas>
+    <div class="card__top">
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
       <h2 class="card__title">UX/UI</h2>
-      <p class="card__desc">Цифровые продукты и интерфейсы: продуманные сценарии, понятная логика и выразительная визуальная система.</p>
-      <div class="card__chips">
-        <span class="chip">UX/UI</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-dir="dev" tabindex="0">
-    <canvas class="card__fx card__gl"></canvas>
-    <div class="card__top">
-      <span class="card__num">02</span>
-      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </div>
-    <div class="card__bottom">
-      <h2 class="card__title">Код</h2>
-      <p class="card__desc">Интерактивные прототипы, цифровые инструменты и продуктовая логика.</p>
-      <div class="card__chips">
-        <span class="chip">PWA</span>
-        <span class="chip">Интерактив</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-dir="games" tabindex="0">
-    <canvas class="card__fx card__gl"></canvas>
-    <div class="card__top">
-      <span class="card__num">03</span>
-      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </div>
-    <div class="card__bottom">
-      <h2 class="card__title">3D</h2>
-      <span class="card__tag">Soundfield · 2D / 3D</span>
-    </div>
-  </article>
-
-  <article class="card" data-dir="art" tabindex="0">
-    <canvas class="card__fx card__gl"></canvas>
-    <div class="card__top">
-      <span class="card__num">04</span>
-      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </div>
-    <div class="card__bottom">
-      <h2 class="card__title">Арт</h2>
-      <span class="card__tag">Айдентика · графика · постеры</span>
     </div>
   </article>
 
@@ -1756,42 +3068,20 @@ body[data-view="mobile"][data-section-id="design"] .work-grid {
     </div>
     <nav class="portfolio-filters" id="sectionFilters" aria-label="Фильтр проектов" hidden></nav>
     <div class="portfolio-side__footer">
-      <div class="portfolio-contact">
-        <a href="https://t.me/zeletsky" target="_blank" rel="noreferrer" aria-label="Telegram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.9-7.1L3 10.1 21 3Z"/><path d="m9.9 13.9 4.7-4.7"/></svg>
-          <span>Telegram</span>
-        </a>
-        <a href="https://max.ru/u/f9LHodD0cOI0S0DPyqoMvi6olTMcbbEuO0hLfxbAVoNyLspFmpAQz7UTwjk" target="_blank" rel="noreferrer" aria-label="MAX">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.2-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 10v4m0-4 3 4 3-4v4"/></svg>
-          <span>MAX</span>
-        </a>
+      <div class="portfolio-contact" role="group" aria-label="Связаться">
+        <a class="contact-button" href="https://t.me/zeletsky" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.04 15.6 8.62 20.2c.55 0 .79-.24 1.08-.52l2.6-2.48 5.38 3.94c.99.55 1.69.26 1.96-.91L22.92 4.2c.32-1.49-.54-2.07-1.52-1.7L2.63 10.3c-1.44.57-1.42 1.39-.24 1.77l4.86 1.52 11.3-7.1c.53-.35 1.01-.16.62.22Z"/></svg><span>Telegram</span></a>
+        <a class="contact-button" href="mailto:yan.zeletsky@yandex.ru" aria-label="Email" title="Email"><svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg><span>Email</span></a>
+        <a class="contact-button" href="https://max.ru/u/f9LHodD0cOI0S0DPyqoMvi6olTMcbbEuO0hLfxbAVoNyLspFmpAQz7UTwjk" target="_blank" rel="noopener noreferrer" aria-label="MAX" title="MAX"><svg focusable="false" aria-hidden="true" viewBox="0 0 720 720"><path d="M350.4,9.6C141.8,20.5,4.1,184.1,12.8,390.4c3.8,90.3,40.1,168,48.7,253.7,2.2,22.2-4.2,49.6,21.4,59.3,31.5,11.9,79.8-8.1,106.2-26.4,9-6.1,17.6-13.2,24.2-22,27.3,18.1,53.2,35.6,85.7,43.4,143.1,34.3,299.9-44.2,369.6-170.3C799.6,291.2,622.5-4.6,350.4,9.6h0ZM269.4,504c-11.3,8.8-22.2,20.8-34.7,27.7-18.1,9.7-23.7-.4-30.5-16.4-21.4-50.9-24-137.6-11.5-190.9,16.8-72.5,72.9-136.3,150-143.1,78-6.9,150.4,32.7,183.1,104.2,72.4,159.1-112.9,316.2-256.4,218.6h0Z"/></svg><span>MAX</span></a>
+        <a class="contact-button" href="https://vk.com/zeletsky" target="_blank" rel="noopener noreferrer" aria-label="VK" title="VK"><svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.77 19.15h1.27s.38-.04.58-.25c.18-.2.17-.55.17-.55s-.03-1.71.77-1.96c.78-.25 1.78 1.65 2.84 2.38.8.55 1.41.43 1.41.43l2.84-.04s1.48-.09.78-1.26c-.06-.1-.41-.86-2.09-2.43-1.76-1.64-1.52-1.38.6-4.22 1.29-1.73 1.8-2.79 1.64-3.24-.15-.43-1.12-.32-1.12-.32l-3.2.02s-.24-.03-.41.07c-.17.1-.28.34-.28.34s-.5 1.33-1.17 2.46c-1.41 2.4-1.97 2.53-2.2 2.38-.54-.35-.4-1.4-.4-2.14 0-2.33.35-3.3-.69-3.55-.35-.08-.6-.14-1.48-.15-.13 0-1.01 0-1.55.02-.54.02-.96.17-1.2.31-.16.1-.29.3-.21.31.1.01.61.11.83.42.29.4.28 1.3.28 1.3s.16 2.74-.38 3.08c-.37.23-.89-.24-1.99-2.41-.56-1.11-1.04-2.34-1.04-2.34s-.09-.21-.24-.33c-.19-.14-.45-.19-.45-.19l-3.04.02s-.46.01-.62.21c-.15.18-.01.55-.01.55s2.35 5.5 5.01 8.27c2.44 2.54 5.21 2.37 5.21 2.37Z"/></svg><span>VK</span></a>
       </div>
-      <button class="about-trigger" type="button" id="aboutTrigger" aria-label="Обо мне">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
-        <span>Обо мне</span>
-      </button>
-      <span class="portfolio-copyright">© 2026 · YZ</span>
     </div>
   </aside>
   <div class="work-area" role="main">
     <span id="workCount" class="work-count" aria-live="polite">04 проекта</span>
-    <div class="work-grid" id="sectionGrid" aria-live="polite"></div>
+    <div class="work-grid" id="sectionGrid" aria-live="polite" aria-label="Карусель проектов"></div>
+    <nav class="carousel-indicators" id="carouselIndicators" aria-label="Выбор проекта"></nav>
   </div>
 </section>
-<dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutDialogTitle">
-  <div class="about-dialog__inner">
-    <button class="about-dialog__close" type="button" id="aboutClose" aria-label="Закрыть окно">×</button>
-    <div class="about-dialog__layout">
-      <img class="about-dialog__photo" src="https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/img/photo.jpg" alt="Ян Зелецкий">
-      <div class="about-dialog__copy">
-        <span class="eyebrow">ПОДХОД И ОПЫТ</span>
-        <h2 id="aboutDialogTitle">Обо мне</h2>
-        <p>Я дизайнер, но мои интересы выходят далеко за рамки одной профессии. Мне нравится придумывать, создавать и запускать цифровые продукты — от интерфейсов и сайтов до интерактивных проектов и визуальных экспериментов.</p>
-        <p>Для меня дизайн — это способ делать взаимодействие человека с технологиями проще, понятнее и приятнее. Я люблю переосмыслять привычные решения, убирать лишнее и искать новые способы взаимодействия. Мне интересен весь путь создания — от первой идеи до работающего результата; для этого я экспериментирую с AI-инструментами, анимацией, 3D и веб-технологиями.</p>
-      </div>
-    </div>
-  </div>
-</dialog>
 <section class="case-detail" id="caseDetail" aria-label="Кейс проекта" aria-hidden="true"></section>
 
 </div>
@@ -2275,28 +3565,28 @@ const SOUNDFIELD = {
   links:[{label:"Открыть Soundfield →",url:"https://github.com/YanZeletsky/Magicfield"}]
 };
 const SECTION_PROJECTS = {
-  design:["22","1","2","21"],
-  dev:["22","1","2","21"],
+  dev:["3","4","5","13"],
+  art:["6","7","8","9","10","11","12","16","17","20"],
   games:["soundfield"],
-  art:["6","7","8","9","10","11","12","16","17","20"]
+  design:["22","1","2","21"]
 };
 const SECTION_DATA = {
-  design:{title:"UX/UI",index:"01 / 01 — SELECTED WORK",lead:"Цифровые продукты и интерфейсы: понятные сценарии, логика и визуальная система."},
-  dev:{title:"Код",index:"02 / 04 — DIGITAL TOOLS",lead:"Работающие прототипы и цифровые инструменты: интерфейсы, логика и взаимодействие, которые можно попробовать."},
-  games:{title:"Эксперименты",index:"03 / 04 — INTERACTIVE",lead:"Звуковое поле, генеративная графика и исследование интерактивного 2D / 3D-пространства."},
-  art:{title:"Арт",index:"04 / 04 — VISUAL NOTES",lead:"Айдентика, плакаты и графические истории. Визуальные решения с характером и собственным голосом."}
+  dev:{title:"Web",index:"01 / 04",lead:"Сайты и промостраницы: ясная структура, выразительная визуальная подача."},
+  art:{title:"Art",index:"02 / 04",lead:"Айдентика и графика: выразительные образы, характер и внимание к деталям."},
+  games:{title:"Play",index:"03 / 04",lead:"Интерактивные эксперименты: движение, звук и необычные цифровые формы."},
+  design:{title:"UX/UI",index:"04 / 04",lead:"Цифровые интерфейсы: понятные сценарии, логика и визуальная цельность."}
 };
 const FILTERS = {
-  design:[{id:"uxui",label:"UX/UI"}],
-  dev:[{id:"all",label:"Прототипы"}],
-  games:[{id:"all",label:"Soundfield"}],
+  dev:[{id:"web",label:"Сайты"}],
   art:[
     {id:"logos",label:"Айдентика"},
     {id:"posters",label:"Графика"},
     {id:"all",label:"Всё"}
-  ]
+  ],
+  games:[{id:"all",label:"Soundfield"}],
+  design:[{id:"uxui",label:"UX/UI"}]
 };
-const DEFAULT_FILTER = {design:"uxui",dev:"all",games:"all",art:"logos"};
+const DEFAULT_FILTER = {dev:"web",art:"logos",games:"all",design:"uxui"};
 const ASSET_ROOT = "https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/";
 const MAGICFIELD_ROOT = "https://raw.githubusercontent.com/YanZeletsky/Magicfield/main/";
 const sectionEl = document.getElementById("section");
@@ -2309,8 +3599,9 @@ const sectionLead = document.getElementById("sectionLead");
 const sectionIndex = document.getElementById("sectionIndex");
 const workCount = document.getElementById("workCount");
 const caseDetail = document.getElementById("caseDetail");
-const aboutDialog = document.getElementById("aboutDialog");
 let carouselIndex = 0;
+let swipeSuppressClickUntil = 0;
+const carouselIndicators = document.getElementById("carouselIndicators");
 let sectionReturn = null;
 let projectReturn = null;
 let activeSection = "design";
@@ -2378,7 +3669,7 @@ function updateCarouselSlots() {
     const index = Number(card.dataset.carouselIndex);
     const offset = (index - carouselIndex + total) % total;
     let slot = "hidden";
-    if (body.dataset.view === "mobile") {
+    if (body.dataset.view === "mobile" && activeSection !== "design") {
       slot = "grid";
     } else if (offset === 0) {
       slot = "hero";
@@ -2399,12 +3690,34 @@ function updateCarouselSlots() {
     }
   });
   workCount.textContent = String(carouselIndex + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+  if (carouselIndicators.childElementCount !== total) {
+    carouselIndicators.innerHTML = cards.map(function(card, index) {
+      const title = card.querySelector(".work-card__title");
+      return '<button class="carousel-indicator" type="button" data-slide="' + index +
+        '" aria-label="Показать проект ' + escapeHTML(title ? title.textContent : String(index + 1)) +
+        '"><span aria-hidden="true"></span></button>';
+    }).join("");
+    carouselIndicators.querySelectorAll("button").forEach(function(dot) {
+      dot.addEventListener("click", function() {
+        carouselIndex = Number(dot.dataset.slide);
+        updateCarouselSlots();
+        flowCarousel();
+      });
+    });
+  }
+  carouselIndicators.querySelectorAll("button").forEach(function(dot, index) {
+    const active = index === carouselIndex;
+    dot.setAttribute("aria-pressed", String(active));
+    if (active) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
 }
 function moveCarousel(direction) {
   const total = workGrid.querySelectorAll(".work-card").length;
   if (!total) return;
   carouselIndex = (carouselIndex + direction + total) % total;
   updateCarouselSlots();
+  flowCarousel();
 }
 function renderWorkGrid() {
   const ids = getVisibleIds();
@@ -2412,6 +3725,7 @@ function renderWorkGrid() {
   workGrid.dataset.section = activeSection;
   if (carouselIndex >= ids.length) carouselIndex = 0;
   workCount.textContent = String(carouselIndex + 1).padStart(2, "0") + " / " + String(ids.length).padStart(2, "0");
+  carouselIndicators.innerHTML = "";
   workGrid.innerHTML = ids.map(function(id, index) {
     const p = getProject(id);
     const m = getMeta(id);
@@ -2422,31 +3736,206 @@ function renderWorkGrid() {
       '<span class="work-card__image">' + (image ? '<img src="' + image + '" alt="' + escapeHTML(title) + '" loading="eager" decoding="async">' : '') + '</span>' +
       '<span class="work-card__top"><span class="work-card__type">' + escapeHTML(m.label) + '</span><span class="work-card__number">' + String(index + 1).padStart(2,"0") + ' / ' + String(ids.length).padStart(2,"0") + '</span></span>' +
       '<span class="work-card__copy"><strong class="work-card__title">' + escapeHTML(title) + '</strong><span class="work-card__subtitle">' + escapeHTML(subtitle) + '</span></span>' +
-      '<span class="work-card__open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>';
+      '</button>';
   }).join("");
   workGrid.querySelectorAll(".work-card").forEach(function(card) {
     card.addEventListener("click", function() {
       const slot = card.dataset.slot;
-      if (body.dataset.view === "mobile" || slot === "hero" || slot === "grid") {
+      if (performance.now() < swipeSuppressClickUntil) return;
+      if (slot === "hero" || slot === "grid") {
         openProject(card.dataset.projectId, card);
         return;
       }
       if (slot === "left" || slot === "right") {
         carouselIndex = Number(card.dataset.carouselIndex);
         updateCarouselSlots();
-        card.focus({preventScroll:true});
+        flowCarousel();
       }
     });
   });
   updateCarouselSlots();
 }
+
+/* FLOW MOTION: controlled crossfade plus linked card travel.
+   Deterministic on first entry, return and case navigation even from file://. */
+const flowReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+const flowEase = "cubic-bezier(.22,1,.36,1)";
+let flowBusy = false, flowSheenTimer = null;
+const flowImages = new Map();
+
+/* The initial category must not wait until navigation to request its artwork. */
+function preloadFlowImages(ids) {
+  ids.forEach(function(id) {
+    const url = getPreview(id);
+    if (!url || flowImages.has(url)) return;
+    const image = new Image();
+    image.decoding = "async";
+    image.src = url;
+    flowImages.set(url, image);
+    if (typeof image.decode === "function") image.decode().catch(function() {});
+  });
+}
+preloadFlowImages(SECTION_PROJECTS.design);
+
+function flowCarousel() {
+  if (flowReduced.matches || body.dataset.screen !== "section") return;
+  workArea.dataset.flowing = "true";
+  if (flowSheenTimer) clearTimeout(flowSheenTimer);
+  flowSheenTimer = setTimeout(function() {
+    delete workArea.dataset.flowing;
+    flowSheenTimer = null;
+  }, 820);
+}
+
+function flowPortal(source) {
+  if (!source || !source.getBoundingClientRect) return null;
+  const rect = source.getBoundingClientRect();
+  if (rect.width < 8 || rect.height < 8 ||
+      rect.bottom < 0 || rect.top > window.innerHeight ||
+      rect.right < 0 || rect.left > window.innerWidth) return null;
+
+  const portal = document.createElement("div");
+  portal.className = "flow-portal";
+  portal.setAttribute("aria-hidden", "true");
+  Object.assign(portal.style, {
+    left: rect.left + "px",
+    top: rect.top + "px",
+    width: rect.width + "px",
+    height: rect.height + "px",
+    borderRadius: getComputedStyle(source.closest(".work-card, .card") || source).borderRadius || "26px"
+  });
+
+  const picture = source.matches("img") ? source : source.querySelector("img");
+  if (picture && (picture.currentSrc || picture.src)) {
+    const img = document.createElement("img");
+    img.src = picture.currentSrc || picture.src;
+    img.alt = "";
+    portal.appendChild(img);
+  }
+  document.body.appendChild(portal);
+  return {element:portal,rect:rect};
+}
+
+function flowNavigate(change, sourceFn, destFn) {
+  if (flowBusy) return false;
+  if (flowReduced.matches || !Element.prototype.animate) {
+    change();
+    return true;
+  }
+
+  flowBusy = true;
+  let applied = false, outgoingAnimation = null, incomingAnimation = null, travelAnimation = null;
+  const outgoing = body.dataset.screen === "project" ? caseDetail :
+    body.dataset.screen === "section" ? sectionEl : homeEl;
+  let source = null;
+  try { source = sourceFn && sourceFn(); } catch (e) {}
+  /* Never create a giant overlay when switching desktop/mobile on the same stage. */
+  const sourcePortal = source === stage ? null : flowPortal(source);
+
+  function applyChange() {
+    if (applied) return;
+    applied = true;
+    change();
+  }
+  function cleanup() {
+    if (outgoingAnimation) outgoingAnimation.cancel();
+    if (incomingAnimation) incomingAnimation.cancel();
+    if (travelAnimation) travelAnimation.cancel();
+    if (sourcePortal) sourcePortal.element.remove();
+    delete body.dataset.flowPhase;
+    flowBusy = false;
+  }
+
+  try {
+    body.dataset.flowPhase = "exit";
+    outgoingAnimation = outgoing.animate([
+      {opacity:1,filter:"blur(0px)",transform:"translateY(0) scale(1)"},
+      {opacity:.12,filter:"blur(3px)",transform:"translateY(-3px) scale(.99)"}
+    ], {duration:355,easing:"cubic-bezier(.38,0,.56,1)",fill:"forwards"});
+
+    outgoingAnimation.finished.catch(function() {}).then(function() {
+      applyChange();
+      /* Old view is now hidden by the screen state; cancel its fill safely. */
+      outgoingAnimation.cancel();
+      outgoingAnimation = null;
+      body.dataset.flowPhase = "enter";
+
+      const incoming = body.dataset.screen === "project" ? caseDetail :
+        body.dataset.screen === "section" ? sectionEl : homeEl;
+      incomingAnimation = incoming.animate([
+        {opacity:0,filter:"blur(7px)",transform:"translateY(9px) scale(1.013)"},
+        {opacity:1,filter:"blur(0px)",transform:"translateY(0) scale(1)"}
+      ], {duration:785,easing:flowEase,fill:"both"});
+
+      if (sourcePortal) {
+        let destination = null;
+        try { destination = destFn && destFn(); } catch (e) {}
+        const endRect = destination && destination.getBoundingClientRect();
+        const from = sourcePortal.rect;
+        if (endRect && endRect.width > 8 && endRect.height > 8) {
+          const x = endRect.left - from.left, y = endRect.top - from.top;
+          const sx = endRect.width / from.width, sy = endRect.height / from.height;
+          travelAnimation = sourcePortal.element.animate([
+            {opacity:.82,filter:"blur(0px)",transform:"translate(0px,0px) scale(1,1)"},
+            {opacity:.7,filter:"blur(2px)",transform:"translate(" + (x*.55) + "px," + (y*.55) + "px) scale(" + (1+(sx-1)*.55) + "," + (1+(sy-1)*.55) + ")",offset:.55},
+            {opacity:0,filter:"blur(6px)",transform:"translate(" + x + "px," + y + "px) scale(" + sx + "," + sy + ")"}
+          ], {duration:785,easing:flowEase,fill:"forwards"});
+        }
+      }
+      return incomingAnimation.finished.catch(function() {});
+    }).catch(function() {
+      /* If a motion fails, the destination still opens. */
+      try { applyChange(); } catch (e) {}
+    }).finally(cleanup);
+    return true;
+  } catch (error) {
+    try { applyChange(); } finally { cleanup(); }
+    return true;
+  }
+}
+
 function openSection(id) {
+  if (!SECTION_DATA[id] || body.dataset.screen) return;
+  return flowNavigate(
+    function() { openSectionInstant(id); },
+    function() { return document.querySelector('.home .card[data-dir="' + id + '"]'); },
+    function() { return workGrid.querySelector('.work-card[data-slot="hero"]') || workGrid.querySelector(".work-card"); }
+  );
+}
+function closeSection() {
+  if (body.dataset.screen !== "section") return;
+  const id = activeSection;
+  return flowNavigate(
+    closeSectionInstant,
+    function() { return workGrid.querySelector('.work-card[data-slot="hero"]') || workGrid.querySelector(".work-card"); },
+    function() { return document.querySelector('.home .card[data-dir="' + id + '"]'); }
+  );
+}
+function openProject(id, trigger) {
+  if (body.dataset.screen !== "section") return;
+  return flowNavigate(
+    function() { openProjectInstant(id, trigger); },
+    function() { return trigger && (trigger.querySelector(".work-card__image") || trigger); },
+    function() { return caseDetail.querySelector(".case-hero__media"); }
+  );
+}
+function closeProject() {
+  if (body.dataset.screen !== "project") return;
+  return flowNavigate(
+    closeProjectInstant,
+    function() { return caseDetail.querySelector(".case-hero__media"); },
+    function() { return projectReturn && projectReturn.isConnected ?
+      (projectReturn.querySelector(".work-card__image") || projectReturn) :
+      workGrid.querySelector('.work-card[data-slot="hero"] .work-card__image'); }
+  );
+}
+function openSectionInstant(id) {
   const data = SECTION_DATA[id];
   if (!data) return;
   const from = document.activeElement && document.activeElement.closest(".card");
   sectionReturn = from || document.querySelector('.card[data-dir="' + id + '"]');
   activeSection = id;
-  activeFilter = DEFAULT_FILTER[id] || "all";
+  activeFilter = (body.dataset.view === "desktop" && id === "art") ? "all" : (DEFAULT_FILTER[id] || "all");
   carouselIndex = 0;
   sectionName.textContent = data.title;
   sectionIndex.textContent = data.index;
@@ -2460,7 +3949,7 @@ function openSection(id) {
   renderWorkGrid();
   document.getElementById("sectionBack").focus();
 }
-function closeSection() {
+function closeSectionInstant() {
   delete body.dataset.screen;
   delete body.dataset.sectionId;
   homeEl.inert = false;
@@ -2488,7 +3977,7 @@ function formatBlockBody(body) {
   }
   return html;
 }
-function openProject(id, trigger) {
+function openProjectInstant(id, trigger) {
   const p = getProject(id);
   if (!p) return;
   projectReturn = trigger || document.activeElement;
@@ -2537,31 +4026,82 @@ function openProject(id, trigger) {
     });
   });
   const lightbox = document.getElementById("caseLightbox");
-  lightbox.addEventListener("click", function() { lightbox.classList.remove("is-open"); });
+  lightbox.addEventListener("click", function() { closeLightboxFlow(lightbox); });
   caseDetail.querySelector("#caseBack").focus();
 }
-function closeProject() {
+function closeLightboxFlow(lightbox) {
+  if (!lightbox || !lightbox.classList.contains("is-open") || lightbox.dataset.closing === "true") return;
+  if (flowReduced.matches || typeof lightbox.animate !== "function") {
+    lightbox.classList.remove("is-open");
+    return;
+  }
+  lightbox.dataset.closing = "true";
+  const closing = lightbox.animate([
+    {opacity:1,filter:"blur(0px)",transform:"scale(1)"},
+    {opacity:0,filter:"blur(7px)",transform:"scale(.98)"}
+  ], {duration:330,easing:"cubic-bezier(.38,0,.56,1)",fill:"forwards"});
+  closing.finished.catch(function() {}).finally(function() {
+    lightbox.classList.remove("is-open");
+    delete lightbox.dataset.closing;
+    closing.cancel();
+  });
+}
+function closeProjectInstant() {
   body.dataset.screen = "section";
   sectionEl.inert = false;
   caseDetail.setAttribute("aria-hidden","true");
   if (projectReturn && projectReturn.isConnected) projectReturn.focus();
 }
+/* Mouse dragging also works in the desktop phone preview. */
+let previewDrag = null;
+workGrid.addEventListener("pointerdown", function(e) {
+  if (e.pointerType !== "mouse" || body.dataset.screen !== "section") return;
+  if (e.button !== 0) return;
+  previewDrag = {x:e.clientX, y:e.clientY};
+});
+window.addEventListener("pointerup", function(e) {
+  if (!previewDrag || e.pointerType !== "mouse") return;
+  const dx = e.clientX - previewDrag.x;
+  const dy = e.clientY - previewDrag.y;
+  previewDrag = null;
+  if (body.dataset.screen !== "section") return;
+  if (body.dataset.view === "mobile" && activeSection !== "design") return;
+  if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+  swipeSuppressClickUntil = performance.now() + 500;
+  moveCarousel(dx < 0 ? 1 : -1);
+});
+window.addEventListener("pointercancel", function() { previewDrag = null; });
+workGrid.addEventListener("dragstart", function(e) { e.preventDefault(); });
+
+/* Mobile-only horizontal touch gestures. Clicks after a swipe are ignored. */
+let swipeStart = null;
+workGrid.addEventListener("touchstart", function(e) {
+  if (body.dataset.view !== "mobile" || body.dataset.screen !== "section") return;
+  if (e.touches.length !== 1) return;
+  swipeStart = {x:e.touches[0].clientX, y:e.touches[0].clientY};
+}, {passive:true});
+workGrid.addEventListener("touchend", function(e) {
+  if (!swipeStart || body.dataset.view !== "mobile" || body.dataset.screen !== "section") {
+    swipeStart = null;
+    return;
+  }
+  const dx = e.changedTouches[0].clientX - swipeStart.x;
+  const dy = e.changedTouches[0].clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+  swipeSuppressClickUntil = performance.now() + 500;
+  moveCarousel(dx < 0 ? 1 : -1);
+}, {passive:true});
+workGrid.addEventListener("touchcancel", function() { swipeStart = null; }, {passive:true});
+
 document.getElementById("sectionBack").addEventListener("click", closeSection);
-document.getElementById("aboutTrigger").addEventListener("click", function() {
-  if (typeof aboutDialog.showModal === "function") aboutDialog.showModal();
-});
-document.getElementById("aboutClose").addEventListener("click", function() { aboutDialog.close(); });
-aboutDialog.addEventListener("click", function(e) {
-  if (e.target === aboutDialog) aboutDialog.close();
-});
 document.addEventListener("keydown", function(e) {
-  if (aboutDialog.open) return;
-  if (body.dataset.screen === "section" && body.dataset.sectionId === "design") {
+  if (body.dataset.screen === "section" && (body.dataset.view === "desktop" || body.dataset.sectionId === "design")) {
     if (e.key === "ArrowRight") { e.preventDefault(); moveCarousel(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); moveCarousel(-1); }
   }
   if (e.key === "Escape" && document.getElementById("caseLightbox") && document.getElementById("caseLightbox").classList.contains("is-open")) {
-    document.getElementById("caseLightbox").classList.remove("is-open");
+    closeLightboxFlow(document.getElementById("caseLightbox"));
   } else if (e.key === "Escape" && body.dataset.screen === "project") {
     closeProject();
   } else if (e.key === "Escape" && body.dataset.screen === "section") {
@@ -2592,7 +4132,13 @@ function setView(view, replay) {
   }
 }
 viewButtons.forEach(function(button) {
-  button.addEventListener("click", function() { setView(button.dataset.view, true); });
+  button.addEventListener("click", function() {
+    if (body.dataset.view === button.dataset.view) return;
+    flowNavigate(
+      function() { setView(button.dataset.view, false); },
+      function() { return stage; }, function() { return stage; }
+    );
+  });
 });
 function syncReal() {
   body.classList.toggle("is-real-mobile", narrowMQ.matches);
