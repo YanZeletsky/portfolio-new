@@ -3732,7 +3732,7 @@ function openSectionInstant(id) {
   const from = document.activeElement && document.activeElement.closest(".card");
   sectionReturn = from || document.querySelector('.card[data-dir="' + id + '"]');
   activeSection = id;
-  activeFilter = DEFAULT_FILTER[id] || "all";
+  activeFilter = (body.dataset.view === "desktop" && id === "art") ? "all" : (DEFAULT_FILTER[id] || "all");
   carouselIndex = 0;
   sectionName.textContent = data.title;
   sectionIndex.textContent = data.index;
