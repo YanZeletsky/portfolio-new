@@ -77,10 +77,10 @@ html, body {
   gap: var(--gap);
 }
 
-.card[data-dir="design"] { grid-column: 1 / span 8;  grid-row: 1; }
-.card[data-dir="dev"]    { grid-column: 9 / span 4;  grid-row: 1; }
+.card[data-dir="dev"]    { grid-column: 1 / span 8;  grid-row: 1; }
+.card[data-dir="art"]    { grid-column: 9 / span 4;  grid-row: 1; }
 .card[data-dir="games"]  { grid-column: 1 / span 4;  grid-row: 2; }
-.card[data-dir="art"]    { grid-column: 5 / span 8;  grid-row: 2; }
+.card[data-dir="design"] { grid-column: 5 / span 8;  grid-row: 2; }
 
 .card {
   position: relative;
@@ -190,10 +190,10 @@ body[data-view="mobile"] .home {
   grid-template-rows: repeat(5, 1fr);
 }
 body[data-view="mobile"] .card[data-dir] { padding: var(--space-3); }
-body[data-view="mobile"] .card[data-dir="design"] { grid-column: 1; grid-row: 1 / span 3; }
-body[data-view="mobile"] .card[data-dir="dev"]    { grid-column: 2; grid-row: 1 / span 2; }
+body[data-view="mobile"] .card[data-dir="dev"]    { grid-column: 1; grid-row: 1 / span 3; }
+body[data-view="mobile"] .card[data-dir="art"]    { grid-column: 2; grid-row: 1 / span 2; }
 body[data-view="mobile"] .card[data-dir="games"]  { grid-column: 1; grid-row: 4 / span 2; }
-body[data-view="mobile"] .card[data-dir="art"]    { grid-column: 2; grid-row: 3 / span 3; }
+body[data-view="mobile"] .card[data-dir="design"] { grid-column: 2; grid-row: 3 / span 3; }
 body[data-view="mobile"] .card__arrow { width: 34px; }
 body[data-view="mobile"] .card__num { padding: var(--space-1) var(--space-3); }
 body[data-view="mobile"] .chip { padding: var(--space-1) var(--space-3); }
@@ -2558,10 +2558,47 @@ body[data-view="mobile"][data-section-id="design"] .about-trigger svg {
 <div class="stage" id="stage">
 <main class="home">
 
-  <article class="card" data-dir="design" tabindex="0">
+  <article class="card" data-dir="dev" tabindex="0">
     <canvas class="card__fx card__gl"></canvas>
     <div class="card__top">
       <span class="card__num">01</span>
+      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="card__bottom">
+      <h2 class="card__title">Сайты</h2>
+      <p class="card__desc">Лендинги, промостраницы и выразительные веб-проекты.</p>
+      <div class="card__chips"><span class="chip">Веб-дизайн</span><span class="chip">Лендинги</span></div>
+    </div>
+  </article>
+
+<article class="card" data-dir="art" tabindex="0">
+    <canvas class="card__fx card__gl"></canvas>
+    <div class="card__top">
+      <span class="card__num">02</span>
+      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="card__bottom">
+      <h2 class="card__title">Арт</h2>
+      <span class="card__tag">Айдентика · графика · постеры</span>
+    </div>
+  </article>
+
+<article class="card" data-dir="games" tabindex="0">
+    <canvas class="card__fx card__gl"></canvas>
+    <div class="card__top">
+      <span class="card__num">03</span>
+      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="card__bottom">
+      <h2 class="card__title">Интерактив</h2>
+      <span class="card__tag">Soundfield · 2D / 3D</span>
+    </div>
+  </article>
+
+<article class="card" data-dir="design" tabindex="0">
+    <canvas class="card__fx card__gl"></canvas>
+    <div class="card__top">
+      <span class="card__num">04</span>
       <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
     <div class="card__bottom">
@@ -2570,46 +2607,6 @@ body[data-view="mobile"][data-section-id="design"] .about-trigger svg {
       <div class="card__chips">
         <span class="chip">UX/UI</span>
       </div>
-    </div>
-  </article>
-
-  <article class="card" data-dir="dev" tabindex="0">
-    <canvas class="card__fx card__gl"></canvas>
-    <div class="card__top">
-      <span class="card__num">02</span>
-      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </div>
-    <div class="card__bottom">
-      <h2 class="card__title">Код</h2>
-      <p class="card__desc">Интерактивные прототипы, цифровые инструменты и продуктовая логика.</p>
-      <div class="card__chips">
-        <span class="chip">PWA</span>
-        <span class="chip">Интерактив</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-dir="games" tabindex="0">
-    <canvas class="card__fx card__gl"></canvas>
-    <div class="card__top">
-      <span class="card__num">03</span>
-      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </div>
-    <div class="card__bottom">
-      <h2 class="card__title">3D</h2>
-      <span class="card__tag">Soundfield · 2D / 3D</span>
-    </div>
-  </article>
-
-  <article class="card" data-dir="art" tabindex="0">
-    <canvas class="card__fx card__gl"></canvas>
-    <div class="card__top">
-      <span class="card__num">04</span>
-      <span class="card__arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </div>
-    <div class="card__bottom">
-      <h2 class="card__title">Арт</h2>
-      <span class="card__tag">Айдентика · графика · постеры</span>
     </div>
   </article>
 
@@ -3144,28 +3141,28 @@ const SOUNDFIELD = {
   links:[{label:"Открыть Soundfield →",url:"https://github.com/YanZeletsky/Magicfield"}]
 };
 const SECTION_PROJECTS = {
-  design:["22","1","2","21"],
-  dev:["22","1","2","21"],
+  dev:["3","4","5","13"],
+  art:["6","7","8","9","10","11","12","16","17","20"],
   games:["soundfield"],
-  art:["6","7","8","9","10","11","12","16","17","20"]
+  design:["22","1","2","21"]
 };
 const SECTION_DATA = {
-  design:{title:"UX/UI",index:"01 / 01 — SELECTED WORK",lead:"Цифровые продукты и интерфейсы: понятные сценарии, логика и визуальная система."},
-  dev:{title:"Код",index:"02 / 04 — DIGITAL TOOLS",lead:"Работающие прототипы и цифровые инструменты: интерфейсы, логика и взаимодействие, которые можно попробовать."},
-  games:{title:"Эксперименты",index:"03 / 04 — INTERACTIVE",lead:"Звуковое поле, генеративная графика и исследование интерактивного 2D / 3D-пространства."},
-  art:{title:"Арт",index:"04 / 04 — VISUAL NOTES",lead:"Айдентика, плакаты и графические истории. Визуальные решения с характером и собственным голосом."}
+  dev:{title:"Сайты",index:"01 / 04 — WEBSITES",lead:"Лендинги, промостраницы и веб-проекты с выразительной визуальной подачей."},
+  art:{title:"Арт",index:"02 / 04 — VISUAL NOTES",lead:"Айдентика, плакаты и графические истории. Визуальные решения с характером и собственным голосом."},
+  games:{title:"Интерактив",index:"03 / 04 — INTERACTIVE",lead:"Звуковое поле, генеративная графика и исследование интерактивного 2D / 3D-пространства."},
+  design:{title:"UX/UI",index:"04 / 04 — SELECTED WORK",lead:"Цифровые продукты и интерфейсы: понятные сценарии, логика и визуальная система."}
 };
 const FILTERS = {
-  design:[{id:"uxui",label:"UX/UI"}],
-  dev:[{id:"all",label:"Прототипы"}],
-  games:[{id:"all",label:"Soundfield"}],
+  dev:[{id:"web",label:"Сайты"}],
   art:[
     {id:"logos",label:"Айдентика"},
     {id:"posters",label:"Графика"},
     {id:"all",label:"Всё"}
-  ]
+  ],
+  games:[{id:"all",label:"Soundfield"}],
+  design:[{id:"uxui",label:"UX/UI"}]
 };
-const DEFAULT_FILTER = {design:"uxui",dev:"all",games:"all",art:"logos"};
+const DEFAULT_FILTER = {dev:"web",art:"logos",games:"all",design:"uxui"};
 const ASSET_ROOT = "https://raw.githubusercontent.com/YanZeletsky/Zeletsky/main/";
 const MAGICFIELD_ROOT = "https://raw.githubusercontent.com/YanZeletsky/Magicfield/main/";
 const sectionEl = document.getElementById("section");
