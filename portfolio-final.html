@@ -2595,8 +2595,8 @@ body[data-view="mobile"][data-section-id="design"] .about-trigger svg {
    font-weight:600;letter-spacing:-.055em;overflow-wrap:anywhere;
  }
  body[data-view="desktop"][data-screen="section"] .portfolio-side__lead {
-   grid-column:2; grid-row:1 / span 2;
-   display:block; margin:0;max-width:38ch;
+   grid-column:2; grid-row:2; align-self:center;
+   display:block; margin:0;max-width:38ch;transform:translateY(2px);
    color:rgba(255,255,255,.7);
    font-size:clamp(12px,.96vw,14px);line-height:1.5;
  }
@@ -2653,8 +2653,13 @@ body[data-view="mobile"][data-section-id="design"] .about-trigger svg {
    font:500 11px/1 var(--font);text-decoration:none;white-space:nowrap;
    transition:color .35s var(--ease);
  }
- body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button:hover {
-   color:#fff;
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button:hover,
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button:focus,
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button:active {
+   color:rgba(255,255,255,.98);
+ }
+ body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button:focus-visible {
+   outline:none;
  }
  body[data-view="desktop"][data-screen="section"] .portfolio-contact .contact-button svg {
    display:none!important;
