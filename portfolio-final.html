@@ -2918,7 +2918,8 @@ body[data-view="mobile"] {
   --mobile-gap: 12px;
   --mobile-card-radius: 22px;
   --mobile-back-size: 34px;
-  --mobile-contact-size: 36px;
+  --mobile-contact-width: 48px;
+  --mobile-contact-height: 32px;
   --mobile-progress-row: 34px;
 }
 
@@ -3016,11 +3017,11 @@ body[data-view="mobile"] {
   }
 
   body[data-view="mobile"][data-screen="section"][data-section-id] .portfolio-side__footer {
-    grid-column: 1 / -1;
+    grid-column: 2;
     grid-row: 2;
     display: flex !important;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: flex-end;
     width: 100%;
     min-width: 0;
     margin: 0;
@@ -3031,7 +3032,7 @@ body[data-view="mobile"] {
     display: flex !important;
     flex-flow: row nowrap !important;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     width: auto;
     min-width: 0;
     margin: 0;
@@ -3041,15 +3042,15 @@ body[data-view="mobile"] {
   body[data-view="mobile"][data-screen="section"][data-section-id] .portfolio-contact .contact-button {
     display: grid !important;
     place-items: center;
-    flex: 0 0 var(--mobile-contact-size);
-    width: var(--mobile-contact-size);
-    height: var(--mobile-contact-size);
-    min-width: var(--mobile-contact-size);
-    min-height: var(--mobile-contact-size);
+    flex: 0 0 var(--mobile-contact-width);
+    width: var(--mobile-contact-width);
+    height: var(--mobile-contact-height);
+    min-width: var(--mobile-contact-width);
+    min-height: var(--mobile-contact-height);
     margin: 0;
     padding: 0 !important;
     border: 1px solid rgba(255,255,255,.18);
-    border-radius: 50%;
+    border-radius: 999px;
     color: rgba(255,255,255,.92);
     background: rgba(255,255,255,.08);
     text-decoration: none;
@@ -3327,7 +3328,7 @@ body[data-view="mobile"] {
       padding-bottom: max(8px, env(safe-area-inset-bottom));
     }
     body[data-view="mobile"][data-screen="section"][data-section-id] .portfolio-side { row-gap: 8px; }
-    body[data-view="mobile"][data-screen="section"][data-section-id] { --mobile-contact-size: 32px; --mobile-progress-row: 30px; }
+    body[data-view="mobile"][data-screen="section"][data-section-id] { --mobile-contact-width: 44px; --mobile-contact-height: 30px; --mobile-progress-row: 30px; }
     body[data-view="mobile"][data-screen="section"][data-section-id] .work-card__copy { bottom: 10px; }
   }
 
