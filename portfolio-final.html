@@ -3286,58 +3286,56 @@ body[data-view="mobile"] {
   }
 }
 
-/* THIRD LEVEL — FlowPay case, fixed screen with horizontal screen carousel. */
-.case-detail--flowpay{overflow:hidden!important;padding:clamp(12px,2vw,30px);background:radial-gradient(ellipse at 74% 36%,rgba(21,113,91,.18),transparent 38%),#080c0a;touch-action:pan-x;scrollbar-width:none}
-.case-detail--flowpay .case-detail__inner.case-v1{width:100%;height:100%;max-width:1520px;margin:0 auto;overflow:hidden;display:grid;grid-template-rows:42px minmax(0,1fr) 112px;gap:12px}
-.case-detail--flowpay .case-v1__top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0;margin:0;padding:0 2px 10px;border-bottom:1px solid rgba(255,255,255,.11)}
+/* THIRD LEVEL — FlowPay: text tabs left, one active device screen and vertical screen selector right. */
+.case-detail--flowpay{overflow:hidden!important;padding:clamp(12px,1.8vw,28px);background:radial-gradient(ellipse at 76% 44%,rgba(21,113,91,.17),transparent 42%),#080c0a;touch-action:pan-x;scrollbar-width:none}
+.case-detail--flowpay .case-detail__inner.case-v1{width:100%;height:100%;max-width:1560px;margin:0 auto;overflow:hidden;display:grid;grid-template-rows:42px minmax(0,1fr);gap:12px}
+.case-detail--flowpay .case-v1__top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0;margin:0;padding:0 2px 9px;border-bottom:1px solid rgba(255,255,255,.11)}
 .case-detail--flowpay .case-back{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:32px;padding:0;border:0;border-radius:0;background:transparent;color:rgba(240,247,244,.88);font:500 12px/1 var(--font);text-decoration:none}
-.case-detail--flowpay .case-back:hover{border:0;background:transparent;color:#fff}
-.case-detail--flowpay .case-back:focus-visible{outline:none;color:#fff}
+.case-detail--flowpay .case-back:hover{border:0;background:transparent;color:#fff}.case-detail--flowpay .case-back:focus-visible{outline:none;color:#fff}
 .case-detail--flowpay .case-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
 .case-v1__brand{color:rgba(230,242,237,.34);font-size:9px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
-.case-v1__counter{display:flex;align-items:center;gap:10px;color:rgba(240,247,244,.66);font-size:11px;letter-spacing:.1em;white-space:nowrap}
-.case-v1__counter #caseScreenIndex{color:#5fe6cc}
-.case-v1__counter button{width:25px;height:25px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.68);font:20px/1 var(--font);cursor:pointer}
-.case-v1__counter button:hover{background:rgba(255,255,255,.08);color:#fff}
-.case-detail--flowpay .case-v1__hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);align-items:center;gap:clamp(22px,4vw,64px);min-width:0;min-height:0;margin:0;overflow:hidden}
-.case-v1__copy{min-width:0;max-width:650px;padding:8px 0 12px 2.5%}
-.case-v1__eyebrow{display:flex;align-items:center;gap:11px;color:#5fe6cc;font-size:10px;font-weight:700;letter-spacing:.2em}
-.case-v1__eyebrow:after{content:"";width:36px;height:1px;background:rgba(95,230,204,.5)}
-.case-v1__title{margin:27px 0 14px;color:#f2f7f5;font-size:clamp(58px,7.3vw,108px);font-weight:600;letter-spacing:-.075em;line-height:.92}
-.case-v1__subtitle{margin:0 0 14px;color:#f1f5f3;font-size:clamp(19px,2vw,25px);font-weight:500;letter-spacing:-.035em;line-height:1.3}
-.case-v1__summary{max-width:56ch;margin:0;color:rgba(225,237,232,.58);font-size:clamp(12px,1vw,15px);line-height:1.65}
-.case-v1__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
-.case-v1__facts article{min-width:0;padding:12px 10px 0 0;border-top:1px solid rgba(255,255,255,.14)}
-.case-v1__facts b{display:block;margin-bottom:7px;color:rgba(248,251,250,.92);font-size:12px;font-weight:600}
-.case-v1__facts span{display:block;color:rgba(222,235,230,.52);font-size:10px;line-height:1.45}
-.case-v1__prototype{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:rgba(244,250,247,.82);font-size:11px;text-decoration:none}
-.case-v1__prototype span{color:#5fe6cc}.case-v1__prototype:hover{color:#5fe6cc}
+.case-v1__counter{display:flex;align-items:center;gap:10px;color:rgba(240,247,244,.66);font-size:11px;letter-spacing:.1em;white-space:nowrap}.case-v1__counter #caseScreenIndex{color:#5fe6cc}
+.case-v1__counter button{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.68);font:21px/1 var(--font);cursor:pointer}.case-v1__counter button:hover{background:rgba(255,255,255,.08);color:#fff}
+.case-detail--flowpay .case-v1__hero{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:center;gap:clamp(28px,4.2vw,68px);min-width:0;min-height:0;margin:0;overflow:hidden}
+.case-v1__copy{min-width:0;max-width:680px;padding:8px 0 12px 2.5%}
+.case-v1__eyebrow{display:flex;align-items:center;gap:11px;color:#5fe6cc;font-size:10px;font-weight:700;letter-spacing:.2em}.case-v1__eyebrow:after{content:"";width:36px;height:1px;background:rgba(95,230,204,.5)}
+.case-v1__title{margin:25px 0 12px;color:#f2f7f5;font-size:clamp(58px,6.8vw,96px);font-weight:600;letter-spacing:-.075em;line-height:.92}
+.case-v1__subtitle{margin:0 0 12px;color:#f1f5f3;font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.035em;line-height:1.28}
+.case-v1__summary{max-width:54ch;margin:0;color:rgba(225,237,232,.62);font-size:clamp(12px,.95vw,14px);line-height:1.55}
+.case-v1__tabs{display:flex;gap:clamp(16px,3vw,42px);margin-top:clamp(30px,5vh,54px);border-bottom:1px solid rgba(255,255,255,.13)}
+.case-v1__tab{position:relative;min-height:44px;padding:0 0 12px;border:0;background:transparent;color:rgba(225,237,232,.48);font:600 13px/1 var(--font);text-align:left;cursor:pointer;transition:color .2s ease}
+.case-v1__tab:hover,.case-v1__tab.is-active{color:#f1f7f4}.case-v1__tab.is-active:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:#5fe6cc;content:""}
+.case-v1__tab-panel{min-height:116px;margin-top:16px;padding:17px 18px;border:1px solid rgba(255,255,255,.11);border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.case-v1__panel-label{display:block;margin-bottom:10px;color:#5fe6cc;font-size:9px;font-weight:700;letter-spacing:.15em}.case-v1__tab-panel p{max-width:56ch;margin:0;color:rgba(235,243,239,.72);font-size:clamp(12px,.95vw,14px);line-height:1.58}
+.case-v1__prototype{display:inline-flex;align-items:center;gap:12px;margin-top:18px;color:rgba(244,250,247,.82);font-size:11px;text-decoration:none}.case-v1__prototype span{color:#5fe6cc}.case-v1__prototype:hover{color:#5fe6cc}
+.case-v1__visual{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,10vw,132px);align-items:center;justify-items:center;gap:clamp(14px,2vw,28px);min-width:0;min-height:0;height:100%;overflow:hidden}
 .case-detail--flowpay .case-hero__media.case-v1__device{position:relative;align-self:center;justify-self:center;display:block;width:auto;height:min(76vh,100%);max-height:100%;aspect-ratio:375/812;min-width:0;min-height:0;padding:7px;overflow:hidden;border:1px solid rgba(174,225,210,.34);border-radius:clamp(28px,3vw,44px);background:linear-gradient(145deg,#15211d,#050908 46%,#111a17);box-shadow:0 24px 90px rgba(0,0,0,.58),0 0 64px rgba(27,173,141,.11)}
-.case-detail--flowpay .case-v1__screen{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:top center;border-radius:clamp(21px,2.4vw,36px);background:#0a1210}
+.case-detail--flowpay .case-v1__screen{display:block;width:100%;height:100%;max-height:none;object-fit:contain;object-position:top center;border-radius:clamp(21px,2.4vw,36px);background:#0a1210}
 .case-v1__notch{position:absolute;z-index:2;top:11px;left:50%;width:48px;height:5px;transform:translateX(-50%);border-radius:8px;background:rgba(7,14,12,.78);pointer-events:none}
-.case-v1__screen-label{position:absolute;z-index:3;top:22px;right:15px;padding:6px 8px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:rgba(7,14,12,.64);color:rgba(236,246,242,.7);font-size:7px;letter-spacing:.12em;pointer-events:none}
-.case-v1__caption{display:none}
-.case-v1__carousel{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:20px;min-width:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.11)}
-.case-v1__carousel-title{display:flex;flex-direction:column;gap:7px}.case-v1__carousel-title b{color:rgba(247,250,248,.86);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.case-v1__carousel-title span{color:rgba(230,241,237,.42);font-size:9px}
-.case-v1__thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0;min-height:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}.case-v1__thumbs::-webkit-scrollbar{display:none}
-.case-v1__thumb{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;height:84px;padding:7px 10px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(255,255,255,.025);color:rgba(240,247,244,.76);text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s ease,background .2s ease}
-.case-v1__thumb:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.05)}.case-v1__thumb.is-active{border-color:#5fe6cc;box-shadow:0 0 0 1px rgba(95,230,204,.13),inset 0 0 24px rgba(41,207,168,.06)}
-.case-v1__thumb img{display:block;width:44px;height:68px;object-fit:cover;object-position:top;border:1px solid rgba(255,255,255,.08);border-radius:7px;background:#0a1210}.case-v1__thumb span{font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.case-v1__thumb:after{content:attr(data-index);position:absolute;top:8px;right:9px;color:#5fe6cc;font-size:8px;letter-spacing:.1em}
-@media (max-width:900px) and (min-width:761px){.case-detail--flowpay .case-v1__hero{grid-template-columns:minmax(0,1fr) minmax(220px,.75fr);gap:18px}.case-v1__copy{padding-left:0}.case-v1__title{font-size:clamp(52px,7vw,82px)}.case-v1__facts{gap:7px;margin-top:18px}.case-v1__facts span{font-size:9px}.case-v1__thumb{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:6px}.case-v1__thumb img{width:34px;height:58px}}
-@media (max-height:700px) and (min-width:761px){.case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:36px minmax(0,1fr) 94px;gap:8px}.case-detail--flowpay .case-v1__device{height:min(70vh,100%)}.case-v1__title{margin:16px 0 10px}.case-v1__facts{margin-top:16px}.case-v1__prototype{margin-top:14px}.case-v1__thumb{height:72px}}
+.case-v1__screen-label{position:absolute;z-index:3;top:17px;right:14px;padding:6px 8px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:rgba(7,14,12,.68);color:rgba(236,246,242,.72);font-size:7px;letter-spacing:.12em;pointer-events:none}
+.case-v1__screen-rail{display:grid;grid-auto-rows:minmax(64px,1fr);gap:9px;width:100%;max-height:min(68vh,620px);min-height:0;overflow-y:auto;scrollbar-width:none}.case-v1__screen-rail::-webkit-scrollbar{display:none}
+.case-v1__screen-thumb{position:relative;display:grid;grid-template-columns:31px minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;gap:2px 9px;min-width:0;min-height:64px;padding:7px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.025);color:rgba(240,247,244,.7);text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.case-v1__screen-thumb:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.06);transform:translateX(-2px)}.case-v1__screen-thumb.is-active{border-color:#5fe6cc;background:rgba(46,195,161,.1);box-shadow:0 0 0 1px rgba(95,230,204,.12)}
+.case-v1__screen-thumb img{grid-row:1 / span 2;display:block;width:31px;height:52px;object-fit:cover;object-position:top;border:1px solid rgba(255,255,255,.09);border-radius:5px;background:#0a1210}
+.case-v1__screen-thumb span{align-self:end;color:#5fe6cc;font-size:7px;letter-spacing:.12em}.case-v1__screen-thumb b{align-self:start;overflow:hidden;color:rgba(241,247,244,.8);font-size:9px;font-weight:500;line-height:1.2;text-overflow:ellipsis}
+@media (max-width:1050px) and (min-width:761px){.case-detail--flowpay .case-v1__hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}.case-v1__copy{padding-left:0}.case-v1__title{font-size:clamp(48px,6vw,72px)}.case-v1__tabs{margin-top:28px}.case-v1__visual{grid-template-columns:minmax(0,1fr) 84px;gap:10px}.case-v1__screen-thumb{grid-template-columns:26px minmax(0,1fr);gap:2px 6px;padding:5px}.case-v1__screen-thumb img{width:26px;height:45px}.case-v1__screen-thumb b{font-size:8px}}
+@media (max-height:740px) and (min-width:761px){.case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr);gap:8px}.case-v1__title{margin:12px 0 7px}.case-v1__tabs{margin-top:22px}.case-v1__tab-panel{min-height:94px;margin-top:11px;padding:13px 15px}.case-v1__prototype{margin-top:12px}.case-detail--flowpay .case-v1__device{height:min(69vh,100%)}.case-v1__screen-rail{max-height:65vh;gap:6px}.case-v1__screen-thumb{min-height:55px}.case-v1__screen-thumb img{height:43px}}
 @media (max-width:760px){
- .case-detail--flowpay{padding:10px 12px max(8px,env(safe-area-inset-bottom))}
- .case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr) 70px;gap:8px}
- .case-detail--flowpay .case-v1__top{gap:6px;padding:0 2px 6px}.case-v1__brand{display:none}
+ .case-detail--flowpay{padding:9px 12px max(8px,env(safe-area-inset-bottom))}
+ .case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr);gap:7px}
+ .case-detail--flowpay .case-v1__top{gap:6px;padding:0 2px 5px}.case-v1__brand{display:none}
  .case-detail--flowpay .case-v1__counter{gap:6px;font-size:9px}.case-v1__counter button{width:22px;height:22px;font-size:18px}
- .case-detail--flowpay .case-v1__hero{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:0;justify-items:center}.case-v1__copy{display:none}
- .case-detail--flowpay .case-hero__media.case-v1__device{height:100%;max-height:100%;max-width:84vw;padding:6px;border-radius:31px}.case-detail--flowpay .case-v1__screen{border-radius:24px}
- .case-v1__screen-label{top:13px;right:12px;padding:5px 7px;font-size:6px}.case-v1__notch{top:9px;width:39px;height:4px}
- .case-v1__caption{position:absolute;z-index:3;left:11px;right:11px;bottom:12px;display:flex;flex-direction:column;gap:6px;padding:14px 14px 13px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(6,12,10,.82);box-shadow:0 12px 36px rgba(0,0,0,.3);backdrop-filter:blur(14px)}
- .case-v1__caption>span{color:#5fe6cc;font-size:8px;font-weight:700;letter-spacing:.16em}.case-v1__caption b{color:#f3f7f5;font-size:31px;letter-spacing:-.06em;line-height:1}.case-v1__caption p{margin:0;color:rgba(238,247,243,.7);font-size:11px;line-height:1.35}.case-v1__caption a{display:none}
- .case-v1__carousel{display:block;padding:0;border:0}.case-v1__carousel-title{display:none}.case-v1__thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;height:70px;overflow-x:auto}
- .case-v1__thumb{display:block;height:70px;padding:0;border-radius:10px}.case-v1__thumb img{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:9px;opacity:.56}.case-v1__thumb.is-active img{opacity:.82}
- .case-v1__thumb span{position:absolute;z-index:2;left:5px;right:4px;bottom:6px;color:#f0f6f3;font-size:8px;text-shadow:0 1px 4px #000}.case-v1__thumb:before{content:"";position:absolute;z-index:1;inset:25% 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.76))}.case-v1__thumb:after{top:5px;right:6px;font-size:7px;text-shadow:0 1px 4px #000}
+ .case-detail--flowpay .case-v1__hero{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:7px;padding:2px 0 0}
+ .case-v1__copy{max-width:none;max-height:100%;overflow:hidden;padding:0 4px}.case-v1__eyebrow{font-size:7px;letter-spacing:.15em}.case-v1__eyebrow:after{width:20px}
+ .case-v1__title{margin:5px 0 3px;font-size:clamp(32px,8.5vw,42px)}.case-v1__subtitle{margin:0 0 4px;font-size:12px;line-height:1.18}.case-v1__summary{display:none}
+ .case-v1__tabs{gap:20px;margin-top:11px}.case-v1__tab{min-height:30px;padding-bottom:8px;font-size:10px}.case-v1__tab-panel{min-height:0;margin-top:8px;padding:9px 10px;border-radius:9px}.case-v1__panel-label{margin-bottom:5px;font-size:7px}.case-v1__tab-panel p{font-size:9px;line-height:1.35}
+ .case-v1__prototype{display:none}
+ .case-v1__visual{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 55px;gap:7px;overflow:hidden}
+ .case-detail--flowpay .case-hero__media.case-v1__device{height:min(60vh,520px);max-height:100%;max-width:72vw;padding:5px;border-radius:25px}.case-detail--flowpay .case-v1__screen{border-radius:19px}
+ .case-v1__screen-label,.case-v1__notch{display:none}
+ .case-v1__screen-rail{display:flex;align-items:stretch;gap:6px;width:100%;height:55px;max-height:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+ .case-v1__screen-thumb{display:grid;flex:1 0 0;grid-template-columns:24px minmax(0,1fr);grid-template-rows:1fr;gap:4px;min-width:0;min-height:55px;padding:4px;border-radius:8px;scroll-snap-align:start}
+ .case-v1__screen-thumb img{grid-row:auto;width:24px;height:43px;border-radius:4px}.case-v1__screen-thumb span{display:none}.case-v1__screen-thumb b{align-self:center;font-size:7px;line-height:1.1;white-space:normal}
 }
 
 </style>
@@ -4351,39 +4349,79 @@ const FLOWPAY_CASE_SCREENS = [
 function openFlowPayCase(id, trigger, project) {
   projectReturn = trigger || document.activeElement;
   const screens = FLOWPAY_CASE_SCREENS;
-  const buttons = screens.map(function(screen,index) {
-    return '<button class="case-v1__thumb' + (index===0?' is-active':'') + '" type="button" data-case-screen="'+index+'" aria-pressed="'+String(index===0)+'" aria-label="Показать экран: '+escapeHTML(screen.title)+'"><img src="'+screen.src+'" alt="" loading="eager"><span>'+escapeHTML(screen.title)+'</span></button>';
-  }).join("");
+  const tabs = [
+    { id: "task", label: "Задача", text: "Сделать сделки между незнакомыми людьми безопаснее: защитить исполнителя от неоплаты, заказчика — от невыполненного заказа и дать сторонам понятный способ разрешить спор." },
+    { id: "solution", label: "Решение", text: "Объединить условия, файлы, переписку и этапы сделки в одном чате. Деньги хранятся на эскроу и переводятся исполнителю после приёмки каждого этапа. Интерфейс покрывает ключевые состояния сделки и доверия." },
+    { id: "arbitration", label: "Арбитраж", text: "ИИ-арбитр «Скрепа» видит контекст сделки и сравнивает результат с заранее заданными критериями. Простые споры решаются за часы; сложные передаются представителю банка." }
+  ];
   const url = project.links && project.links[0] ? project.links[0].url : "https://yanzeletsky.github.io/FlowPay/";
+  const tabsHTML = tabs.map(function(tab, index) {
+    return '<button class="case-v1__tab' + (index === 0 ? ' is-active' : '') + '" type="button" role="tab" id="caseTab-' + tab.id + '" aria-selected="' + String(index === 0) + '" aria-controls="caseTabPanel" data-case-tab="' + tab.id + '">' + tab.label + '</button>';
+  }).join("");
+  const screenButtons = screens.map(function(screen, index) {
+    const number = String(index + 1).padStart(2, "0");
+    return '<button class="case-v1__screen-thumb' + (index === 0 ? ' is-active' : '') + '" type="button" data-case-screen="' + index + '" aria-pressed="' + String(index === 0) + '" aria-label="Показать экран: ' + escapeHTML(screen.title) + '"><img src="' + screen.src + '" alt="" loading="eager"><span>' + number + '</span><b>' + escapeHTML(screen.title) + '</b></button>';
+  }).join("");
   caseDetail.classList.add("case-detail--flowpay");
   caseDetail.innerHTML = '<div class="case-detail__inner case-v1">' +
     '<header class="case-v1__top"><button class="case-back" type="button" id="caseBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17 7 7M7 16V7h9"/></svg><span>UX/UI</span></button><span class="case-v1__brand">SELECTED PROJECT · FLOWPAY</span><div class="case-v1__counter"><span id="caseScreenIndex">01</span><span> / 04</span><button type="button" id="caseScreenPrev" aria-label="Предыдущий экран">‹</button><button type="button" id="caseScreenNext" aria-label="Следующий экран">›</button></div></header>' +
-    '<main class="case-v1__hero"><section class="case-v1__copy"><span class="case-v1__eyebrow">UX/UI · ЦИФРОВОЙ БАНК</span><h1 class="case-v1__title">FlowPay</h1><p class="case-v1__subtitle">Безопасные сделки —<br>с эскроу и арбитром внутри.</p><p class="case-v1__summary">Цифровой банк, где условия сделки, переписка и деньги собраны в одном сценарии. Скрепа помогает сторонам пройти путь до результата и разбирает спор по зафиксированным критериям.</p><div class="case-v1__facts"><article><b>Задача</b><span>Снизить недоверие между сторонами.</span></article><article><b>Решение</b><span>Условия и этапы внутри чата сделки.</span></article><article><b>Арбитраж</b><span>Скрепа сверяет результат с критериями.</span></article></div><a class="case-v1__prototype" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Открыть прототип <span>↗</span></a></section>' +
-    '<div class="case-hero__media case-v1__device"><div class="case-v1__notch"></div><img class="case-v1__screen" id="caseScreenImage" src="'+screens[0].src+'" alt="FlowPay — '+escapeHTML(screens[0].title)+'"><div class="case-v1__screen-label" id="caseScreenLabel">ЭКРАН 01 · ГЛАВНАЯ</div><div class="case-v1__caption"><span>UX/UI · ПРОДУКТОВЫЙ КОНЦЕПТ</span><b>FlowPay</b><p>Безопасные сделки с эскроу и ИИ-арбитром «Скрепа».</p><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Открыть прототип ↗</a></div></div></main>' +
-    '<footer class="case-v1__carousel"><div class="case-v1__carousel-title"><b>Экраны проекта</b><span>Листайте галерею</span></div><nav class="case-v1__thumbs" aria-label="Экраны проекта">'+buttons+'</nav></footer></div>' +
+    '<main class="case-v1__hero"><section class="case-v1__copy"><span class="case-v1__eyebrow">UX/UI · ЦИФРОВОЙ БАНК</span><h1 class="case-v1__title">FlowPay</h1><p class="case-v1__subtitle">Безопасные сделки — с эскроу и ИИ-арбитром.</p><p class="case-v1__summary">Цифровой банк, где условия сделки, переписка и деньги собраны в одном сценарии.</p><div class="case-v1__tabs" role="tablist" aria-label="О проекте FlowPay">' + tabsHTML + '</div><div class="case-v1__tab-panel" id="caseTabPanel" role="tabpanel" aria-labelledby="caseTab-task"><span class="case-v1__panel-label" id="caseTabLabel">ЗАДАЧА · 01</span><p id="caseTabText">' + escapeHTML(tabs[0].text) + '</p></div><a class="case-v1__prototype" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">Открыть прототип <span>↗</span></a></section>' +
+    '<section class="case-v1__visual" id="caseScreenStage" aria-label="Экраны FlowPay"><div class="case-hero__media case-v1__device"><div class="case-v1__notch"></div><img class="case-v1__screen" id="caseScreenImage" src="' + screens[0].src + '" alt="FlowPay — ' + escapeHTML(screens[0].title) + '"><div class="case-v1__screen-label" id="caseScreenLabel">ЭКРАН 01 · ' + escapeHTML(screens[0].title.toLocaleUpperCase("ru-RU")) + '</div></div><nav class="case-v1__screen-rail" aria-label="Выбор экрана">' + screenButtons + '</nav></section></main></div>' +
     '<div class="case-lightbox" id="caseLightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения"><img alt=""></div>';
-  body.dataset.screen="project"; sectionEl.inert=true; caseDetail.setAttribute("aria-hidden","false"); caseDetail.scrollTop=0;
-  document.getElementById("caseBack").addEventListener("click",closeProject);
-  let active=0;
-  function select(index) {
-    active=(index+screens.length)%screens.length;
-    const screen=screens[active], number=String(active+1).padStart(2,"0"), image=document.getElementById("caseScreenImage");
-    image.src=screen.src; image.alt="FlowPay — "+screen.title;
-    document.getElementById("caseScreenLabel").textContent="ЭКРАН "+number+" · "+screen.title.toLocaleUpperCase("ru-RU");
-    document.getElementById("caseScreenIndex").textContent=number;
-    caseDetail.querySelectorAll("[data-case-screen]").forEach(function(button){const on=Number(button.dataset.caseScreen)===active;button.classList.toggle("is-active",on);button.setAttribute("aria-pressed",String(on));});
+  body.dataset.screen = "project";
+  sectionEl.inert = true;
+  caseDetail.setAttribute("aria-hidden", "false");
+  caseDetail.scrollTop = 0;
+  document.getElementById("caseBack").addEventListener("click", closeProject);
+  let activeScreen = 0;
+  function selectScreen(index) {
+    activeScreen = (index + screens.length) % screens.length;
+    const selected = screens[activeScreen];
+    const number = String(activeScreen + 1).padStart(2, "0");
+    const image = document.getElementById("caseScreenImage");
+    image.src = selected.src;
+    image.alt = "FlowPay — " + selected.title;
+    document.getElementById("caseScreenLabel").textContent = "ЭКРАН " + number + " · " + selected.title.toLocaleUpperCase("ru-RU");
+    document.getElementById("caseScreenIndex").textContent = number;
+    caseDetail.querySelectorAll("[data-case-screen]").forEach(function(button) {
+      const on = Number(button.dataset.caseScreen) === activeScreen;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", String(on));
+    });
   }
-  caseDetail.querySelectorAll("[data-case-screen]").forEach(function(button){button.addEventListener("click",function(){select(Number(button.dataset.caseScreen));});});
-  document.getElementById("caseScreenPrev").addEventListener("click",function(){select(active-1);});
-  document.getElementById("caseScreenNext").addEventListener("click",function(){select(active+1);});
+  caseDetail.querySelectorAll("[data-case-screen]").forEach(function(button) {
+    button.addEventListener("click", function() { selectScreen(Number(button.dataset.caseScreen)); });
+  });
+  document.getElementById("caseScreenPrev").addEventListener("click", function() { selectScreen(activeScreen - 1); });
+  document.getElementById("caseScreenNext").addEventListener("click", function() { selectScreen(activeScreen + 1); });
+  caseDetail.querySelectorAll("[data-case-tab]").forEach(function(button) {
+    button.addEventListener("click", function() {
+      const selected = tabs.find(function(tab) { return tab.id === button.dataset.caseTab; });
+      if (!selected) return;
+      caseDetail.querySelectorAll("[data-case-tab]").forEach(function(tabButton) {
+        const on = tabButton === button;
+        tabButton.classList.toggle("is-active", on);
+        tabButton.setAttribute("aria-selected", String(on));
+      });
+      document.getElementById("caseTabPanel").setAttribute("aria-labelledby", button.id);
+      document.getElementById("caseTabLabel").textContent = selected.label.toLocaleUpperCase("ru-RU") + " · 0" + (tabs.indexOf(selected) + 1);
+      document.getElementById("caseTabText").textContent = selected.text;
+    });
+  });
+  let touchStartX = null;
+  const stage = document.getElementById("caseScreenStage");
+  stage.addEventListener("touchstart", function(event) { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", function(event) {
+    if (touchStartX === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 36) selectScreen(activeScreen + (delta < 0 ? 1 : -1));
+    touchStartX = null;
+  }, { passive: true });
   document.getElementById("caseBack").focus();
 }
-
 function openProjectInstant(id, trigger) {
   const p = getProject(id);
   if (!p) return;
-  if (String(id) === "22") { openFlowPayCase(id, trigger, p); return; }
-  caseDetail.classList.remove("case-detail--flowpay");
   if (String(id) === "22") { openFlowPayCase(id, trigger, p); return; }
   caseDetail.classList.remove("case-detail--flowpay");
   projectReturn = trigger || document.activeElement;
