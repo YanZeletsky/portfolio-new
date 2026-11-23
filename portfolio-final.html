@@ -3320,6 +3320,7 @@ body[data-view="mobile"] {
 .case-v1__screen-thumb img{grid-row:1 / span 2;display:block;width:31px;height:52px;object-fit:cover;object-position:top;border:1px solid rgba(255,255,255,.09);border-radius:5px;background:#0a1210}
 .case-v1__screen-thumb span{align-self:end;color:#5fe6cc;font-size:7px;letter-spacing:.12em}.case-v1__screen-thumb b{align-self:start;overflow:hidden;color:rgba(241,247,244,.8);font-size:9px;font-weight:500;line-height:1.2;text-overflow:ellipsis}
 .case-v1__mobile-hint{display:none}
+.case-v1__gallery-close{display:none}
 @media (max-width:1050px) and (min-width:761px){.case-detail--flowpay .case-v1__hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}.case-v1__copy{padding-left:0}.case-v1__title{font-size:clamp(48px,6vw,72px)}.case-v1__tabs{margin-top:28px}.case-v1__visual{grid-template-columns:minmax(0,1fr) 84px;gap:10px}.case-v1__screen-thumb{grid-template-columns:26px minmax(0,1fr);gap:2px 6px;padding:5px}.case-v1__screen-thumb img{width:26px;height:45px}.case-v1__screen-thumb b{font-size:8px}}
 @media (max-height:740px) and (min-width:761px){.case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr);gap:8px}.case-v1__title{margin:12px 0 7px}.case-v1__tabs{margin-top:22px}.case-v1__tab-panel{min-height:94px;margin-top:11px;padding:13px 15px}.case-v1__prototype{margin-top:12px}.case-detail--flowpay .case-v1__device{height:min(69vh,100%)}.case-v1__screen-rail{max-height:65vh;gap:6px}.case-v1__screen-thumb{min-height:55px}.case-v1__screen-thumb img{height:43px}}
 @media (min-width:761px){
@@ -3336,75 +3337,61 @@ body[data-view="mobile"] {
  .case-detail--flowpay .case-hero__media.case-v1__device,.case-v1__screen-rail{display:none}
  .case-v1__tab-panel{height:auto;min-height:0;box-sizing:border-box}
 }
-@media (max-width:760px){
- .case-detail--flowpay{padding:9px 12px max(8px,env(safe-area-inset-bottom))}
- .case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr);gap:7px}
- .case-detail--flowpay .case-v1__top{gap:6px;padding:0 2px 5px}.case-v1__brand{display:none}
- .case-detail--flowpay.case-detail--mobile-flowpay{touch-action:none}
- .case-detail--flowpay .case-detail__inner.case-v1{position:relative;grid-template-rows:36px minmax(0,1fr);gap:8px}
- .case-detail--flowpay .case-v1__top{align-items:center;gap:8px;padding:0 2px 5px}
- .case-detail--flowpay .case-back{min-height:32px;gap:8px;font-size:11px}.case-detail--flowpay .case-back svg{width:16px;height:16px}
- .case-detail--flowpay .case-v1__counter{display:none;gap:7px;font-size:9px}.case-v1__counter button{width:26px;height:26px;font-size:19px}
- .case-detail--flowpay .case-v1.is-mobile-gallery .case-v1__counter{display:flex}
- .case-detail--flowpay .case-v1__hero{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;gap:0;width:100%;height:200%;padding:0;overflow:visible;transform:translateY(0);transition:transform .58s cubic-bezier(.22,.8,.24,1);will-change:transform}
- .case-detail--flowpay .case-v1.is-mobile-gallery .case-v1__hero{transform:translateY(-50%)}
- .case-detail--flowpay .case-v1__copy{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;max-width:none;max-height:none;overflow:visible;padding:4px 5px 56px}
- .case-v1__eyebrow{gap:8px;font-size:8px;letter-spacing:.15em}.case-v1__eyebrow:after{width:24px}
- .case-v1__title{margin:14px 0 6px;font-size:clamp(42px,12vw,54px);line-height:.9}
- .case-v1__subtitle{max-width:32ch;margin:0 0 8px;font-size:clamp(15px,4.1vw,18px);line-height:1.2}
- .case-v1__summary{display:block;max-width:42ch;margin:0;color:rgba(225,237,232,.62);font-size:11px;line-height:1.4}
- .case-v1__tabs{gap:clamp(18px,7vw,30px);margin-top:clamp(17px,4vh,27px)}
- .case-v1__tab{min-height:38px;padding-bottom:10px;font-size:11px}
- .case-v1__tab-panel{height:128px;min-height:128px;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:11px}
- .case-v1__panel-label{margin-bottom:7px;font-size:8px}.case-v1__tab-panel p{font-size:11px;line-height:1.4}
- .case-v1__prototype{display:inline-flex;align-self:flex-start;min-height:38px;align-items:center;gap:10px;margin-top:10px;font-size:11px}
- .case-detail--flowpay .case-v1__visual{position:relative;display:block;width:100%;height:100%;min-height:0;overflow:hidden}
- .case-detail--flowpay .case-v1__desktop-window{position:relative;inset:auto;display:block;width:100%;height:100%;overflow:hidden;overscroll-behavior:contain;scroll-snap-type:none;touch-action:none}
- .case-v1__desktop-track{--mobile-card-width:clamp(198px,62vw,274px);position:relative;display:flex;align-items:center;gap:16px;width:max-content;height:100%;padding:0 max(0px,calc((100vw - 24px - var(--mobile-card-width))/2))}
- .case-v1__desktop-card{display:block;flex:0 0 var(--mobile-card-width);width:var(--mobile-card-width);height:auto;max-height:78vh;aspect-ratio:375/812;padding:5px;border:1px solid rgba(174,225,210,.24);border-radius:25px;background:linear-gradient(145deg,#15211d,#050908 46%,#111a17);box-shadow:0 12px 36px rgba(0,0,0,.38);opacity:.52;cursor:pointer;transition:opacity .25s ease,border-color .25s ease,box-shadow .25s ease}
- .case-v1__desktop-card.is-active{opacity:1}
- .case-v1__desktop-phone{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:19px;background:#0a1210}.case-v1__desktop-phone img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#0a1210}.case-v1__desktop-label{display:none}
- .case-detail--flowpay .case-v1__device,.case-detail--flowpay .case-v1__screen-rail{display:none!important}
- .case-v1__mobile-hint{position:absolute;z-index:4;right:0;bottom:4px;left:0;display:flex;justify-content:center;align-items:center;gap:8px;color:rgba(226,238,233,.5);font-size:9px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transition:opacity .25s ease}
- .case-v1__mobile-hint span{color:#5fe6cc;font-size:14px;line-height:1}
- .case-v1.is-mobile-gallery .case-v1__mobile-hint{opacity:0}
-}
-
+/* Mobile FlowPay: full-height intro with a draggable screen gallery sheet. */
+.case-detail--flowpay.case-detail--mobile-flowpay{touch-action:none}
+.case-detail--flowpay .case-v1__mobile-drawer{display:none}
+.case-detail--flowpay.case-detail--mobile-flowpay{padding:9px 12px max(8px,env(safe-area-inset-bottom))}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-detail__inner.case-v1{position:relative;grid-template-rows:36px minmax(0,1fr);gap:8px;overflow:hidden}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__top{position:relative;z-index:8;align-items:center;gap:8px;padding:0 2px 5px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__brand{display:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-back{min-height:32px;gap:8px;font-size:11px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-back svg{width:16px;height:16px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__counter{display:none;gap:7px;font-size:9px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__counter button{width:26px;height:26px;font-size:19px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1.is-mobile-gallery .case-v1__counter{display:flex}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__hero{position:static;display:block;width:100%;height:100%;overflow:visible;transform:none;transition:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__copy{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;max-width:none;max-height:none;overflow:visible;padding:4px 5px 104px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__eyebrow{gap:8px;font-size:8px;letter-spacing:.15em}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__eyebrow:after{width:24px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__title{margin:14px 0 6px;font-size:clamp(42px,12vw,54px);line-height:.9}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__subtitle{max-width:32ch;margin:0 0 8px;font-size:clamp(15px,4.1vw,18px);line-height:1.2}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__summary{display:block;max-width:42ch;margin:0;color:rgba(225,237,232,.62);font-size:11px;line-height:1.4}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tabs{gap:clamp(18px,7vw,30px);margin-top:clamp(17px,4vh,27px)}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab{min-height:38px;padding-bottom:10px;font-size:11px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel{height:128px;min-height:128px;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:11px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__panel-label{margin-bottom:7px;font-size:8px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel p{font-size:11px;line-height:1.4}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__prototype{display:inline-flex;align-self:flex-start;min-height:38px;align-items:center;gap:10px;margin-top:10px;font-size:11px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__visual{position:absolute;z-index:6;inset:36px 0 0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:32px minmax(0,1fr) 72px;gap:8px;width:auto;height:auto;min-height:0;padding:8px 0 0;overflow:hidden;background:radial-gradient(ellipse at 72% 12%,rgba(21,113,91,.16),transparent 42%),#080c0a;transform:translateY(102%);transition:transform .48s cubic-bezier(.22,.8,.24,1);will-change:transform}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1.is-mobile-gallery .case-v1__visual{transform:translateY(0)}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__gallery-close{display:flex;grid-row:1;align-items:center;justify-content:center;gap:9px;min-width:0;border:0;background:transparent;color:rgba(228,240,235,.55);font:500 9px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;touch-action:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__gallery-grip{display:inline-block;width:30px;height:4px;border-radius:4px;background:rgba(230,244,238,.42)}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-window{position:relative;inset:auto;grid-row:2;display:block;width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:contain;scroll-snap-type:none;touch-action:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-track{position:relative;display:flex;align-items:stretch;gap:0;width:max-content;height:100%;padding:0}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-card{display:block;flex:0 0 var(--gallery-slide-width,100%);width:var(--gallery-slide-width,100%);height:100%;max-height:none;aspect-ratio:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:1;cursor:pointer;transition:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-card.is-active{border:0;box-shadow:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-phone{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:12px;background:#0a1210}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-phone img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#0a1210}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-label{display:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__device{display:none!important}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-rail{grid-row:3;display:flex;align-items:stretch;gap:6px;width:100%;height:72px;max-height:none;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-rail::-webkit-scrollbar{display:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-thumb{display:grid;flex:1 0 calc((100% - 18px)/4);grid-template-columns:25px minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;gap:2px 6px;min-width:0;min-height:68px;padding:5px;border-radius:9px;scroll-snap-align:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-thumb img{grid-row:1 / span 2;width:25px;height:48px;border-radius:4px}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-thumb span{display:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-thumb b{align-self:center;font-size:8px;line-height:1.1;white-space:normal}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-thumb.is-active{background:rgba(46,195,161,.1)}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__mobile-drawer{position:absolute;z-index:5;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;height:88px;padding:10px 16px 12px;border:1px solid rgba(255,255,255,.13);border-bottom:0;border-radius:18px 18px 0 0;background:linear-gradient(180deg,rgba(20,30,27,.98),rgba(8,12,10,.99));color:rgba(234,244,240,.82);font-family:var(--font);text-align:center;cursor:grab;touch-action:none;box-shadow:0 -12px 35px rgba(0,0,0,.24);transition:transform .35s ease,opacity .25s ease}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__drawer-grip{width:34px;height:4px;border-radius:4px;background:rgba(235,247,242,.4)}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__drawer-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__drawer-hint{color:rgba(226,238,233,.5);font-size:9px;line-height:1}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1.is-mobile-gallery .case-v1__mobile-drawer{transform:translateY(100%);opacity:0;pointer-events:none}
 @media (min-width:761px){
  body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay{left:50%;width:min(calc(100% - 32px),480px);transform:translateX(-50%);padding:12px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-detail__inner.case-v1{grid-template-rows:36px minmax(0,1fr);gap:8px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__top{gap:8px;padding:0 2px 5px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__brand{display:none}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-back{min-height:32px;gap:8px;font-size:11px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__counter{display:none}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1.is-mobile-gallery .case-v1__counter{display:flex}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__hero{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:0;width:100%;height:200%;padding:0;overflow:visible;transform:translateY(0);transition:transform .58s cubic-bezier(.22,.8,.24,1)}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1.is-mobile-gallery .case-v1__hero{transform:translateY(-50%)}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__copy{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;padding:4px 5px 56px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__eyebrow{gap:8px;font-size:8px;letter-spacing:.15em}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__eyebrow:after{width:24px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__title{margin:14px 0 6px;font-size:clamp(42px,12vw,54px);line-height:.9}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__subtitle{max-width:32ch;margin:0 0 8px;font-size:clamp(15px,4.1vw,18px);line-height:1.2}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__summary{display:block}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tabs{gap:clamp(18px,7vw,30px);margin-top:clamp(17px,4vh,27px)}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab{min-height:38px;padding-bottom:10px;font-size:11px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel{height:128px;min-height:128px;box-sizing:border-box}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__panel-label{margin-bottom:7px;font-size:8px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel p{font-size:11px;line-height:1.4}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__prototype{display:inline-flex;align-self:flex-start;min-height:38px;align-items:center;margin-top:10px}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__visual{position:relative;display:block;width:100%;height:100%;overflow:hidden}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-window{position:relative;inset:auto;display:block;width:100%;height:100%;overflow:hidden;touch-action:none}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-track{--mobile-card-width:clamp(198px,62vw,274px);position:relative;display:flex;align-items:center;gap:16px;width:max-content;height:100%;padding:0 max(0px,calc((min(480px,100vw - 32px) - var(--mobile-card-width))/2))}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-card{display:block;flex:0 0 var(--mobile-card-width);width:var(--mobile-card-width);height:auto;max-height:78vh;aspect-ratio:375/812;padding:5px;border:1px solid rgba(174,225,210,.24);border-radius:25px;background:linear-gradient(145deg,#15211d,#050908 46%,#111a17);box-shadow:0 12px 36px rgba(0,0,0,.38);opacity:.52}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-card.is-active{opacity:1}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-phone{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:19px;background:#0a1210}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-phone img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#0a1210}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__desktop-label{display:none}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__device,body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__screen-rail{display:none!important}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__mobile-hint{position:absolute;z-index:4;right:0;bottom:4px;left:0;display:flex;justify-content:center;align-items:center;gap:8px;color:rgba(226,238,233,.5);font-size:9px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
- body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-v1.is-mobile-gallery .case-v1__mobile-hint{opacity:0}
 }
-
+@media (prefers-reduced-motion:reduce){
+ .case-detail--flowpay.case-detail--mobile-flowpay .case-v1__visual,.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__mobile-drawer{transition:none!important}
+}
 </style>
 </head>
 <body data-view="desktop">
@@ -4416,6 +4403,22 @@ const FLOWPAY_CASE_SCREENS = [
 function isFlowPayMobileLayout() {
   return window.matchMedia("(max-width: 760px)").matches || body.dataset.view === "mobile";
 }
+function setFlowPayGalleryOpen(open) {
+  const root = caseDetail.querySelector(".case-v1");
+  if (!root) return;
+  const mobile = isFlowPayMobileLayout();
+  const gallery = mobile && Boolean(open);
+  root.classList.toggle("is-mobile-gallery", gallery);
+  const copy = root.querySelector(".case-v1__copy");
+  const visual = root.querySelector(".case-v1__visual");
+  const drawer = root.querySelector(".case-v1__mobile-drawer");
+  copy.inert = gallery;
+  visual.inert = mobile && !gallery;
+  if (drawer) {
+    drawer.inert = mobile && gallery;
+    drawer.setAttribute("aria-expanded", String(gallery));
+  }
+}
 function syncFlowPayMobileLayout(resetPage) {
   if (!caseDetail.classList.contains("case-detail--flowpay")) return;
   const root = caseDetail.querySelector(".case-v1");
@@ -4424,18 +4427,15 @@ function syncFlowPayMobileLayout(resetPage) {
   caseDetail.classList.toggle("case-detail--mobile-flowpay", mobile);
   root.classList.toggle("is-mobile-layout", mobile);
   if (!mobile) {
-    root.classList.remove("is-mobile-gallery");
-    root.querySelector(".case-v1__copy").inert = false;
-    root.querySelector(".case-v1__visual").inert = false;
+    setFlowPayGalleryOpen(false);
     return;
   }
-  if (resetPage) root.classList.remove("is-mobile-gallery");
-  const gallery = root.classList.contains("is-mobile-gallery");
-  root.querySelector(".case-v1__copy").inert = gallery;
-  root.querySelector(".case-v1__visual").inert = !gallery;
+  if (resetPage) setFlowPayGalleryOpen(false);
+  else setFlowPayGalleryOpen(root.classList.contains("is-mobile-gallery"));
   requestAnimationFrame(function() {
     const windowEl = root.querySelector("#caseDesktopWindow");
     const activeCard = root.querySelector('.case-v1__desktop-card[data-loop-group="1"][aria-pressed="true"]') || root.querySelector('.case-v1__desktop-card[data-loop-group="1"]');
+    if (windowEl) windowEl.style.setProperty("--gallery-slide-width", windowEl.clientWidth + "px");
     if (windowEl && activeCard) windowEl.scrollLeft = activeCard.offsetLeft - (windowEl.clientWidth - activeCard.offsetWidth) / 2;
   });
 }
@@ -4465,7 +4465,7 @@ function openFlowPayCase(id, trigger, project) {
   caseDetail.innerHTML = '<div class="case-detail__inner case-v1">' +
     '<header class="case-v1__top"><button class="case-back" type="button" id="caseBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17 7 7M7 16V7h9"/></svg><span>UX/UI</span></button><span class="case-v1__brand">SELECTED PROJECT · FLOWPAY</span><div class="case-v1__counter"><span id="caseScreenIndex">01</span><span> / 04</span><button type="button" id="caseScreenPrev" aria-label="Предыдущий экран">‹</button><button type="button" id="caseScreenNext" aria-label="Следующий экран">›</button></div></header>' +
     '<main class="case-v1__hero"><section class="case-v1__copy"><span class="case-v1__eyebrow">UX/UI · ЦИФРОВОЙ БАНК</span><h1 class="case-v1__title">FlowPay</h1><p class="case-v1__subtitle">Безопасные сделки — с эскроу и ИИ-арбитром.</p><p class="case-v1__summary">Цифровой банк, где условия сделки, переписка и деньги собраны в одном сценарии.</p><div class="case-v1__tabs" role="tablist" aria-label="О проекте FlowPay">' + tabsHTML + '</div><div class="case-v1__tab-panel" id="caseTabPanel" role="tabpanel" aria-labelledby="caseTab-task"><span class="case-v1__panel-label" id="caseTabLabel">ЗАДАЧА · 01</span><p id="caseTabText">' + escapeHTML(tabs[0].text) + '</p></div><a class="case-v1__prototype" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">Открыть прототип <span>↗</span></a></section>' +
-    '<section class="case-v1__visual" id="caseScreenStage" aria-label="Экраны FlowPay"><div class="case-v1__desktop-window" id="caseDesktopWindow" aria-label="Горизонтальная лента экранов"><div class="case-v1__desktop-track" id="caseDesktopTrack">' + desktopCards + '</div></div><div class="case-hero__media case-v1__device"><div class="case-v1__notch"></div><img class="case-v1__screen" id="caseScreenImage" src="' + screens[0].src + '" alt="FlowPay — ' + escapeHTML(screens[0].title) + '"><div class="case-v1__screen-label" id="caseScreenLabel">ЭКРАН 01 · ' + escapeHTML(screens[0].title.toLocaleUpperCase("ru-RU")) + '</div></div><nav class="case-v1__screen-rail" aria-label="Выбор экрана">' + screenButtons + '</nav></section></main><div class="case-v1__mobile-hint" aria-hidden="true"><span>↑</span> Свайпните вверх — экраны проекта</div></div>' +
+    '<section class="case-v1__visual" id="caseScreenStage" aria-label="Галерея экранов FlowPay"><button class="case-v1__gallery-close" type="button" id="caseGalleryClose"><span class="case-v1__gallery-grip"></span> Потяните вниз — к описанию</button><div class="case-v1__desktop-window" id="caseDesktopWindow" aria-label="Горизонтальная лента экранов"><div class="case-v1__desktop-track" id="caseDesktopTrack">' + desktopCards + '</div></div><div class="case-hero__media case-v1__device"><div class="case-v1__notch"></div><img class="case-v1__screen" id="caseScreenImage" src="' + screens[0].src + '" alt="FlowPay — ' + escapeHTML(screens[0].title) + '"><div class="case-v1__screen-label" id="caseScreenLabel">ЭКРАН 01 · ' + escapeHTML(screens[0].title.toLocaleUpperCase("ru-RU")) + '</div></div><nav class="case-v1__screen-rail" aria-label="Выбор экрана">' + screenButtons + '</nav></section></main><button class="case-v1__mobile-drawer" id="caseGalleryOpen" type="button" aria-expanded="false" aria-controls="caseScreenStage"><span class="case-v1__drawer-grip"></span><strong class="case-v1__drawer-title">Экраны проекта</strong><span class="case-v1__drawer-hint">Потяните вверх, чтобы открыть галерею</span></button></div>' +
     '<div class="case-lightbox" id="caseLightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения"><img alt=""></div>';
   body.dataset.screen = "project";
   sectionEl.inert = true;
@@ -4473,6 +4473,16 @@ function openFlowPayCase(id, trigger, project) {
   caseDetail.scrollTop = 0;
   syncFlowPayMobileLayout(true);
   document.getElementById("caseBack").addEventListener("click", closeProject);
+  document.getElementById("caseGalleryOpen").addEventListener("click", function() {
+    if (performance.now() < galleryGestureClickGuard) return;
+    setFlowPayGalleryOpen(true);
+    document.getElementById("caseGalleryClose").focus();
+  });
+  document.getElementById("caseGalleryClose").addEventListener("click", function() {
+    setFlowPayGalleryOpen(false);
+    document.getElementById("caseGalleryOpen").focus();
+  });
+  let galleryGestureClickGuard = 0;
   let activeScreen = 0;
   const desktopWindow = document.getElementById("caseDesktopWindow");
   const desktopCardsEls = Array.from(caseDetail.querySelectorAll(".case-v1__desktop-card"));
@@ -4541,6 +4551,7 @@ function openFlowPayCase(id, trigger, project) {
   }
   function setMobileStart() {
     if (!isFlowPayMobileLayout()) return;
+    desktopWindow.style.setProperty("--gallery-slide-width", desktopWindow.clientWidth + "px");
     const currentMiddleCard = desktopCardsEls[screens.length + activeScreen];
     if (currentMiddleCard) desktopWindow.scrollLeft = cardScrollTarget(currentMiddleCard);
     updateSelectedScreen(activeScreen, currentMiddleCard);
@@ -4663,13 +4674,9 @@ function openFlowPayCase(id, trigger, project) {
     const deltaX = event.changedTouches[0].clientX - touchStartX;
     const deltaY = event.changedTouches[0].clientY - touchStartY;
     if (isFlowPayMobileLayout() && Math.abs(deltaY) > 48 && Math.abs(deltaY) > Math.abs(deltaX) * 1.15) {
-      const root = caseDetail.querySelector(".case-v1");
-      if (root) {
-        const gallery = deltaY < 0;
-        root.classList.toggle("is-mobile-gallery", gallery);
-        root.querySelector(".case-v1__copy").inert = gallery;
-        root.querySelector(".case-v1__visual").inert = !gallery;
-      }
+      setFlowPayGalleryOpen(deltaY < 0);
+      galleryGestureClickGuard = performance.now() + 450;
+      if (event.cancelable) event.preventDefault();
     } else if (Math.abs(deltaX) > 36 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
       const root = caseDetail.querySelector(".case-v1");
       if (!isFlowPayMobileLayout() || (root && root.classList.contains("is-mobile-gallery"))) advanceScreen(deltaX < 0 ? 1 : -1);
