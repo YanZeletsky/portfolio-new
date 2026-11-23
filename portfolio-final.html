@@ -3322,13 +3322,12 @@ body[data-view="mobile"] {
 @media (max-width:1050px) and (min-width:761px){.case-detail--flowpay .case-v1__hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}.case-v1__copy{padding-left:0}.case-v1__title{font-size:clamp(48px,6vw,72px)}.case-v1__tabs{margin-top:28px}.case-v1__visual{grid-template-columns:minmax(0,1fr) 84px;gap:10px}.case-v1__screen-thumb{grid-template-columns:26px minmax(0,1fr);gap:2px 6px;padding:5px}.case-v1__screen-thumb img{width:26px;height:45px}.case-v1__screen-thumb b{font-size:8px}}
 @media (max-height:740px) and (min-width:761px){.case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr);gap:8px}.case-v1__title{margin:12px 0 7px}.case-v1__tabs{margin-top:22px}.case-v1__tab-panel{min-height:94px;margin-top:11px;padding:13px 15px}.case-v1__prototype{margin-top:12px}.case-detail--flowpay .case-v1__device{height:min(69vh,100%)}.case-v1__screen-rail{max-height:65vh;gap:6px}.case-v1__screen-thumb{min-height:55px}.case-v1__screen-thumb img{height:43px}}
 @media (min-width:761px){
- .case-detail--flowpay .case-v1__hero{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:0}
- .case-v1__copy{position:relative;z-index:3;max-width:none;padding-right:clamp(24px,3vw,52px);background:#080c0a}
- .case-v1__visual{position:relative;z-index:1;display:block;width:calc(100% + clamp(22px,2.8vw,48px));height:100%;margin-left:calc(-1 * clamp(22px,2.8vw,48px));overflow:visible}
- .case-v1__desktop-window{position:absolute;top:0;right:-1.5vw;bottom:0;left:calc(0px - clamp(24px,2.5vw,48px));display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:clamp(64px,5.4vw,100px);touch-action:pan-x;}
+ .case-detail--flowpay .case-v1__hero{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+ .case-v1__copy{position:relative;z-index:3;width:100%;height:100%;align-self:stretch;display:flex;flex-direction:column;justify-content:center;max-width:none;box-sizing:border-box;padding:clamp(18px,2.2vw,36px) clamp(20px,2vw,32px) clamp(18px,2.2vw,36px) clamp(16px,2.7vw,44px);background:#080c0a}
+ .case-v1__desktop-window{position:absolute;top:0;right:0;bottom:0;left:calc(0px - clamp(24px,2.5vw,48px));display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:none;scroll-behavior:auto;touch-action:pan-x}
  .case-v1__desktop-window::-webkit-scrollbar{display:none}
  .case-v1__desktop-track{position:relative;display:flex;align-items:center;gap:clamp(12px,1.2vw,22px);width:max-content;height:100%;padding:0 2px}
- .case-v1__desktop-card{position:relative;flex:0 0 auto;width:auto;height:min(78vh,100%);aspect-ratio:375/812;padding:7px;border:1px solid rgba(174,225,210,.24);border-radius:clamp(28px,3vw,44px);background:linear-gradient(145deg,#15211d,#050908 46%,#111a17);box-shadow:0 20px 65px rgba(0,0,0,.46);opacity:.76;cursor:pointer;scroll-snap-align:start;transition:opacity .22s ease,border-color .22s ease,box-shadow .22s ease}
+ .case-v1__desktop-card{position:relative;flex:0 0 auto;width:auto;height:min(78vh,100%);aspect-ratio:375/812;padding:7px;border:1px solid rgba(174,225,210,.24);border-radius:clamp(28px,3vw,44px);background:linear-gradient(145deg,#15211d,#050908 46%,#111a17);box-shadow:0 20px 65px rgba(0,0,0,.46);opacity:.76;cursor:pointer;transition:opacity .22s ease,border-color .22s ease,box-shadow .22s ease}
  .case-v1__desktop-card:hover{opacity:.94}.case-v1__desktop-card.is-active{z-index:2;border-color:rgba(95,230,204,.58);opacity:1;box-shadow:0 24px 75px rgba(0,0,0,.52),0 0 30px rgba(27,173,141,.09)}
  .case-v1__desktop-phone{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:clamp(21px,2.4vw,36px);background:#0a1210}
  .case-v1__desktop-phone img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#0a1210}
@@ -4457,15 +4456,51 @@ function openFlowPayCase(id, trigger, project) {
     if (currentMiddleCard) desktopWindow.scrollLeft = currentMiddleCard.offsetLeft - desktopContentInset();
     updateSelectedScreen(activeScreen, currentMiddleCard);
   }
-  let wheelLocked = false;
+  let scrollSyncFrame = 0;
+  function syncActiveDesktopCard() {
+    if (!window.matchMedia("(min-width: 761px)").matches) return;
+    const inset = desktopContentInset();
+    const anchor = desktopWindow.scrollLeft + inset;
+    let closest = null;
+    let distance = Infinity;
+    desktopCardsEls.forEach(function(card) {
+      const delta = Math.abs(card.offsetLeft - anchor);
+      if (delta < distance) { closest = card; distance = delta; }
+    });
+    if (closest && closest !== activeDesktopCard) {
+      updateSelectedScreen(Number(closest.dataset.caseScreen), closest);
+    }
+  }
+  desktopWindow.addEventListener("scroll", function() {
+    if (scrollSyncFrame) return;
+    scrollSyncFrame = requestAnimationFrame(function() {
+      scrollSyncFrame = 0;
+      syncActiveDesktopCard();
+    });
+  }, { passive: true });
   desktopWindow.addEventListener("wheel", function(event) {
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (!delta) return;
     event.preventDefault();
-    if (wheelLocked) return;
-    wheelLocked = true;
-    advanceScreen(delta > 0 ? 1 : -1);
-    window.setTimeout(function() { wheelLocked = false; }, 180);
+    const inset = desktopContentInset();
+    const middleStart = desktopCardsEls[screens.length].offsetLeft - inset;
+    const loopEnd = desktopCardsEls[screens.length * 2].offsetLeft - inset;
+    const loopSpan = loopEnd - middleStart;
+    let current = desktopWindow.scrollLeft;
+    let target = current + delta;
+    if (loopSpan > 0) {
+      const maxScroll = desktopWindow.scrollWidth - desktopWindow.clientWidth;
+      while (target < 0) {
+        target += loopSpan;
+        if (current + loopSpan <= maxScroll) current += loopSpan;
+      }
+      while (target >= loopEnd) {
+        target -= loopSpan;
+        if (current >= loopSpan) current -= loopSpan;
+      }
+    }
+    if (current !== desktopWindow.scrollLeft) desktopWindow.scrollLeft = current;
+    desktopWindow.scrollTo({ left: target, behavior: "smooth" });
   }, { passive: false });
   desktopCardsEls.forEach(function(card) {
     card.addEventListener("click", function() { selectScreen(Number(card.dataset.caseScreen)); });
