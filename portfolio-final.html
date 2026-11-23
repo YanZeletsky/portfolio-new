@@ -3287,6 +3287,7 @@ body[data-view="mobile"] {
 }
 
 /* THIRD LEVEL — FlowPay: text tabs left, one active device screen and vertical screen selector right. */
+.case-v1__desktop-window{display:none}
 .case-detail--flowpay{overflow:hidden!important;padding:clamp(12px,1.8vw,28px);background:radial-gradient(ellipse at 76% 44%,rgba(21,113,91,.17),transparent 42%),#080c0a;touch-action:pan-x;scrollbar-width:none}
 .case-detail--flowpay .case-detail__inner.case-v1{width:100%;height:100%;max-width:1560px;margin:0 auto;overflow:hidden;display:grid;grid-template-rows:42px minmax(0,1fr);gap:12px}
 .case-detail--flowpay .case-v1__top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0;margin:0;padding:0 2px 9px;border-bottom:1px solid rgba(255,255,255,.11)}
@@ -3320,6 +3321,21 @@ body[data-view="mobile"] {
 .case-v1__screen-thumb span{align-self:end;color:#5fe6cc;font-size:7px;letter-spacing:.12em}.case-v1__screen-thumb b{align-self:start;overflow:hidden;color:rgba(241,247,244,.8);font-size:9px;font-weight:500;line-height:1.2;text-overflow:ellipsis}
 @media (max-width:1050px) and (min-width:761px){.case-detail--flowpay .case-v1__hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}.case-v1__copy{padding-left:0}.case-v1__title{font-size:clamp(48px,6vw,72px)}.case-v1__tabs{margin-top:28px}.case-v1__visual{grid-template-columns:minmax(0,1fr) 84px;gap:10px}.case-v1__screen-thumb{grid-template-columns:26px minmax(0,1fr);gap:2px 6px;padding:5px}.case-v1__screen-thumb img{width:26px;height:45px}.case-v1__screen-thumb b{font-size:8px}}
 @media (max-height:740px) and (min-width:761px){.case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr);gap:8px}.case-v1__title{margin:12px 0 7px}.case-v1__tabs{margin-top:22px}.case-v1__tab-panel{min-height:94px;margin-top:11px;padding:13px 15px}.case-v1__prototype{margin-top:12px}.case-detail--flowpay .case-v1__device{height:min(69vh,100%)}.case-v1__screen-rail{max-height:65vh;gap:6px}.case-v1__screen-thumb{min-height:55px}.case-v1__screen-thumb img{height:43px}}
+@media (min-width:761px){
+ .case-detail--flowpay .case-v1__hero{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:0}
+ .case-v1__copy{position:relative;z-index:3;max-width:none;padding-right:clamp(24px,3vw,52px);background:#080c0a}
+ .case-v1__visual{position:relative;z-index:1;display:block;width:calc(100% + clamp(22px,2.8vw,48px));height:100%;margin-left:calc(-1 * clamp(22px,2.8vw,48px));overflow:visible}
+ .case-v1__desktop-window{position:absolute;top:0;right:-1.5vw;bottom:0;left:calc(0px - clamp(24px,2.5vw,48px));display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:clamp(64px,5.4vw,100px);touch-action:pan-x;}
+ .case-v1__desktop-window::-webkit-scrollbar{display:none}
+ .case-v1__desktop-track{position:relative;display:flex;align-items:center;gap:clamp(12px,1.2vw,22px);width:max-content;height:100%;padding:0 2px}
+ .case-v1__desktop-card{position:relative;flex:0 0 auto;width:auto;height:min(78vh,100%);aspect-ratio:375/812;padding:7px;border:1px solid rgba(174,225,210,.24);border-radius:clamp(28px,3vw,44px);background:linear-gradient(145deg,#15211d,#050908 46%,#111a17);box-shadow:0 20px 65px rgba(0,0,0,.46);opacity:.76;cursor:pointer;scroll-snap-align:start;transition:opacity .22s ease,border-color .22s ease,box-shadow .22s ease}
+ .case-v1__desktop-card:hover{opacity:.94}.case-v1__desktop-card.is-active{z-index:2;border-color:rgba(95,230,204,.58);opacity:1;box-shadow:0 24px 75px rgba(0,0,0,.52),0 0 30px rgba(27,173,141,.09)}
+ .case-v1__desktop-phone{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:clamp(21px,2.4vw,36px);background:#0a1210}
+ .case-v1__desktop-phone img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#0a1210}
+ .case-v1__desktop-label{position:absolute;top:15px;right:12px;padding:6px 8px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:rgba(7,14,12,.68);color:rgba(236,246,242,.74);font-size:7px;letter-spacing:.12em;pointer-events:none}
+ .case-detail--flowpay .case-hero__media.case-v1__device,.case-v1__screen-rail{display:none}
+ .case-v1__tab-panel{height:auto;min-height:0;box-sizing:border-box}
+}
 @media (max-width:760px){
  .case-detail--flowpay{padding:9px 12px max(8px,env(safe-area-inset-bottom))}
  .case-detail--flowpay .case-detail__inner.case-v1{grid-template-rows:34px minmax(0,1fr);gap:7px}
@@ -4362,11 +4378,17 @@ function openFlowPayCase(id, trigger, project) {
     const number = String(index + 1).padStart(2, "0");
     return '<button class="case-v1__screen-thumb' + (index === 0 ? ' is-active' : '') + '" type="button" data-case-screen="' + index + '" aria-pressed="' + String(index === 0) + '" aria-label="Показать экран: ' + escapeHTML(screen.title) + '"><img src="' + screen.src + '" alt="" loading="eager"><span>' + number + '</span><b>' + escapeHTML(screen.title) + '</b></button>';
   }).join("");
+  const desktopCards = [0, 1, 2].map(function(group) {
+    return screens.map(function(screen, index) {
+      const number = String(index + 1).padStart(2, "0");
+      return '<button class="case-v1__desktop-card' + (index === 0 && group === 1 ? ' is-active' : '') + '" type="button" data-case-screen="' + index + '" data-loop-group="' + group + '" aria-pressed="' + String(index === 0 && group === 1) + '" aria-label="Экран ' + number + ': ' + escapeHTML(screen.title) + '"><span class="case-v1__desktop-phone"><img src="' + screen.src + '" alt="FlowPay — ' + escapeHTML(screen.title) + '" loading="eager"><span class="case-v1__desktop-label">ЭКРАН ' + number + ' · ' + escapeHTML(screen.title.toLocaleUpperCase("ru-RU")) + '</span></span></button>';
+    }).join("");
+  }).join("");
   caseDetail.classList.add("case-detail--flowpay");
   caseDetail.innerHTML = '<div class="case-detail__inner case-v1">' +
     '<header class="case-v1__top"><button class="case-back" type="button" id="caseBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17 7 7M7 16V7h9"/></svg><span>UX/UI</span></button><span class="case-v1__brand">SELECTED PROJECT · FLOWPAY</span><div class="case-v1__counter"><span id="caseScreenIndex">01</span><span> / 04</span><button type="button" id="caseScreenPrev" aria-label="Предыдущий экран">‹</button><button type="button" id="caseScreenNext" aria-label="Следующий экран">›</button></div></header>' +
     '<main class="case-v1__hero"><section class="case-v1__copy"><span class="case-v1__eyebrow">UX/UI · ЦИФРОВОЙ БАНК</span><h1 class="case-v1__title">FlowPay</h1><p class="case-v1__subtitle">Безопасные сделки — с эскроу и ИИ-арбитром.</p><p class="case-v1__summary">Цифровой банк, где условия сделки, переписка и деньги собраны в одном сценарии.</p><div class="case-v1__tabs" role="tablist" aria-label="О проекте FlowPay">' + tabsHTML + '</div><div class="case-v1__tab-panel" id="caseTabPanel" role="tabpanel" aria-labelledby="caseTab-task"><span class="case-v1__panel-label" id="caseTabLabel">ЗАДАЧА · 01</span><p id="caseTabText">' + escapeHTML(tabs[0].text) + '</p></div><a class="case-v1__prototype" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">Открыть прототип <span>↗</span></a></section>' +
-    '<section class="case-v1__visual" id="caseScreenStage" aria-label="Экраны FlowPay"><div class="case-hero__media case-v1__device"><div class="case-v1__notch"></div><img class="case-v1__screen" id="caseScreenImage" src="' + screens[0].src + '" alt="FlowPay — ' + escapeHTML(screens[0].title) + '"><div class="case-v1__screen-label" id="caseScreenLabel">ЭКРАН 01 · ' + escapeHTML(screens[0].title.toLocaleUpperCase("ru-RU")) + '</div></div><nav class="case-v1__screen-rail" aria-label="Выбор экрана">' + screenButtons + '</nav></section></main></div>' +
+    '<section class="case-v1__visual" id="caseScreenStage" aria-label="Экраны FlowPay"><div class="case-v1__desktop-window" id="caseDesktopWindow" aria-label="Горизонтальная лента экранов"><div class="case-v1__desktop-track" id="caseDesktopTrack">' + desktopCards + '</div></div><div class="case-hero__media case-v1__device"><div class="case-v1__notch"></div><img class="case-v1__screen" id="caseScreenImage" src="' + screens[0].src + '" alt="FlowPay — ' + escapeHTML(screens[0].title) + '"><div class="case-v1__screen-label" id="caseScreenLabel">ЭКРАН 01 · ' + escapeHTML(screens[0].title.toLocaleUpperCase("ru-RU")) + '</div></div><nav class="case-v1__screen-rail" aria-label="Выбор экрана">' + screenButtons + '</nav></section></main></div>' +
     '<div class="case-lightbox" id="caseLightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения"><img alt=""></div>';
   body.dataset.screen = "project";
   sectionEl.inert = true;
@@ -4374,8 +4396,13 @@ function openFlowPayCase(id, trigger, project) {
   caseDetail.scrollTop = 0;
   document.getElementById("caseBack").addEventListener("click", closeProject);
   let activeScreen = 0;
-  function selectScreen(index) {
+  const desktopWindow = document.getElementById("caseDesktopWindow");
+  const desktopCardsEls = Array.from(caseDetail.querySelectorAll(".case-v1__desktop-card"));
+  let activeDesktopCard = desktopCardsEls[screens.length] || null;
+  function updateSelectedScreen(index, selectedDesktopCard) {
     activeScreen = (index + screens.length) % screens.length;
+    if (selectedDesktopCard) activeDesktopCard = selectedDesktopCard;
+    else activeDesktopCard = desktopCardsEls[screens.length + activeScreen] || null;
     const selected = screens[activeScreen];
     const number = String(activeScreen + 1).padStart(2, "0");
     const image = document.getElementById("caseScreenImage");
@@ -4384,16 +4411,71 @@ function openFlowPayCase(id, trigger, project) {
     document.getElementById("caseScreenLabel").textContent = "ЭКРАН " + number + " · " + selected.title.toLocaleUpperCase("ru-RU");
     document.getElementById("caseScreenIndex").textContent = number;
     caseDetail.querySelectorAll("[data-case-screen]").forEach(function(button) {
-      const on = Number(button.dataset.caseScreen) === activeScreen;
+      const on = button.classList.contains("case-v1__desktop-card") ? button === activeDesktopCard : Number(button.dataset.caseScreen) === activeScreen;
       button.classList.toggle("is-active", on);
       button.setAttribute("aria-pressed", String(on));
     });
   }
+  function desktopContentInset() {
+    const copy = caseDetail.querySelector(".case-v1__copy");
+    const inset = Math.max(0, copy.getBoundingClientRect().right - desktopWindow.getBoundingClientRect().left);
+    desktopWindow.style.scrollPaddingLeft = inset + "px";
+    return inset;
+  }
+  function selectScreen(index) {
+    const next = (index + screens.length) % screens.length;
+    const targetCard = desktopCardsEls[screens.length + next];
+    updateSelectedScreen(next, targetCard);
+    if (window.matchMedia("(min-width: 761px)").matches && targetCard) {
+      desktopWindow.scrollTo({ left: targetCard.offsetLeft - desktopContentInset(), behavior: "smooth" });
+    }
+  }
+  function advanceScreen(direction) {
+    const stride = desktopCardsEls[screens.length + 1].offsetLeft - desktopCardsEls[screens.length].offsetLeft;
+    const loopSpan = desktopCardsEls[screens.length * 2].offsetLeft - desktopCardsEls[screens.length].offsetLeft;
+    let currentIndex = desktopCardsEls.indexOf(activeDesktopCard);
+    if (currentIndex < 0) currentIndex = screens.length + activeScreen;
+    if (currentIndex < screens.length) {
+      currentIndex += screens.length;
+      desktopWindow.scrollLeft += loopSpan;
+      activeDesktopCard = desktopCardsEls[currentIndex];
+    } else if (currentIndex >= screens.length * 2) {
+      currentIndex -= screens.length;
+      desktopWindow.scrollLeft -= loopSpan;
+      activeDesktopCard = desktopCardsEls[currentIndex];
+    }
+    let targetIndex = currentIndex + direction;
+    if (targetIndex < screens.length) targetIndex = screens.length - 1;
+    else if (targetIndex >= screens.length * 2) targetIndex = screens.length * 2;
+    const targetCard = desktopCardsEls[targetIndex];
+    updateSelectedScreen(Number(targetCard.dataset.caseScreen), targetCard);
+    desktopWindow.scrollTo({ left: desktopWindow.scrollLeft + direction * stride, behavior: "smooth" });
+  }
+  function setDesktopStart() {
+    if (!window.matchMedia("(min-width: 761px)").matches) return;
+    const currentMiddleCard = desktopCardsEls[screens.length + activeScreen];
+    if (currentMiddleCard) desktopWindow.scrollLeft = currentMiddleCard.offsetLeft - desktopContentInset();
+    updateSelectedScreen(activeScreen, currentMiddleCard);
+  }
+  let wheelLocked = false;
+  desktopWindow.addEventListener("wheel", function(event) {
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    if (wheelLocked) return;
+    wheelLocked = true;
+    advanceScreen(delta > 0 ? 1 : -1);
+    window.setTimeout(function() { wheelLocked = false; }, 180);
+  }, { passive: false });
+  desktopCardsEls.forEach(function(card) {
+    card.addEventListener("click", function() { selectScreen(Number(card.dataset.caseScreen)); });
+  });
   caseDetail.querySelectorAll("[data-case-screen]").forEach(function(button) {
+    if (button.classList.contains("case-v1__desktop-card")) return;
     button.addEventListener("click", function() { selectScreen(Number(button.dataset.caseScreen)); });
   });
-  document.getElementById("caseScreenPrev").addEventListener("click", function() { selectScreen(activeScreen - 1); });
-  document.getElementById("caseScreenNext").addEventListener("click", function() { selectScreen(activeScreen + 1); });
+  document.getElementById("caseScreenPrev").addEventListener("click", function() { advanceScreen(-1); });
+  document.getElementById("caseScreenNext").addEventListener("click", function() { advanceScreen(1); });
   caseDetail.querySelectorAll("[data-case-tab]").forEach(function(button) {
     button.addEventListener("click", function() {
       const selected = tabs.find(function(tab) { return tab.id === button.dataset.caseTab; });
@@ -4408,6 +4490,41 @@ function openFlowPayCase(id, trigger, project) {
       document.getElementById("caseTabText").textContent = selected.text;
     });
   });
+  function fitDesktopTextPanel() {
+    const panel = document.getElementById("caseTabPanel");
+    if (!window.matchMedia("(min-width: 761px)").matches || body.dataset.view !== "desktop") {
+      panel.style.removeProperty("height");
+      return;
+    }
+    const paragraph = document.getElementById("caseTabText");
+    const label = document.getElementById("caseTabLabel");
+    const paragraphStyle = getComputedStyle(paragraph);
+    const panelStyle = getComputedStyle(panel);
+    const labelStyle = getComputedStyle(label);
+    const measure = document.createElement("p");
+    Object.assign(measure.style, {
+      position: "fixed", left: "-10000px", top: "0", visibility: "hidden", margin: "0", padding: "0",
+      width: Math.max(0, panel.clientWidth - parseFloat(panelStyle.paddingLeft) - parseFloat(panelStyle.paddingRight)) + "px",
+      maxWidth: paragraphStyle.maxWidth, fontFamily: paragraphStyle.fontFamily, fontSize: paragraphStyle.fontSize,
+      fontWeight: paragraphStyle.fontWeight, lineHeight: paragraphStyle.lineHeight, letterSpacing: paragraphStyle.letterSpacing,
+      wordBreak: paragraphStyle.wordBreak, overflowWrap: paragraphStyle.overflowWrap
+    });
+    document.body.appendChild(measure);
+    const maxTextHeight = Math.max.apply(null, tabs.map(function(tab) {
+      measure.textContent = tab.text;
+      return measure.getBoundingClientRect().height;
+    }));
+    measure.remove();
+    const labelMargin = parseFloat(labelStyle.marginBottom) || 0;
+    const fixedHeight = parseFloat(panelStyle.paddingTop) + parseFloat(panelStyle.paddingBottom) + parseFloat(panelStyle.borderTopWidth) + parseFloat(panelStyle.borderBottomWidth) + label.getBoundingClientRect().height + labelMargin + maxTextHeight;
+    panel.style.height = Math.ceil(fixedHeight) + "px";
+  }
+  requestAnimationFrame(function() { setDesktopStart(); fitDesktopTextPanel(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDesktopTextPanel);
+  window.addEventListener("resize", function() {
+    fitDesktopTextPanel();
+    if (window.matchMedia("(min-width: 761px)").matches) setDesktopStart();
+  }, { passive: true });
   let touchStartX = null;
   const stage = document.getElementById("caseScreenStage");
   stage.addEventListener("touchstart", function(event) { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
