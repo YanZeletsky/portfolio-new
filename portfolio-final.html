@@ -3451,6 +3451,22 @@ body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .wor
 body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__subtitle{font-size:10px;line-height:1.3;color:rgba(255,255,255,.65);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 body[data-view="mobile"][data-screen="section"][data-section-id] .carousel-indicators{display:none!important}
 
+
+/* Mobile project cards: image above the concise project description. */
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card[data-slot]{display:flex;flex-direction:column;flex:0 0 auto;height:auto;min-height:0;border-radius:20px;overflow:hidden}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__image{display:block;flex:none;width:100%;height:auto;aspect-ratio:1.6;background:#09090c}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__image img{width:100%;height:100%;object-fit:contain}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__top{position:static;display:flex;justify-content:space-between;order:1;padding:12px 14px 0}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__copy{position:static;display:flex;flex:none;order:2;align-self:stretch;gap:4px;padding:6px 14px 14px;text-align:left}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__title{font-size:16px;line-height:1.2}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__subtitle{font-size:11px;line-height:1.35}
+/* Desktop case: text follows the tabs directly. */
+@media(min-width:761px){
+ .case-detail--flowpay:not(.case-detail--mobile-flowpay) .case-v1__tab-panel{margin-top:16px;padding:0;border:0;border-radius:0;background:none}
+ .case-detail--flowpay:not(.case-detail--mobile-flowpay) .case-v1__panel-label{display:none}
+ .case-detail--flowpay:not(.case-detail--mobile-flowpay) .case-v1__cover{height:var(--case-cover-height,auto);aspect-ratio:auto}
+}
+
 </style>
 </head>
 <body data-view="desktop">
@@ -4767,9 +4783,20 @@ function openFlowPayCase(id, trigger, project) {
       return measure.getBoundingClientRect().height;
     }));
     measure.remove();
-    const labelMargin = parseFloat(labelStyle.marginBottom) || 0;
+    const labelMargin = labelStyle.display === "none" ? 0 : (parseFloat(labelStyle.marginBottom) || 0);
     const fixedHeight = parseFloat(panelStyle.paddingTop) + parseFloat(panelStyle.paddingBottom) + parseFloat(panelStyle.borderTopWidth) + parseFloat(panelStyle.borderBottomWidth) + label.getBoundingClientRect().height + labelMargin + maxTextHeight;
     panel.style.height = Math.ceil(fixedHeight) + "px";
+    requestAnimationFrame(fitDesktopCover);
+  }
+  function fitDesktopCover() {
+    if (!caseDetail.classList.contains("case-detail--flowpay") || isFlowPayMobileLayout()) return;
+    const eyebrow = caseDetail.querySelector(".case-v1__eyebrow");
+    const button = caseDetail.querySelector(".case-v1__prototype");
+    const cover = caseDetail.querySelector(".case-v1__cover");
+    const stage = caseDetail.querySelector(".case-v1__visual");
+    if (!eyebrow || !button || !cover || !stage) return;
+    const contentHeight = button.getBoundingClientRect().bottom - eyebrow.getBoundingClientRect().top;
+    cover.style.setProperty("--case-cover-height", Math.min(stage.clientHeight, Math.ceil(contentHeight + 10)) + "px");
   }
   requestAnimationFrame(function() {
     if (isFlowPayMobileLayout()) setMobileStart(); else setDesktopStart();
