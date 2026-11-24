@@ -3434,6 +3434,23 @@ body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay{paddi
 .flow-gallery__controls #flowGalleryZoom{min-width:150px;padding:0 20px;border-radius:100px}
 .flow-gallery__bar button{width:44px;height:44px;border-radius:50%}
 
+
+/* Compact vertical project list in the mobile category view. */
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-area{display:block;min-height:0;overflow:hidden}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid{display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;padding:2px 0 12px;cursor:auto}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid::-webkit-scrollbar{display:none}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card[data-slot]{position:relative!important;top:auto;left:auto;display:grid;grid-template-columns:40% minmax(0,1fr);align-items:stretch;flex:0 0 132px;width:100%;height:132px;min-height:132px;max-height:none;margin:0;padding:0;transform:none;opacity:1;filter:none;visibility:visible;pointer-events:auto;box-shadow:none;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:#0a0a10;transition:none;will-change:auto}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card::before{display:none}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__image{position:relative;inset:auto;grid-column:1;grid-row:1;width:100%;height:100%;border-radius:0;background:#101016}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__image img{object-fit:cover}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card--logos .work-card__image img,body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card--posters .work-card__image img{object-fit:contain}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__top{position:absolute;top:12px;left:calc(40% + 14px);right:12px;display:flex;gap:4px}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__type,body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__number{min-height:0;padding:0;border:0;background:none;color:rgba(255,255,255,.5);font-size:8px}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__copy{position:relative;inset:auto;grid-column:2;grid-row:1;display:flex;justify-content:center;align-self:stretch;gap:6px;padding:30px 14px 12px;opacity:1;min-width:0}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__title{font-size:clamp(16px,4.2vw,19px);line-height:1.1;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .work-card .work-card__subtitle{font-size:10px;line-height:1.3;color:rgba(255,255,255,.65);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-view="mobile"][data-screen="section"][data-section-id] .carousel-indicators{display:none!important}
+
 </style>
 </head>
 <body data-view="desktop">
@@ -4118,6 +4135,15 @@ function renderFilters() {
 }
 function updateCarouselSlots() {
   const cards = Array.from(workGrid.querySelectorAll(".work-card"));
+  if (body.dataset.view === "mobile") {
+    cards.forEach(function(card) {
+      card.dataset.slot = "grid";
+      card.removeAttribute("aria-hidden");
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", "Открыть проект " + card.querySelector(".work-card__title").textContent);
+    });
+    return;
+  }
   const total = cards.length;
   if (!total) {
     workCount.textContent = "00 / 00";
@@ -4184,13 +4210,16 @@ function renderWorkGrid() {
   if (carouselIndex >= ids.length) carouselIndex = 0;
   workCount.textContent = String(carouselIndex + 1).padStart(2, "0") + " / " + String(ids.length).padStart(2, "0");
   carouselIndicators.innerHTML = "";
-  workGrid.innerHTML = ids.map(function(id, index) {
+  const displayedIds = body.dataset.view === "mobile" && ids.length ? Array.from({length: 15}, function() { return ids; }).flat() : ids;
+  workGrid.innerHTML = displayedIds.map(function(id, displayedIndex) {
+    const index = displayedIndex % ids.length;
+    const group = Math.floor(displayedIndex / ids.length);
     const p = getProject(id);
     const m = getMeta(id);
     const image = getPreview(id);
     const title = id === "22" ? "FlowPay" : p.title;
     const subtitle = m.short || p.type || "";
-    return '<button class="work-card work-card--' + m.category + '" type="button" data-project-id="' + id + '" data-carousel-index="' + index + '" aria-label="Показать проект ' + escapeHTML(title) + '">' +
+    return '<button class="work-card work-card--' + m.category + '" type="button" data-project-id="' + id + '" data-carousel-index="' + index + '" data-loop-group="' + group + '" aria-label="Показать проект ' + escapeHTML(title) + '">' +
       '<span class="work-card__image">' + (image ? '<img src="' + image + '" alt="' + escapeHTML(title) + '" loading="eager" decoding="async">' : '') + '</span>' +
       '<span class="work-card__top"><span class="work-card__type">' + escapeHTML(m.label) + '</span><span class="work-card__number">' + String(index + 1).padStart(2,"0") + ' / ' + String(ids.length).padStart(2,"0") + '</span></span>' +
       '<span class="work-card__copy"><strong class="work-card__title">' + escapeHTML(title) + '</strong><span class="work-card__subtitle">' + escapeHTML(subtitle) + '</span></span>' +
@@ -4212,7 +4241,24 @@ function renderWorkGrid() {
     });
   });
   updateCarouselSlots();
+  workGrid.setAttribute("aria-label", body.dataset.view === "mobile" ? "Проекты категории" : "Карусель проектов");
+  if (body.dataset.view === "mobile" && ids.length) {
+    requestAnimationFrame(function() {
+      const middle = workGrid.querySelector('[data-loop-group="7"]');
+      if (middle) workGrid.scrollTop = middle.offsetTop - workGrid.offsetTop;
+    });
+  }
 }
+workGrid.addEventListener("scroll", function() {
+  if (body.dataset.view !== "mobile" || body.dataset.screen !== "section") return;
+  const first = workGrid.querySelector('[data-loop-group="0"]');
+  const next = workGrid.querySelector('[data-loop-group="1"]');
+  if (!first || !next) return;
+  const span = next.offsetTop - first.offsetTop;
+  if (!span) return;
+  if (workGrid.scrollTop < span * 4) workGrid.scrollTop += span * 4;
+  else if (workGrid.scrollTop >= span * 10) workGrid.scrollTop -= span * 4;
+}, {passive:true});
 
 /* FLOW MOTION: controlled crossfade plus linked card travel.
    Deterministic on first entry, return and case navigation even from file://. */
@@ -4840,7 +4886,7 @@ function closeProjectInstant() {
 /* Mouse dragging also works in the desktop phone preview. */
 let previewDrag = null;
 workGrid.addEventListener("pointerdown", function(e) {
-  if (e.pointerType !== "mouse" || body.dataset.screen !== "section") return;
+  if (body.dataset.view === "mobile" || e.pointerType !== "mouse" || body.dataset.screen !== "section") return;
   if (e.button !== 0) return;
   previewDrag = {x:e.clientX, y:e.clientY};
 });
@@ -4860,7 +4906,7 @@ workGrid.addEventListener("dragstart", function(e) { e.preventDefault(); });
 /* Mobile-only horizontal touch gestures. Clicks after a swipe are ignored. */
 let swipeStart = null;
 workGrid.addEventListener("touchstart", function(e) {
-  if (body.dataset.view !== "mobile" || body.dataset.screen !== "section") return;
+  if (body.dataset.view === "mobile" || body.dataset.screen !== "section") return;
   if (e.touches.length !== 1) return;
   swipeStart = {x:e.touches[0].clientX, y:e.touches[0].clientY};
 }, {passive:true});
@@ -4880,7 +4926,7 @@ workGrid.addEventListener("touchcancel", function() { swipeStart = null; }, {pas
 
 document.getElementById("sectionBack").addEventListener("click", closeSection);
 document.addEventListener("keydown", function(e) {
-  if (body.dataset.screen === "section") {
+  if (body.dataset.screen === "section" && body.dataset.view !== "mobile") {
     if (e.key === "ArrowRight") { e.preventDefault(); moveCarousel(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); moveCarousel(-1); }
   }
