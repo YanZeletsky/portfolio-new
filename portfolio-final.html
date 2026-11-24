@@ -3467,6 +3467,24 @@ body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid .wor
  .case-detail--flowpay:not(.case-detail--mobile-flowpay) .case-v1__cover{height:var(--case-cover-height,auto);aspect-ratio:auto}
 }
 
+
+/* Clear mobile case copy and subtle interaction on the project link. */
+.case-detail--flowpay .case-v1__prototype span{transition:background .25s ease,border-color .25s ease}
+.case-detail--flowpay .case-v1__prototype span svg{transition:transform .35s var(--ease)}
+@media (hover:hover){
+ .case-detail--flowpay .case-v1__prototype:hover span{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.46)}
+ .case-detail--flowpay .case-v1__prototype:hover span svg{transform:rotate(45deg)}
+}
+.case-detail--flowpay .case-v1__prototype:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+.case-detail--flowpay .case-v1__prototype:focus-visible span{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.46)}
+.case-detail--flowpay .case-v1__prototype:focus-visible span svg{transform:rotate(45deg)}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel{height:120px;min-height:120px;margin-top:12px;padding:0;border:0;border-radius:0;background:transparent;overflow:auto}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__panel-label{display:none}
+.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel p{font-size:12px;line-height:1.45}
+@media(max-height:700px){.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel{height:100px;min-height:100px;margin-top:10px}.case-detail--flowpay.case-detail--mobile-flowpay .case-v1__tab-panel p{font-size:11px;line-height:1.4}}
+body[data-view="mobile"][data-screen="section"][data-section-id] .work-grid{-webkit-overflow-scrolling:touch;scroll-behavior:auto;mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 24px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 24px),transparent 100%);padding-top:18px;padding-bottom:24px}
+@media(prefers-reduced-motion:reduce){.case-detail--flowpay .case-v1__prototype span,.case-detail--flowpay .case-v1__prototype span svg{transition:none}}
+
 </style>
 </head>
 <body data-view="desktop">
@@ -4272,8 +4290,13 @@ workGrid.addEventListener("scroll", function() {
   if (!first || !next) return;
   const span = next.offsetTop - first.offsetTop;
   if (!span) return;
-  if (workGrid.scrollTop < span * 4) workGrid.scrollTop += span * 4;
-  else if (workGrid.scrollTop >= span * 10) workGrid.scrollTop -= span * 4;
+  const maxScroll = workGrid.scrollHeight - workGrid.clientHeight;
+  if (maxScroll <= 0) return;
+  // Move by an exact number of complete sets so the visible cards remain in place.
+  const shift = span * 5;
+  const guard = Math.min(span * 2, maxScroll / 4);
+  if (workGrid.scrollTop < guard) workGrid.scrollTop += shift;
+  else if (workGrid.scrollTop > maxScroll - guard) workGrid.scrollTop -= shift;
 }, {passive:true});
 
 /* FLOW MOTION: controlled crossfade plus linked card travel.
@@ -4910,6 +4933,32 @@ function closeProjectInstant() {
   caseDetail.setAttribute("aria-hidden","true");
   if (projectReturn && projectReturn.isConnected) projectReturn.focus();
 }
+/* Allow mouse dragging in the desktop phone preview; touch uses native scrolling. */
+let mobileListDrag = null;
+workGrid.addEventListener("pointerdown", function(event) {
+  if (body.dataset.view !== "mobile" || body.dataset.screen !== "section" || event.pointerType !== "mouse" || event.button !== 0) return;
+  mobileListDrag = {id: event.pointerId, startY: event.clientY, lastY: event.clientY, moved: false};
+});
+workGrid.addEventListener("pointermove", function(event) {
+  if (!mobileListDrag || event.pointerId !== mobileListDrag.id) return;
+  if (!mobileListDrag.moved && Math.abs(event.clientY - mobileListDrag.startY) > 6) {
+    mobileListDrag.moved = true;
+    workGrid.setPointerCapture(event.pointerId);
+  }
+  if (mobileListDrag.moved) {
+    workGrid.scrollTop += mobileListDrag.lastY - event.clientY;
+    event.preventDefault();
+  }
+  mobileListDrag.lastY = event.clientY;
+});
+function endMobileListDrag(event) {
+  if (!mobileListDrag || event.pointerId !== mobileListDrag.id) return;
+  if (mobileListDrag.moved) swipeSuppressClickUntil = performance.now() + 400;
+  mobileListDrag = null;
+}
+workGrid.addEventListener("pointerup", endMobileListDrag);
+workGrid.addEventListener("pointercancel", endMobileListDrag);
+
 /* Mouse dragging also works in the desktop phone preview. */
 let previewDrag = null;
 workGrid.addEventListener("pointerdown", function(e) {
