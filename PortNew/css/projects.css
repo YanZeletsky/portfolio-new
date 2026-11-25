@@ -323,3 +323,19 @@ body[data-view="mobile"] .case-detail--art .art-case__image img{
   object-fit:cover;
   object-position:center 35%;
 }
+
+/* Give the artwork more of the desktop canvas while retaining a clear gap. */
+body[data-view="desktop"] .case-detail--art .art-case__main{
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:clamp(24px,3vw,48px);
+}
+body[data-view="desktop"] .case-detail--art .art-case__copy h1{
+  font-size:clamp(36px,4vw,60px);
+}
+/* Use the available height above the copy, keeping the top of the artwork. */
+body[data-view="mobile"] .case-detail--art .art-case__image{
+  height:clamp(220px,calc(100vh - 320px),480px);
+}
+body[data-view="mobile"] .case-detail--art .art-case__image img{
+  object-position:center top;
+}
