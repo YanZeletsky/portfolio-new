@@ -280,48 +280,18 @@ body[data-view="mobile"] .case-detail--art .art-case__image img{
   max-height:none;
 }
 
-/* Art: copy above the artwork on desktop, compact artwork on mobile. */
+/* Desktop artwork and copy sit side by side with clear separation. */
 body[data-view="desktop"] .case-detail--art .art-case__main{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  justify-content:center;
-  gap:clamp(16px,2vh,24px);
+  gap:clamp(32px,5vw,80px);
 }
-body[data-view="desktop"] .case-detail--art .art-case__copy h1{
-  margin:8px 0;
-  font-size:clamp(32px,3.4vw,52px);
-  line-height:1.05;
+body[data-view="desktop"] .case-detail--art .art-case__copy{min-width:0}
+
+/* Keep mobile artwork full-width and allow scrolling without a visible scrollbar. */
+body[data-view="mobile"] .case-detail--art{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
 }
-body[data-view="desktop"] .case-detail--art .art-case__copy p{
-  max-width:90ch;
-  line-height:1.45;
-}
-.case-detail--art .art-case__image{
-  width:100%;
-  height:auto;
-  max-height:none;
-  aspect-ratio:auto;
-  flex:none;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-}
-.case-detail--art .art-case__image img{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:100%;
-  max-height:min(54vh,560px);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:clamp(20px,2.4vw,36px);
-  object-fit:contain;
-}
-body[data-view="mobile"] .case-detail--art .art-case__main{
-  justify-content:flex-end;
-  gap:16px;
-}
+body[data-view="mobile"] .case-detail--art::-webkit-scrollbar{display:none}
 body[data-view="mobile"] .case-detail--art .art-case__image{
   width:100%;
   height:auto;
@@ -329,12 +299,8 @@ body[data-view="mobile"] .case-detail--art .art-case__image{
   aspect-ratio:auto;
 }
 body[data-view="mobile"] .case-detail--art .art-case__image img{
-  width:auto;
+  display:block;
+  width:100%;
   height:auto;
-  max-width:100%;
-  max-height:min(52vh,440px);
-  border-radius:20px;
-}
-@media (max-height:600px){
-  body[data-view="mobile"] .case-detail--art .art-case__image img{max-height:42vh}
+  max-height:none;
 }
