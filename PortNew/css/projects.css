@@ -252,3 +252,30 @@ body[data-view="mobile"] .case-detail--art .art-case__image{height:min(52vh,460p
 body[data-view="mobile"] .case-detail--art .art-case__image img{height:100%;max-height:none}
 body[data-view="mobile"][data-screen="section"][data-section-id="art"] .work-grid .work-card--artwork .work-card__image{aspect-ratio:4/5}
 
+
+/* Art frames follow the proportions of the artwork, without empty bars. */
+.case-detail--art .art-case__image{
+  width:min(100%, calc(75vh * 1672 / 941));
+  height:auto;
+  max-height:none;
+  aspect-ratio:1672 / 941;
+  justify-self:center;
+}
+.case-detail--art .art-case__image img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:contain;
+}
+body[data-view="mobile"] .case-detail--art .art-case__image{
+  width:100%;
+  height:auto;
+  max-height:none;
+  aspect-ratio:auto;
+}
+body[data-view="mobile"] .case-detail--art .art-case__image img{
+  width:100%;
+  height:auto;
+  max-height:none;
+}
