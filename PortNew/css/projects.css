@@ -238,16 +238,16 @@ body[data-view="mobile"][data-screen="section"][data-section-id="art"] .work-gri
 
 /* Web update notice with the same animated nebula as the home screen. */
 .web-update[hidden]{display:none!important}
-.web-update{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:clamp(0px,2vw,24px)}
-.web-update__card{position:relative;display:flex;align-items:flex-end;width:min(100%,900px);height:min(72vh,600px);min-height:280px;padding:clamp(24px,4vw,54px);overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:clamp(22px,2.4vw,36px);background:#101016;isolation:isolate}
+.web-update{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:0}
+.web-update__card{position:relative;display:flex;align-items:flex-end;width:100%;height:100%;min-height:0;padding:clamp(24px,4vw,54px);overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:clamp(22px,2.4vw,36px);background:#101016;isolation:isolate}
 .web-update__nebula{position:absolute;inset:0;width:100%;height:100%;z-index:-2;filter:grayscale(1) brightness(.62)}
 .web-update__card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,7,11,.9),rgba(7,7,11,.15) 80%)}
 .web-update__content span{color:rgba(255,255,255,.6);font-size:10px;font-weight:600;letter-spacing:.16em}
 .web-update__content h2{margin:12px 0 8px;color:#fafaff;font-size:clamp(30px,4vw,56px);letter-spacing:-.055em;line-height:1.05}
 .web-update__content p{margin:0;color:rgba(255,255,255,.7);font-size:clamp(13px,1.3vw,16px);line-height:1.45}
-body[data-section-id="dev"][data-screen="section"] .work-grid,body[data-section-id="dev"][data-screen="section"] .carousel-indicators,body[data-section-id="dev"][data-screen="section"] .work-count{display:none!important}
-body[data-view="mobile"][data-screen="section"][data-section-id="dev"] .web-update{padding:0}
-body[data-view="mobile"][data-screen="section"][data-section-id="dev"] .web-update__card{width:100%;height:100%;min-height:0;max-height:none;padding:24px;border-radius:22px}
+body:is([data-section-id="dev"],[data-section-id="games"])[data-screen="section"] .work-grid,body:is([data-section-id="dev"],[data-section-id="games"])[data-screen="section"] .carousel-indicators,body:is([data-section-id="dev"],[data-section-id="games"])[data-screen="section"] .work-count{display:none!important}
+body[data-view="mobile"][data-screen="section"]:is([data-section-id="dev"],[data-section-id="games"]) .web-update{padding:0}
+body[data-view="mobile"][data-screen="section"]:is([data-section-id="dev"],[data-section-id="games"]) .web-update__card{width:100%;height:100%;min-height:0;max-height:none;padding:24px;border-radius:22px}
 body[data-view="mobile"] .case-detail--art .art-case__image{height:min(52vh,460px);min-height:0}
 body[data-view="mobile"] .case-detail--art .art-case__image img{height:100%;max-height:none}
 body[data-view="mobile"][data-screen="section"][data-section-id="art"] .work-grid .work-card--artwork .work-card__image{aspect-ratio:4/5}
@@ -360,3 +360,7 @@ body[data-view="mobile"] .case-detail--art .art-case__image img{
   object-fit:cover;
   object-position:center top;
 }
+
+/* Compact placeholder typography on narrow screens. */
+body[data-view="mobile"] .web-update__content{min-width:0;max-width:100%}
+body[data-view="mobile"] .web-update__content h2{font-size:clamp(20px,6vw,26px);line-height:1.12;overflow-wrap:anywhere}

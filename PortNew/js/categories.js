@@ -144,8 +144,10 @@ function moveCarousel(direction) {
 }
 function renderWorkGrid() {
   const placeholder = document.getElementById("webUpdate");
-  placeholder.hidden = activeSection !== "dev";
-  if (activeSection === "dev") {
+  const isUpdating = activeSection === "dev" || activeSection === "games";
+  placeholder.hidden = !isUpdating;
+  if (isUpdating) {
+    placeholder.querySelector(".web-update__content span").textContent = (activeSection === "games" ? "PLAY" : "WEB") + " · ПОРТФОЛИО";
     workGrid.innerHTML = "";
     carouselIndicators.innerHTML = "";
     workCount.textContent = "";
