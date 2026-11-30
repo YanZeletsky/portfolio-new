@@ -5,6 +5,9 @@
     const isYoga = location.hash === '#yoga';
     home.hidden = isYoga;
     yoga.hidden = !isYoga;
+    const activeView = isYoga ? yoga : home;
+    activeView.classList.remove('view-enter');
+    window.requestAnimationFrame(() => activeView.classList.add('view-enter'));
     document.querySelectorAll('.nav a, .footer-nav a').forEach(link => {
       const current = isYoga ? link.getAttribute('href') === '#yoga' : link.getAttribute('href') === '#top';
       link.classList.toggle('active', current);
