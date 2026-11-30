@@ -16,3 +16,11 @@
 @media(max-width:850px){.about h2{white-space:normal}}
 @media(max-width:650px){.hero{background-image:linear-gradient(to bottom,#f9eee2 0%,rgba(249,238,226,.92) 3%,rgba(249,238,226,.45) 32%,transparent 53%,var(--cream) 100%),url('yoga-assets/canvas-0.png')}.direction{height:210px}.about{padding-top:85px}.about::after{background-size:auto 100%;opacity:.3}.about h2{white-space:normal;font-size:clamp(33px,9vw,43px)}.mandala{width:76%;max-width:340px}}
 .social a{display:grid;place-items:center;text-decoration:none}.social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* Navigation and direction links */
+.nav a,.footer-nav a{border:0;border-bottom:1px dashed transparent;transition:border-color .2s ease}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current="page"]{border-bottom-color:var(--green)}
+.footer-nav a:hover,.footer-nav a:focus-visible,.footer-nav a[aria-current="page"]{border-bottom-color:currentColor}
+.footer-nav a{padding:7px 0}
+.direction i{align-self:flex-end}
+.social svg{fill:currentColor;stroke:none}
+.nav .active{border-bottom:1px dashed var(--green)}
