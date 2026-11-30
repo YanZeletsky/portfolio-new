@@ -24,3 +24,9 @@
 .direction i{align-self:flex-end}
 .social svg{fill:currentColor;stroke:none}
 .nav .active{border-bottom:1px dashed var(--green)}
+.brand-symbol{width:62px;height:44px;object-fit:contain;display:block;flex:none}
+.brand-footer .brand-symbol{filter:brightness(0) invert(1)}
+.nav a[aria-current="page"],.nav .active,.footer-nav a[aria-current="page"]{border-bottom:1px solid currentColor}
+.nav a:not([aria-current="page"]):hover,.nav a:not([aria-current="page"]):focus-visible,.footer-nav a:not([aria-current="page"]):hover,.footer-nav a:not([aria-current="page"]):focus-visible{border-bottom:1px dashed currentColor}
+@media(max-width:850px){.brand-symbol{width:48px;height:36px}}
+@media(max-width:650px){.brand-symbol{width:42px;height:32px}}
