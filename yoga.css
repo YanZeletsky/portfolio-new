@@ -54,3 +54,6 @@ h1{font-weight:600;letter-spacing:-.04em;line-height:1.02}
 @media(min-width:761px){.hero-fade{background:linear-gradient(90deg,#f1f1ea 0%,rgba(241,241,234,.97) 21%,rgba(241,241,234,.82) 32%,rgba(241,241,234,.25) 49%,transparent 65%),linear-gradient(0deg,rgba(241,241,234,.7),transparent 26%)}.direction{background:#e9ece4}.intro{padding-block:75px}.more{padding-bottom:75px}}
 @media(max-width:760px){.hero-fade{background:linear-gradient(180deg,rgba(241,241,234,.97) 0%,rgba(241,241,234,.92) 33%,rgba(241,241,234,.4) 57%,rgba(241,241,234,.05) 75%,rgba(241,241,234,.58) 100%),linear-gradient(90deg,rgba(241,241,234,.4),transparent 80%)}h1{font-weight:600}.intro{padding-block:58px}.more-grid{gap:12px}.more-item{padding:24px}.more-item h3{margin-top:14px}.closing{padding:42px 0 55px}}
 @media(prefers-reduced-motion:reduce){.direction:hover,.direction:hover .round-arrow{transform:none}}
+/* Reserve space so text never runs into the arrow on narrower cards. */
+.direction-desc{padding-right:42px}
+@media(max-width:760px){.direction-desc{padding-right:30px}}
