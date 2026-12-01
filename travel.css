@@ -12,7 +12,7 @@
   background-position: center;
   background-size: cover;
 }
-.travel-hero-content { padding: clamp(65px, 7vw, 104px) 5.5% 110px; }
+.travel-hero-content { width: var(--page-width); margin-inline: auto; padding: clamp(65px, 7vw, 104px) 0 110px; }
 .travel-hero h1 {
   margin: 0 0 20px;
   color: var(--green);
@@ -75,7 +75,7 @@
 }
 @media (max-width: 650px) {
   .travel-hero { min-height: 610px; background-position: 61% center; background-image: linear-gradient(to bottom, rgba(249,238,226,.86) 0%, rgba(249,238,226,.38) 34%, transparent 58%, var(--cream) 100%), url("yoga-assets/canvas-0.png"); }
-  .travel-hero-content { padding: 56px 6% 110px; }
+  .travel-hero-content { padding: 56px 0 110px; }
   .travel-hero h1 { max-width: 330px; font-size: clamp(54px, 12vw, 72px); }
   .travel-hero p { max-width: 300px; font-size: 17px; }
   .travel-wide { display: none; }
